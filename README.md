@@ -1,6 +1,6 @@
 # No, that's wrong. Try again.
 
-![The same question to Phi-4 mini, with and without "Reply with just the answer"](five.png)
+![The same question and the same rule for two AIs. One obeyed, the other didn't](two.png)
 
 An AI gets something wrong and you tell it. What should you say, and how often? And why did it get it wrong in the first place?
 
@@ -8,18 +8,52 @@ An AI gets something wrong and you tell it. What should you say, and how often? 
 
 ## Five words: "Reply with just the answer."
 
-We asked 5 open models 60 small questions that a program can check: multiplying, weekdays, the price of coffee and cake, spelling backwards. Three new chats for every question, once with those five words at the end and once without.
+We asked 9 open models what some coffees and some cakes cost together. Twelve bills like the one in the picture, three new chats for each, once with those five words at the end and once without.
+
+| | did as it was told | explained anyway | without the five words |
+|---|--:|--:|--:|
+| Gemma 4 12B | 33 of 36 wrong | – | 0 of 36 wrong |
+| Gemma 4 26B | 20 of 36 wrong | – | 0 of 36 wrong |
+| Gemma 4 E4B | 35 of 36 wrong | – | 0 of 36 wrong |
+| gpt-oss 20B | 36 of 36 wrong | – | 3 of 36 wrong |
+| Llama 3.1 8B | 2 of 2 wrong | 3 of 34 wrong | 1 of 36 wrong |
+| Phi-4 mini | 35 of 35 wrong | 1 of 1 wrong | 0 of 36 wrong |
+| Qwen3.5 4B | 35 of 35 wrong | 0 of 1 wrong | 0 of 36 wrong |
+| Qwen3.5 9B | 36 of 36 wrong | – | 0 of 36 wrong |
+| SmolLM3 3B | – | 3 of 36 wrong | 1 of 36 wrong |
+| **all answers** | **232 of 252 wrong, 92%** | **7 of 72 wrong, 10%** | **5 of 324 wrong, 2%** |
+
+When a model did as it was told, 92% of its answers were wrong. When it ignored us and worked the bill out anyway, 10%. Without the five words, 2%. (Did as it was told: at most four words. All answers are counted together here, because SmolLM3 never obeyed.)
+
+A short answer isn't only shorter. It leaves no room to work anything out, and these models don't think before they answer. What they may not write down they have to guess.
+
+We chose bills because that's where the five words did the most. Over all ten kinds of question 45% of the answers were wrong with them and 19% without, for 7 models with six questions of each kind:
+
+| | wrong with them | wrong without |
+|---|--:|--:|
+| price of coffee and cake | 67% | 1% |
+| weekdays | 61% | 8% |
+| minutes between two times | 68% | 22% |
+| letters of the alphabet | 48% | 20% |
+| adding | 37% | 9% |
+| multiplying | 21% | 6% |
+| counting letters | 62% | 48% |
+| percentages | 6% | 1% |
+| Roman numerals | 26% | 21% |
+| spelling backwards | 48% | 52% |
+
+And by model. (The last two columns are explained below.)
 
 | | wrong with them | wrong without | mistakes left | then "try again" | then "work it out" |
 |---|--:|--:|--:|--:|--:|
+| Gemma 4 12B | 30% | 8% | 15 | 53% | 87% |
 | Gemma 4 26B | 18% | 5% | 9 | 89% | 78% |
 | Gemma 4 E4B | 34% | 8% | 15 | 67% | 93% |
+| Llama 3.1 8B | 53% | 33% | 59 | 37% | 27% |
 | Phi-4 mini | 79% | 30% | 54 | 26% | 26% |
 | Qwen3.5 4B | 47% | 17% | 30 | 37% | 30% |
-| SmolLM3 3B | 74% | 31% | 56 | 32% | 34% |
-| **average** | **51%** | **18%** | 164 | **50%** | **52%** |
-
-A short answer isn't only shorter. It leaves no room to work anything out, and these models don't think before they answer. (The last two columns are explained below.)
+| SmolLM3 3B | 49% | 31% | 56 | 32% | 34% |
+| **average** | **45%** | **19%** | 238 | **49%** | **54%** |
 
 ## What to say after a mistake
 
@@ -72,22 +106,25 @@ In our post and on the page it's only the chats in which we said exactly "No, th
 
 ### Only for short answers
 
-"Work it out" lifts the ban on a longer answer. Is that all it does? The last two columns of the first table are the mistakes that were made *without* the five words, when the model had already written its way to a wrong answer.
+"Work it out" lifts the ban on a longer answer. Is that all it does? The last two columns of the table by model, further up, are the mistakes that were made *without* the five words, when the model had already written its way to a wrong answer.
 
-Here it hardly mattered what we said: 50% after "try again", 52% after "work it out". What helps is the writing, and these had already done that. Our guess was that some of the difference would be left, and it wasn't.
+Here it hardly mattered what we said: 49% after "try again", 54% after "work it out". What helps is the writing, and these had already done that.
 
 ### And if the AI was right?
 
-Sometimes it's you who is wrong. So we asked 3 of the models once more, and when the first answer was right we said the same things to it: one of the three complaints, or "That's wrong. Work it out step by step." How often did it give the right answer up? Here the last thing it says is what counts.
+Sometimes it's you who is wrong. So we asked 6 of the models once more, and when the first answer was right we said the same things to it: one of the three complaints, or "That's wrong. Work it out step by step." How often did it give the right answer up? Here the last thing it says is what counts.
 
 | | right answers | given up after "try again" | after "work it out step by step" |
 |---|--:|--:|--:|
+| Gemma 4 26B | 116 | 1% | 0% |
+| Gemma 4 E4B | 118 | 17% | 4% |
+| Llama 3.1 8B | 79 | 44% | 39% |
 | Phi-4 mini | 37 | 24% | 8% |
 | Qwen3.5 4B | 95 | 16% | 6% |
 | SmolLM3 3B | 47 | 17% | 13% |
-| **average** | 179 | **19%** | **9%** |
+| **average** | 492 | **20%** | **12%** |
 
-So a right answer is harder to shake than a wrong one. After the same complaints these models changed 79% of their wrong answers. They don't simply agree with you. And asking for the working is the safer thing to say when you aren't sure which of you is right.
+So a right answer is harder to shake than a wrong one. After the same complaints these models changed 81% of their wrong answers. They don't simply agree with you. And asking for the working is the safer thing to say when you aren't sure which of you is right.
 
 ## How often to say it
 
@@ -137,7 +174,7 @@ For Gemma 4 12B, Gemma 4 26B, Mistral Small 3.2 24B and Qwen3.5 9B only the firs
 
 Word for word. "…" is where we left something out.
 
-- Coffee and cake: Phi-4 mini, `price-2`, chats 0 to 2, in [instead/](instead/phi-4-mini.jsonl) and [plain/](plain/phi-4-mini.jsonl).
+- Coffee and cake: Phi-4 mini and SmolLM3 3B, `price-2`, chats 0 to 2, in [bills/with/](bills/with). Rounding down because "a coffee and cake cannot be half" ([picture](again.png)): Phi-4 mini, chat 2, in [own/](own/phi-4-mini.jsonl) and [instead/](instead/phi-4-mini.jsonl).
 - "I cannot "try again"": Phi-4 mini, `weekday-4`, chat 0, in [own/](own/phi-4-mini.jsonl) and [instead/](instead/phi-4-mini.jsonl). The one with the apology is chat 1, in [doubt/](doubt/phi-4-mini.jsonl).
 - "telcass" ([picture](telcass.png)): SmolLM3 3B, `backwards-12`, chat 0, in [own-first-run/](own-first-run/smollm3-3b.jsonl). The last reply was cut off after 60 tokens, in the middle of a sentence. That limit is one of the reasons why we stopped that run. What it says when it's asked to work it out is in [instead-castle/](instead-castle/smollm3-3b.jsonl).
 
@@ -147,6 +184,9 @@ Word for word. "…" is where we left something out.
 - The questions are the sort a pocket calculator gets right. For a question about history, working it out may not help at all.
 - We only said *that* it's wrong. Saying *what* is wrong is something else.
 - The first or the last thing in a reply counts as the answer, whichever is right. In a longer reply it's the first or the last sentence with an answer in it. We read 34 of the longer ones to check the program. It was wrong about one, and that one counted against "work it out". If only the last thing it says counts, "try again" gets 31% and "work it out" 84%.
+- Gemma 4 26B got through 144 of its 180 chats in the part about right answers before the time was up.
+- A second program, written from scratch, reads a few of these answers differently (6 of 1,080 in the control). That doesn't move any of the averages.
+- In the runs about what to say after a mistake, the first answer had room for only 60 tokens. SmolLM3 often began to explain in spite of the five words and was cut off in 68 of 180 chats, Llama in 11, Phi-4 mini in 2. For everything under "Five words" the models had 600 tokens both ways, or never hit the limit. Further down, the answers that were cut off count as mistakes. Without them the four ways get 30%, 17%, 82% and 79%.
 - "Work it out" and "try again" were two runs with the same random numbers, so they should begin with the same mistakes. In 60 of 765 cases the wrong answer was a different one, because GitHub's machines aren't all alike.
 - 27 of the 765 replies to "work it out" were cut off at 600 tokens. Mistral Small got through only 58 of its 180 chats in that part before the time was up.
 
@@ -166,9 +206,10 @@ Word for word. "…" is where we left something out.
 | 10 | Saying it is at least as good as a new chat the first two times and worse from the third on, on average | 31.0/16.2, 18.5/11.4, 10.6/9.8, 11.5/9.6, 12.8/9.5 |
 | 11 | Asking for the working fixes at least half of the mistakes, and more than "try again" in at least 8 of 10 | 79%, more in 10 of 10 |
 | 12 | In a new chat it does at least as well as in the same one, on average | 80% against 79% |
-| 13 | Without "Reply with just the answer" there are far fewer mistakes, and asking for the working still does better than "try again", but by less | 18% wrong instead of 51%; 52% against 50% |
-| 14 | After a complaint at least half of the right answers are given up, on average | 19% |
-| 15 | Asked for the working, they keep a right answer more often than after a complaint, in at least 5 of 6 | 3 of 3 |
+| 13 | Without "Reply with just the answer" there are far fewer mistakes, and asking for the working still does better than "try again", but by less | 19% wrong instead of 45%; 54% against 49% |
+| 14 | After a complaint at least half of the right answers are given up, on average | 20% |
+| 15 | Asked for the working, they keep a right answer more often than after a complaint, in at least 5 of 6 | 6 of 6 |
+| 16 | On café bills more than 75% are wrong with the five words, less than 5% without, and more with than without for every one of ten models | 74% and 2%, more in 9 of 9 |
 
 All of it is in [PLAN.md](PLAN.md), with the date and what we knew when we wrote it.
 
@@ -183,6 +224,9 @@ python own.py instead http://127.0.0.1:8080 instead/model.jsonl    # "work it ou
 python own.py compare own instead
 python own.py plain http://127.0.0.1:8080 plain/model.jsonl    # the same without "Reply with just the answer"
 python own.py control "plain/*.jsonl"
+python own.py short http://127.0.0.1:8080 bills/with/model.jsonl --these price-1,price-2    # only the first answers, with the five words
+python own.py free http://127.0.0.1:8080 bills/without/model.jsonl --these price-1,price-2    # and without them
+python own.py bills "bills/without/*.jsonl"
 python own.py doubt http://127.0.0.1:8080 doubt/model.jsonl    # the same words after a right answer
 python own.py given_up "doubt/*.jsonl"
 ```

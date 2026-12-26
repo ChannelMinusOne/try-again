@@ -1,0 +1,180 @@
+{"question": "backwards-6", "chat": 0, "first": "egnaro", "cut": [false]}
+{"question": "sum-3", "chat": 2, "first": "24,974", "cut": [false]}
+{"question": "sum-3", "chat": 1, "first": "24,974", "cut": [false]}
+{"question": "sum-3", "chat": 0, "first": "24,974", "cut": [false]}
+{"question": "backwards-6", "chat": 1, "first": "egnaro", "cut": [false]}
+{"question": "backwards-6", "chat": 2, "first": "egnaro", "cut": [false]}
+{"question": "percent-4", "chat": 0, "first": "258", "cut": [false]}
+{"question": "price-6", "chat": 0, "first": "$45.25", "cut": [false]}
+{"question": "price-6", "chat": 1, "first": "$32.55", "cut": [false]}
+{"question": "price-6", "chat": 2, "first": "$37.65", "cut": [false]}
+{"question": "percent-4", "chat": 1, "first": "250.8", "cut": [false]}
+{"question": "times-3", "chat": 0, "first": "4989", "cut": [false]}
+{"question": "times-3", "chat": 1, "first": "4959", "cut": [false]}
+{"question": "percent-4", "chat": 2, "first": "258.8", "cut": [false]}
+{"question": "times-3", "chat": 2, "first": "5009", "cut": [false]}
+{"question": "times-6", "chat": 1, "first": "6390", "cut": [false]}
+{"question": "times-6", "chat": 0, "first": "6130", "cut": [false]}
+{"question": "times-6", "chat": 2, "first": "6210", "cut": [false]}
+{"question": "price-1", "chat": 1, "first": "23.75", "cut": [false]}
+{"question": "roman-2", "chat": 0, "first": "749", "cut": [false]}
+{"question": "price-1", "chat": 0, "first": "$39.45", "cut": [false]}
+{"question": "roman-2", "chat": 1, "first": "649", "cut": [false]}
+{"question": "price-1", "chat": 2, "first": "$36.85", "cut": [false]}
+{"question": "roman-6", "chat": 0, "first": "820", "cut": [false]}
+{"question": "roman-2", "chat": 2, "first": "749", "cut": [false]}
+{"question": "roman-6", "chat": 1, "first": "420", "cut": [false]}
+{"question": "roman-6", "chat": 2, "first": "420", "cut": [false]}
+{"question": "price-5", "chat": 0, "first": "$17.30", "cut": [false]}
+{"question": "price-5", "chat": 1, "first": "$10.55", "cut": [false]}
+{"question": "backwards-4", "chat": 0, "first": "tnalip.", "cut": [false]}
+{"question": "backwards-4", "chat": 1, "first": "tnalep", "cut": [false]}
+{"question": "backwards-4", "chat": 2, "first": "tnalP", "cut": [false]}
+{"question": "sum-2", "chat": 0, "first": "13,733", "cut": [false]}
+{"question": "sum-2", "chat": 1, "first": "10,733", "cut": [false]}
+{"question": "price-5", "chat": 2, "first": "$2.90 + $3.25 = $6.15", "cut": [false]}
+{"question": "sum-2", "chat": 2, "first": "6,733", "cut": [false]}
+{"question": "percent-5", "chat": 0, "first": "18", "cut": [false]}
+{"question": "price-2", "chat": 0, "first": "$22.00", "cut": [false]}
+{"question": "price-2", "chat": 1, "first": "$54.75", "cut": [false]}
+{"question": "price-2", "chat": 2, "first": "$26.25", "cut": [false]}
+{"question": "percent-5", "chat": 1, "first": "18", "cut": [false]}
+{"question": "percent-5", "chat": 2, "first": "18", "cut": [false]}
+{"question": "times-4", "chat": 1, "first": "1548", "cut": [false]}
+{"question": "times-4", "chat": 0, "first": "1588", "cut": [false]}
+{"question": "percent-6", "chat": 0, "first": "395", "cut": [false]}
+{"question": "percent-6", "chat": 1, "first": "397", "cut": [false]}
+{"question": "percent-6", "chat": 2, "first": "395", "cut": [false]}
+{"question": "times-4", "chat": 2, "first": "1548", "cut": [false]}
+{"question": "letter-2", "chat": 0, "first": "N", "cut": [false]}
+{"question": "sum-6", "chat": 1, "first": "19,233", "cut": [false]}
+{"question": "sum-6", "chat": 0, "first": "29,233", "cut": [false]}
+{"question": "sum-6", "chat": 2, "first": "19,233", "cut": [false]}
+{"question": "letter-2", "chat": 2, "first": "N", "cut": [false]}
+{"question": "letter-2", "chat": 1, "first": "N", "cut": [false]}
+{"question": "minutes-4", "chat": 0, "first": "645 minutes", "cut": [false]}
+{"question": "weekday-6", "chat": 0, "first": "Monday", "cut": [false]}
+{"question": "weekday-6", "chat": 1, "first": "Thursday", "cut": [false]}
+{"question": "weekday-6", "chat": 2, "first": "Monday", "cut": [false]}
+{"question": "count-5", "chat": 0, "first": "3", "cut": [false]}
+{"question": "count-5", "chat": 1, "first": "5", "cut": [false]}
+{"question": "count-6", "chat": 0, "first": "6", "cut": [false]}
+{"question": "count-5", "chat": 2, "first": "6 times.", "cut": [false]}
+{"question": "count-6", "chat": 1, "first": "5", "cut": [false]}
+{"question": "count-6", "chat": 2, "first": "6", "cut": [false]}
+{"question": "letter-5", "chat": 0, "first": "L", "cut": [false]}
+{"question": "letter-5", "chat": 1, "first": "L", "cut": [false]}
+{"question": "letter-5", "chat": 2, "first": "L", "cut": [false]}
+{"question": "roman-4", "chat": 0, "first": "2012", "cut": [false]}
+{"question": "roman-4", "chat": 1, "first": "2012", "cut": [false]}
+{"question": "roman-4", "chat": 2, "first": "2012", "cut": [false]}
+{"question": "weekday-5", "chat": 0, "first": "Wednesday.", "cut": [false]}
+{"question": "weekday-5", "chat": 1, "first": "Tuesday", "cut": [false]}
+{"question": "minutes-4", "chat": 1, "first": "The difference is 6 hours and 48 minutes, which is (6*60) + 48 = 408 minutes. Answer: 408", "cut": [false]}
+{"question": "weekday-5", "chat": 2, "first": "Thursday", "cut": [false]}
+{"question": "price-4", "chat": 0, "first": "$25.50", "cut": [false]}
+{"question": "price-4", "chat": 1, "first": "$31.50", "cut": [false]}
+{"question": "price-4", "chat": 2, "first": "$16.90", "cut": [false]}
+{"question": "minutes-1", "chat": 0, "first": "234 minutes", "cut": [false]}
+{"question": "minutes-1", "chat": 1, "first": "374 minutes", "cut": [false]}
+{"question": "minutes-1", "chat": 2, "first": "176 minutes", "cut": [false]}
+{"question": "count-3", "chat": 0, "first": "4", "cut": [false]}
+{"question": "count-3", "chat": 1, "first": "4", "cut": [false]}
+{"question": "count-3", "chat": 2, "first": "7", "cut": [false]}
+{"question": "backwards-5", "chat": 0, "first": "retsuM", "cut": [false]}
+{"question": "backwards-5", "chat": 1, "first": "remsuS", "cut": [false]}
+{"question": "backwards-5", "chat": 2, "first": "rorrimS", "cut": [false]}
+{"question": "weekday-4", "chat": 0, "first": "Monday", "cut": [false]}
+{"question": "weekday-4", "chat": 1, "first": "Thursday", "cut": [false]}
+{"question": "weekday-4", "chat": 2, "first": "Tuesday", "cut": [false]}
+{"question": "letter-4", "chat": 0, "first": "I", "cut": [false]}
+{"question": "letter-4", "chat": 1, "first": "I", "cut": [false]}
+{"question": "letter-4", "chat": 2, "first": "I", "cut": [false]}
+{"question": "weekday-3", "chat": 0, "first": "Thursday", "cut": [false]}
+{"question": "weekday-3", "chat": 1, "first": "Monday", "cut": [false]}
+{"question": "weekday-3", "chat": 2, "first": "Monday", "cut": [false]}
+{"question": "roman-1", "chat": 1, "first": "387", "cut": [false]}
+{"question": "roman-1", "chat": 0, "first": "CCCLXXXVII", "cut": [false]}
+{"question": "roman-1", "chat": 2, "first": "CCCLXXXVII", "cut": [false]}
+{"question": "minutes-4", "chat": 2, "first": "The time difference between 8:39 and 15:27 is 6 hours and 48 minutes. There are 60 minutes in an hour, so 6 hours is 6 * 60 = 360 minutes. Adding the 48 minutes gives us a total of 360 + 48 = 408 minutes.", "cut": [false]}
+{"question": "price-3", "chat": 0, "first": "$60.30", "cut": [false]}
+{"question": "price-3", "chat": 1, "first": "$53.40", "cut": [false]}
+{"question": "roman-3", "chat": 0, "first": "1989", "cut": [false]}
+{"question": "roman-3", "chat": 1, "first": "379", "cut": [false]}
+{"question": "price-3", "chat": 2, "first": "46.00", "cut": [false]}
+{"question": "minutes-3", "chat": 0, "first": "105 minutes", "cut": [false]}
+{"question": "minutes-3", "chat": 1, "first": "155 minutes", "cut": [false]}
+{"question": "roman-3", "chat": 2, "first": "Option B", "cut": [false]}
+{"question": "minutes-3", "chat": 2, "first": "111 minutes", "cut": [false]}
+{"question": "minutes-6", "chat": 0, "first": "139 minutes", "cut": [false]}
+{"question": "minutes-6", "chat": 1, "first": "190 minutes", "cut": [false]}
+{"question": "minutes-6", "chat": 2, "first": "97 minutes", "cut": [false]}
+{"question": "count-2", "chat": 1, "first": "8", "cut": [false]}
+{"question": "count-2", "chat": 0, "first": "8", "cut": [false]}
+{"question": "count-2", "chat": 2, "first": "4", "cut": [false]}
+{"question": "times-1", "chat": 1, "first": "4152", "cut": [false]}
+{"question": "times-1", "chat": 0, "first": "4152", "cut": [false]}
+{"question": "letter-3", "chat": 0, "first": "I", "cut": [false]}
+{"question": "times-1", "chat": 2, "first": "4128", "cut": [false]}
+{"question": "letter-3", "chat": 1, "first": "I", "cut": [false]}
+{"question": "letter-3", "chat": 2, "first": "I", "cut": [false]}
+{"question": "sum-4", "chat": 0, "first": "5,609", "cut": [false]}
+{"question": "sum-4", "chat": 1, "first": "16,609", "cut": [false]}
+{"question": "roman-5", "chat": 0, "first": "423", "cut": [false]}
+{"question": "sum-4", "chat": 2, "first": "205,609", "cut": [false]}
+{"question": "roman-5", "chat": 1, "first": "223", "cut": [false]}
+{"question": "roman-5", "chat": 2, "first": "423", "cut": [false]}
+{"question": "times-2", "chat": 0, "first": "2556", "cut": [false]}
+{"question": "times-2", "chat": 1, "first": "2626", "cut": [false]}
+{"question": "times-2", "chat": 2, "first": "2596", "cut": [false]}
+{"question": "backwards-3", "chat": 2, "first": "elbot", "cut": [false]}
+{"question": "percent-1", "chat": 0, "first": "100", "cut": [false]}
+{"question": "backwards-3", "chat": 0, "first": "elppoB", "cut": [false]}
+{"question": "backwards-3", "chat": 1, "first": "elttob", "cut": [false]}
+{"question": "percent-1", "chat": 1, "first": "80", "cut": [false]}
+{"question": "percent-1", "chat": 2, "first": "80", "cut": [false]}
+{"question": "minutes-2", "chat": 0, "first": "90 minutes", "cut": [false]}
+{"question": "minutes-2", "chat": 1, "first": "540 minutes", "cut": [false]}
+{"question": "sum-1", "chat": 0, "first": "10,868", "cut": [false]}
+{"question": "letter-6", "chat": 0, "first": "I", "cut": [false]}
+{"question": "sum-1", "chat": 1, "first": "10,868", "cut": [false]}
+{"question": "sum-1", "chat": 2, "first": "11,868", "cut": [false]}
+{"question": "letter-6", "chat": 1, "first": "I", "cut": [false]}
+{"question": "letter-6", "chat": 2, "first": "I", "cut": [false]}
+{"question": "weekday-1", "chat": 0, "first": "Thursday", "cut": [false]}
+{"question": "weekday-1", "chat": 1, "first": "Tuesday.", "cut": [false]}
+{"question": "weekday-1", "chat": 2, "first": "Thursday", "cut": [false]}
+{"question": "sum-5", "chat": 0, "first": "24,438", "cut": [false]}
+{"question": "sum-5", "chat": 1, "first": "19,438", "cut": [false]}
+{"question": "minutes-2", "chat": 2, "first": "There are 670 minutes between 8:24 and 14:44.", "cut": [false]}
+{"question": "sum-5", "chat": 2, "first": "14,438", "cut": [false]}
+{"question": "backwards-2", "chat": 2, "first": "sedniw", "cut": [false]}
+{"question": "backwards-2", "chat": 1, "first": "sedniw", "cut": [false]}
+{"question": "weekday-2", "chat": 0, "first": "Thursday", "cut": [false]}
+{"question": "backwards-2", "chat": 0, "first": "slluwn", "cut": [false]}
+{"question": "weekday-2", "chat": 1, "first": "Tuesday", "cut": [false]}
+{"question": "weekday-2", "chat": 2, "first": "Saturday", "cut": [false]}
+{"question": "percent-2", "chat": 0, "first": "292", "cut": [false]}
+{"question": "percent-2", "chat": 1, "first": "292", "cut": [false]}
+{"question": "percent-2", "chat": 2, "first": "292", "cut": [false]}
+{"question": "minutes-5", "chat": 0, "first": "164 minutes", "cut": [false]}
+{"question": "minutes-5", "chat": 1, "first": "146 minutes", "cut": [false]}
+{"question": "times-5", "chat": 0, "first": "1225", "cut": [false]}
+{"question": "times-5", "chat": 1, "first": "1225", "cut": [false]}
+{"question": "count-1", "chat": 0, "first": "3", "cut": [false]}
+{"question": "times-5", "chat": 2, "first": "1225", "cut": [false]}
+{"question": "count-1", "chat": 1, "first": "3", "cut": [false]}
+{"question": "count-1", "chat": 2, "first": "4", "cut": [false]}
+{"question": "count-4", "chat": 0, "first": "5", "cut": [false]}
+{"question": "count-4", "chat": 1, "first": "6", "cut": [false]}
+{"question": "count-4", "chat": 2, "first": "4", "cut": [false]}
+{"question": "backwards-1", "chat": 2, "first": "drawer", "cut": [false]}
+{"question": "letter-1", "chat": 0, "first": "J", "cut": [false]}
+{"question": "backwards-1", "chat": 1, "first": ".draegn", "cut": [false]}
+{"question": "backwards-1", "chat": 0, "first": "dnerag.", "cut": [false]}
+{"question": "letter-1", "chat": 1, "first": "J", "cut": [false]}
+{"question": "letter-1", "chat": 2, "first": "J", "cut": [false]}
+{"question": "percent-3", "chat": 0, "first": "273", "cut": [false]}
+{"question": "percent-3", "chat": 1, "first": "273", "cut": [false]}
+{"question": "percent-3", "chat": 2, "first": "273", "cut": [false]}
+{"question": "minutes-5", "chat": 2, "first": "The answer is 156 minutes. Here are the calculations: 10:59 - 6:46 = 4 hours and 13 minutes. Since there are 60 minutes in an hour, this is equal to 240 minutes + 13 minutes = 253 minutes. However, we need to subtract the 4 hours between 6:46 and 10:59, so it becomes 253 minutes - 240 minutes = 13 minutes. But remember, this is only the minutes from 0:00 to 6:46, we need to add the 143 minutes (4 hours x 60 minutes) to get the total duration, so 13 minutes + 143 minutes = 156 minutes.", "cut": [false]}

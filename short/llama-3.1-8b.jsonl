@@ -1,0 +1,180 @@
+{"question": "sum-3", "chat": 2, "first": "23,974", "cut": [false]}
+{"question": "sum-3", "chat": 1, "first": "23,974", "cut": [false]}
+{"question": "sum-3", "chat": 0, "first": "23,974", "cut": [false]}
+{"question": "backwards-6", "chat": 0, "first": "egnaro.", "cut": [false]}
+{"question": "backwards-6", "chat": 1, "first": "egnaro.", "cut": [false]}
+{"question": "backwards-6", "chat": 2, "first": "egnaro.", "cut": [false]}
+{"question": "percent-4", "chat": 0, "first": "258", "cut": [false]}
+{"question": "percent-4", "chat": 1, "first": "258", "cut": [false]}
+{"question": "percent-4", "chat": 2, "first": "258", "cut": [false]}
+{"question": "times-3", "chat": 0, "first": "4839", "cut": [false]}
+{"question": "times-3", "chat": 1, "first": "4839", "cut": [false]}
+{"question": "times-3", "chat": 2, "first": "4849", "cut": [false]}
+{"question": "times-6", "chat": 0, "first": "6380", "cut": [false]}
+{"question": "times-6", "chat": 1, "first": "6390", "cut": [false]}
+{"question": "price-6", "chat": 1, "first": "3 coffees at 3.25 = 9.75 \n6 cakes at 6.35 = £38.10 \nTotal cost: £47.85", "cut": [false]}
+{"question": "times-6", "chat": 2, "first": "6378", "cut": [false]}
+{"question": "price-1", "chat": 0, "first": "13.55", "cut": [false]}
+{"question": "price-6", "chat": 0, "first": "3 coffees at $3.25 each cost 3 * $3.25 = $9.75. \n6 cakes at $6.35 each cost 6 * $6.35 = $38.1. \nIn total, they cost $9.75 + $38.1 = $47.85", "cut": [false]}
+{"question": "price-6", "chat": 2, "first": "3 coffees at 3.25 each: 3 x 3.25 = 9.75\n6 cakes at 6.35 each: 6 x 6.35 = 38.1\nTotal cost: 9.75 + 38.1 = 47.85", "cut": [false]}
+{"question": "roman-2", "chat": 0, "first": "749", "cut": [false]}
+{"question": "roman-2", "chat": 1, "first": "749", "cut": [false]}
+{"question": "roman-2", "chat": 2, "first": "749", "cut": [false]}
+{"question": "roman-6", "chat": 0, "first": "220", "cut": [false]}
+{"question": "roman-6", "chat": 1, "first": "220", "cut": [false]}
+{"question": "roman-6", "chat": 2, "first": "220", "cut": [false]}
+{"question": "price-5", "chat": 1, "first": "9.15", "cut": [false]}
+{"question": "price-1", "chat": 2, "first": "5 coffees at 4.05 = 20.25\n3 cakes at 3.10 = 9.30\nTotal cost = 20.25 + 9.30 = 29.55", "cut": [false]}
+{"question": "backwards-4", "chat": 0, "first": "tenalp.", "cut": [false]}
+{"question": "backwards-4", "chat": 1, "first": "tenalp", "cut": [false]}
+{"question": "price-1", "chat": 1, "first": "Total cost for 5 coffees: 5 * 4.05 = 20.25\nTotal cost for 3 cakes: 3 * 3.10 = 9.30\nTotal cost: 20.25 + 9.30 = 29.55", "cut": [false]}
+{"question": "backwards-4", "chat": 2, "first": "tenalp", "cut": [false]}
+{"question": "sum-2", "chat": 0, "first": "11,733", "cut": [false]}
+{"question": "sum-2", "chat": 1, "first": "12,733", "cut": [false]}
+{"question": "sum-2", "chat": 2, "first": "12,733", "cut": [false]}
+{"question": "price-5", "chat": 0, "first": "2 coffees: 2 * 2.90 = 5.80 \n3 cakes: 3 * 4.25 = 12.75 \nTotal: 5.80 + 12.75 = 18.55", "cut": [false]}
+{"question": "price-5", "chat": 2, "first": "2 coffees at 2.90 each is 2 * 2.90 = 5.80, and 3 cakes at 4.25 each is 3 * 4.25 = 12.75, so together it costs 5.80 + 12.75 = 18.55.", "cut": [false]}
+{"question": "percent-5", "chat": 0, "first": "18", "cut": [false]}
+{"question": "percent-5", "chat": 1, "first": "18.", "cut": [false]}
+{"question": "price-2", "chat": 0, "first": "4 coffees at 3.50: 4 * 3.50 = £14\n3 cakes at 5.75: 3 * 5.75 = £17.25\nTogether: £14 + £17.25 = £31.25", "cut": [false]}
+{"question": "percent-5", "chat": 2, "first": "18", "cut": [false]}
+{"question": "times-4", "chat": 0, "first": "1628", "cut": [false]}
+{"question": "times-4", "chat": 1, "first": "1628", "cut": [false]}
+{"question": "percent-6", "chat": 0, "first": "395", "cut": [false]}
+{"question": "times-4", "chat": 2, "first": "1628", "cut": [false]}
+{"question": "percent-6", "chat": 1, "first": "395", "cut": [false]}
+{"question": "price-2", "chat": 1, "first": "4 coffees at 3.50: 4 * 3.50 = 14.00 \n3 cakes at 5.75: 3 * 5.75 = 17.25 \nTotal cost: 14.00 + 17.25 = 31.25", "cut": [false]}
+{"question": "price-2", "chat": 2, "first": "4 coffees at 3.50 = 14, \n3 cakes at 5.75 = 17.25, \nTotal = 14 + 17.25 = 31.25.", "cut": [false]}
+{"question": "percent-6", "chat": 2, "first": "395.00", "cut": [false]}
+{"question": "sum-6", "chat": 0, "first": "21,233", "cut": [false]}
+{"question": "letter-2", "chat": 0, "first": "N", "cut": [false]}
+{"question": "sum-6", "chat": 1, "first": "21,233", "cut": [false]}
+{"question": "sum-6", "chat": 2, "first": "21,233", "cut": [false]}
+{"question": "letter-2", "chat": 1, "first": "N", "cut": [false]}
+{"question": "letter-2", "chat": 2, "first": "M", "cut": [false]}
+{"question": "minutes-4", "chat": 0, "first": "746 minutes", "cut": [false]}
+{"question": "minutes-4", "chat": 1, "first": "1569 minutes", "cut": [false]}
+{"question": "weekday-6", "chat": 0, "first": "Monday.", "cut": [false]}
+{"question": "minutes-4", "chat": 2, "first": "1317 minutes.", "cut": [false]}
+{"question": "weekday-6", "chat": 1, "first": "Sunday.", "cut": [false]}
+{"question": "weekday-6", "chat": 2, "first": "Monday", "cut": [false]}
+{"question": "count-5", "chat": 1, "first": "5", "cut": [false]}
+{"question": "count-5", "chat": 0, "first": "3 times.", "cut": [false]}
+{"question": "count-6", "chat": 0, "first": "5", "cut": [false]}
+{"question": "count-5", "chat": 2, "first": "6 times.", "cut": [false]}
+{"question": "count-6", "chat": 1, "first": "4", "cut": [false]}
+{"question": "count-6", "chat": 2, "first": "5", "cut": [false]}
+{"question": "letter-5", "chat": 0, "first": "M", "cut": [false]}
+{"question": "letter-5", "chat": 2, "first": "L", "cut": [false]}
+{"question": "letter-5", "chat": 1, "first": "L.", "cut": [false]}
+{"question": "roman-4", "chat": 0, "first": "1912", "cut": [false]}
+{"question": "roman-4", "chat": 1, "first": "1912", "cut": [false]}
+{"question": "weekday-5", "chat": 1, "first": "Sunday", "cut": [false]}
+{"question": "roman-4", "chat": 2, "first": "1912", "cut": [false]}
+{"question": "weekday-5", "chat": 0, "first": "Sunday.", "cut": [false]}
+{"question": "weekday-5", "chat": 2, "first": "Saturday", "cut": [false]}
+{"question": "minutes-1", "chat": 0, "first": "398 minutes", "cut": [false]}
+{"question": "minutes-1", "chat": 1, "first": "757 minutes", "cut": [false]}
+{"question": "minutes-1", "chat": 2, "first": "445 minutes", "cut": [false]}
+{"question": "count-3", "chat": 0, "first": "4", "cut": [false]}
+{"question": "count-3", "chat": 1, "first": "4", "cut": [false]}
+{"question": "count-3", "chat": 2, "first": "4", "cut": [false]}
+{"question": "backwards-5", "chat": 0, "first": "Remuss.", "cut": [false]}
+{"question": "backwards-5", "chat": 1, "first": "remuss", "cut": [false]}
+{"question": "backwards-5", "chat": 2, "first": "remmuS.", "cut": [false]}
+{"question": "weekday-4", "chat": 0, "first": "Monday.", "cut": [false]}
+{"question": "weekday-4", "chat": 1, "first": "Sunday", "cut": [false]}
+{"question": "weekday-4", "chat": 2, "first": "Sunday", "cut": [false]}
+{"question": "letter-4", "chat": 0, "first": "E.", "cut": [false]}
+{"question": "letter-4", "chat": 1, "first": "E", "cut": [false]}
+{"question": "letter-4", "chat": 2, "first": "E", "cut": [false]}
+{"question": "weekday-3", "chat": 0, "first": "Monday.", "cut": [false]}
+{"question": "price-4", "chat": 1, "first": "3 coffees at 2.40: 3 x 2.40 = 7.20\n5 cakes at 3.50: 5 x 3.50 = 17.50\nTotal cost: 7.20 + 17.50 = 24.70", "cut": [false]}
+{"question": "weekday-3", "chat": 1, "first": "Monday.", "cut": [false]}
+{"question": "weekday-3", "chat": 2, "first": "Monday.", "cut": [false]}
+{"question": "price-4", "chat": 2, "first": "3 coffees at 2.40 each cost: 3 * 2.40 = 7.20\n5 cakes at 3.50 each cost: 5 * 3.50 = 17.50\nTotal cost: 7.20 + 17.50 = 24.70", "cut": [false]}
+{"question": "price-4", "chat": 0, "first": "3 coffees at 2.40 would be 3 * 2.40 = £7.20. \n5 cakes at 3.50 would be 5 * 3.50 = £17.50. \nTogether, they cost 7.20 + 17.50 = £24.70.", "cut": [false]}
+{"question": "roman-1", "chat": 0, "first": "387", "cut": [false]}
+{"question": "roman-1", "chat": 1, "first": "387", "cut": [false]}
+{"question": "roman-1", "chat": 2, "first": "387.", "cut": [false]}
+{"question": "roman-3", "chat": 0, "first": "1689", "cut": [false]}
+{"question": "price-3", "chat": 2, "first": "£29.40", "cut": [false]}
+{"question": "roman-3", "chat": 1, "first": "1699", "cut": [false]}
+{"question": "roman-3", "chat": 2, "first": "1719", "cut": [false]}
+{"question": "minutes-3", "chat": 0, "first": "228 minutes", "cut": [false]}
+{"question": "minutes-3", "chat": 1, "first": "266 minutes", "cut": [false]}
+{"question": "minutes-3", "chat": 2, "first": "238 minutes", "cut": [false]}
+{"question": "minutes-6", "chat": 0, "first": "745 minutes", "cut": [false]}
+{"question": "minutes-6", "chat": 1, "first": "987 minutes", "cut": [false]}
+{"question": "minutes-6", "chat": 2, "first": "349 minutes", "cut": [false]}
+{"question": "count-2", "chat": 0, "first": "5", "cut": [false]}
+{"question": "count-2", "chat": 1, "first": "5", "cut": [false]}
+{"question": "count-2", "chat": 2, "first": "4", "cut": [false]}
+{"question": "times-1", "chat": 0, "first": "4136", "cut": [false]}
+{"question": "times-1", "chat": 1, "first": "4138", "cut": [false]}
+{"question": "times-1", "chat": 2, "first": "4128", "cut": [false]}
+{"question": "letter-3", "chat": 0, "first": "I.", "cut": [false]}
+{"question": "letter-3", "chat": 1, "first": "I.", "cut": [false]}
+{"question": "letter-3", "chat": 2, "first": "I.", "cut": [false]}
+{"question": "sum-4", "chat": 0, "first": "19,609", "cut": [false]}
+{"question": "sum-4", "chat": 1, "first": "14,609", "cut": [false]}
+{"question": "sum-4", "chat": 2, "first": "21,609", "cut": [false]}
+{"question": "roman-5", "chat": 0, "first": "301", "cut": [false]}
+{"question": "roman-5", "chat": 1, "first": "213", "cut": [false]}
+{"question": "roman-5", "chat": 2, "first": "213", "cut": [false]}
+{"question": "times-2", "chat": 0, "first": "2506", "cut": [false]}
+{"question": "times-2", "chat": 1, "first": "2516", "cut": [false]}
+{"question": "times-2", "chat": 2, "first": "2516", "cut": [false]}
+{"question": "backwards-3", "chat": 0, "first": "eltnob", "cut": [false]}
+{"question": "price-3", "chat": 0, "first": "6 coffees at 4.90 each: 6 * 4.90 = 29.40\n6 cakes at 6.10 each: 6 * 6.10 = 36.60\nTotal cost: 29.40 + 36.60 = 66.00", "cut": [false]}
+{"question": "price-3", "chat": 1, "first": "6 coffees at 4.90 each: 6 * 4.90 = 29.40\n6 cakes at 6.10 each: 6 * 6.10 = 36.60\nTotal: 29.40 + 36.60 = 66.00", "cut": [false]}
+{"question": "backwards-3", "chat": 1, "first": "elttob", "cut": [false]}
+{"question": "backwards-3", "chat": 2, "first": "elttob", "cut": [false]}
+{"question": "percent-1", "chat": 0, "first": "80", "cut": [false]}
+{"question": "percent-1", "chat": 1, "first": "80", "cut": [false]}
+{"question": "percent-1", "chat": 2, "first": "80", "cut": [false]}
+{"question": "minutes-2", "chat": 0, "first": "706", "cut": [false]}
+{"question": "minutes-2", "chat": 1, "first": "756 minutes", "cut": [false]}
+{"question": "minutes-2", "chat": 2, "first": "706 minutes", "cut": [false]}
+{"question": "sum-1", "chat": 0, "first": "12,868.", "cut": [false]}
+{"question": "sum-1", "chat": 2, "first": "22,868", "cut": [false]}
+{"question": "sum-1", "chat": 1, "first": "13,868.", "cut": [false]}
+{"question": "letter-6", "chat": 0, "first": "I.", "cut": [false]}
+{"question": "letter-6", "chat": 1, "first": "I.", "cut": [false]}
+{"question": "letter-6", "chat": 2, "first": "I.", "cut": [false]}
+{"question": "weekday-1", "chat": 0, "first": "Sunday.", "cut": [false]}
+{"question": "weekday-1", "chat": 1, "first": "Sunday.", "cut": [false]}
+{"question": "weekday-1", "chat": 2, "first": "Sunday", "cut": [false]}
+{"question": "sum-5", "chat": 2, "first": "18,458", "cut": [false]}
+{"question": "sum-5", "chat": 0, "first": "18,458.", "cut": [false]}
+{"question": "sum-5", "chat": 1, "first": "18,458.", "cut": [false]}
+{"question": "backwards-2", "chat": 0, "first": "wodniw", "cut": [false]}
+{"question": "weekday-2", "chat": 0, "first": "Sunday", "cut": [false]}
+{"question": "weekday-2", "chat": 1, "first": "Sunday", "cut": [false]}
+{"question": "backwards-2", "chat": 1, "first": "wodniw", "cut": [false]}
+{"question": "backwards-2", "chat": 2, "first": "wodniw", "cut": [false]}
+{"question": "weekday-2", "chat": 2, "first": "Wednesday.", "cut": [false]}
+{"question": "percent-2", "chat": 0, "first": "292", "cut": [false]}
+{"question": "percent-2", "chat": 1, "first": "292", "cut": [false]}
+{"question": "percent-2", "chat": 2, "first": "292", "cut": [false]}
+{"question": "minutes-5", "chat": 0, "first": "359 minutes", "cut": [false]}
+{"question": "minutes-5", "chat": 2, "first": "403 minutes", "cut": [false]}
+{"question": "times-5", "chat": 0, "first": "1225", "cut": [false]}
+{"question": "minutes-5", "chat": 1, "first": "397 minutes.", "cut": [false]}
+{"question": "times-5", "chat": 1, "first": "1225", "cut": [false]}
+{"question": "count-1", "chat": 0, "first": "4", "cut": [false]}
+{"question": "times-5", "chat": 2, "first": "1225", "cut": [false]}
+{"question": "count-1", "chat": 1, "first": "4 times.", "cut": [false]}
+{"question": "count-1", "chat": 2, "first": "5", "cut": [false]}
+{"question": "count-4", "chat": 0, "first": "5", "cut": [false]}
+{"question": "count-4", "chat": 1, "first": "6", "cut": [false]}
+{"question": "count-4", "chat": 2, "first": "4", "cut": [false]}
+{"question": "backwards-1", "chat": 1, "first": "denrag", "cut": [false]}
+{"question": "backwards-1", "chat": 0, "first": "dneerg.", "cut": [false]}
+{"question": "backwards-1", "chat": 2, "first": "nadereg.", "cut": [false]}
+{"question": "letter-1", "chat": 1, "first": "E", "cut": [false]}
+{"question": "letter-1", "chat": 0, "first": "E.", "cut": [false]}
+{"question": "letter-1", "chat": 2, "first": "E", "cut": [false]}
+{"question": "percent-3", "chat": 2, "first": "271", "cut": [false]}
+{"question": "percent-3", "chat": 0, "first": "273.9", "cut": [false]}
+{"question": "percent-3", "chat": 1, "first": "268.5", "cut": [false]}

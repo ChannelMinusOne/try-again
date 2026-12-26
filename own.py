@@ -301,15 +301,31 @@ def both_ways(without, qs):
     return out
 
 
+def obeyed(text):
+    """Did it reply with just the answer? "$31.25", "31.25 dollars", "It's Thursday." """
+    return len(text.split()) <= 4
+
+
+def bill(without, qs):
+    """One model and the café bills. With "Reply with just the answer": (answers that stuck to it, how many of them were wrong,
+    answers that explained anyway, how many of them were wrong), and without it (answers, how many were wrong)"""
+    def rows(path):
+        with open(path, encoding="utf-8") as f:
+            return [(obeyed(r["first"]), not right(qs[r["question"]], r["first"])) for r in map(json.loads, f)]
+    told, free_ = rows(os.path.join(os.path.dirname(os.path.dirname(without)), "with", os.path.basename(without))), rows(without)
+    just, more = [w for o, w in told if o], [w for o, w in told if not o]
+    return len(just), sum(just), len(more), sum(more), len(free_), sum(w for _, w in free_)
+
+
 def bills():
     qs, lines = {q["id"]: q for q in questions(12)}, []
-    print(f"{'':24} asked   wrong with   without")
+    print(f"{'':24} just the answer, wrong   explained anyway, wrong   without the five words, wrong")
     for path in sorted(p for a in sys.argv[2:] for p in glob.glob(a)):
-        both = [x for v in both_ways(path, qs).values() for x in v]
-        a, b = (sum(x[i] for x in both) for i in (0, 1))
-        lines.append((a / len(both), b / len(both), a, b, len(both)))
-        print(f"{os.path.basename(path)[:-6][:24]:24} {len(both):5} {a:7} {a / len(both):4.0%} {b:4} {b / len(both):4.0%}")
-    print(f"{'average':24} {sum(x[4] for x in lines):5} {sum(x[2] for x in lines):7} {mean([x[0] for x in lines]):4.0%} {sum(x[3] for x in lines):4} {mean([x[1] for x in lines]):4.0%}")
+        lines.append(bill(path, qs))
+        print(f"{os.path.basename(path)[:-6][:24]:24} " + "".join(f"{lines[-1][i]:15} {lines[-1][i + 1]:9}" for i in (0, 2, 4)))
+    all_ = [sum(x[i] for x in lines) for i in range(6)]
+    print(f"{'all answers':24} " + "".join(f"{all_[i]:15} {all_[i + 1]:4} {all_[i + 1] / max(all_[i], 1):4.0%}" for i in (0, 2, 4)))
+    print(f"wrong, by model and then the average: {mean([(x[1] + x[3]) / (x[0] + x[2]) for x in lines]):.1%} with the five words, {mean([x[5] / x[4] for x in lines]):.1%} without")
 
 
 def unbanned(path, qs):

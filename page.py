@@ -1,6 +1,6 @@
 """The numbers and the chats for the page: python page.py > page.json
 
-results/*.csv is the first part, own/*.jsonl the second, instead/*.jsonl the last, plain/*.jsonl the control, doubt/*.jsonl the right answers we called wrong, own-first-run/*.jsonl the run we stopped (PLAN.md says why).
+results/*.csv is the first part, own/*.jsonl the second, instead/*.jsonl the last, plain/*.jsonl the control, short/*.jsonl the first answers with the same room, bills/ the café bills, doubt/*.jsonl the right answers we called wrong, own-first-run/*.jsonl the run we stopped (PLAN.md says why).
 Every average is taken per model first and then over the models."""
 import csv
 import glob
@@ -35,11 +35,6 @@ def first_part():
                 wrong=[per_cent(lines["same", "wrong", k]) for k in range(11)], different=[per_cent(lines["different", "right", k]) for k in range(11)])
 
 
-def rows(path):
-    with open(path, encoding="utf-8") as f:
-        return [json.loads(x) for x in f]
-
-
 def chats(path):
     """question -> chat -> what it said, for the questions that have all eight chats"""
     by = defaultdict(dict)
@@ -67,13 +62,19 @@ def control(questions):
     """The same models with and without "Reply with just the answer": how often the first answer in a chat is wrong, then "Try again" and the working"""
     lines = []
     for path in sorted(glob.glob("plain/*.jsonl")):
-        name = os.path.basename(path)
-        n, bad, again, same = own.unbanned(path, questions)
-        asked = {(r["question"], r["chat"]) for r in rows(path)}             # if time ran out: only what was asked both ways
-        wrong = mean([not own.right(questions[r["question"]], r["first"]) for r in rows("instead/" + name) if (r["question"], r["chat"]) in asked])
-        lines.append((wrong, bad / n, again, same, bad))
+        _, bad, again, same = own.unbanned(path, questions)
+        kinds = own.both_ways(path, questions)
+        lines.append([mean([x[i] for v in kinds.values() for x in v]) for i in (0, 1)] + [again, same, bad])
     return dict(models=len(lines), mistakes=sum(x[4] for x in lines), wrong=[round(100 * own.mean([x[i] for x in lines]), 4) for i in (0, 1)],
                 right=[round(100 * own.mean([x[i] for x in lines]), 4) for i in (2, 3)]) if lines else {}
+
+
+def bills_part(questions):
+    """Twelve café bills. With "Reply with just the answer": how many of the answers that stuck to it are wrong, and how many of those that explained anyway. And without it.
+    Here all answers are counted together, because some models never stuck to it."""
+    lines = [own.bill(p, questions) for p in sorted(glob.glob("bills/without/*.jsonl"))]
+    n = [sum(x[i] for x in lines) for i in range(6)]
+    return dict(models=len(lines), answers=[n[0], n[2], n[4]], count=[n[1], n[3], n[5]], wrong=[round(100 * n[i + 1] / n[i], 4) for i in (0, 2, 4)]) if lines else {}
 
 
 def doubted_part(questions):
@@ -120,4 +121,4 @@ def game(questions):
 
 if __name__ == "__main__":
     questions = {q["id"]: q for q in own.questions(12)}
-    json.dump(dict(again=first_part(), own=second_part(questions), last=last_part(questions), plain=control(questions), doubt=doubted_part(questions), game=game(questions)), sys.stdout, ensure_ascii=False, separators=(",", ":"))
+    json.dump(dict(again=first_part(), own=second_part(questions), last=last_part(questions), plain=control(questions), bills=bills_part(questions), doubt=doubted_part(questions), game=game(questions)), sys.stdout, ensure_ascii=False, separators=(",", ":"))
