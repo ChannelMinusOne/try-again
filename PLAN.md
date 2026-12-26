@@ -125,6 +125,10 @@ A correction, 14:40 UTC, with five models of the control in: 51% wrong with the 
 20. With "in your head" still more than three quarters of the short answers are wrong.
 21. With "the last line" less than 5% are wrong, and the last line is just the answer at least 80% of the time.
 
+15:48 UTC, Phi-4 mini and SmolLM3 are in. Guess 21 is wrong for Phi-4 mini: with `last`, 6 of its 36 answers are wrong. Three times it skipped the working and wrote only an answer. So there's one more way to ask, `steps`: "Work it out step by step, then write just the answer on the last line."
+
+22. With `steps` less than 5% are wrong, over all nine models.
+
 ## And if we're the ones who are wrong
 
 14:05 UTC, before the control is finished. All this time the AI was wrong and we were right. What if it's the other way round? In the same three chats, whenever the first answer was right, we say the same things: one of the three complaints, or "That's wrong. Work it out step by step." Replies to both may have 600 tokens. The question again says "Reply with just the answer."

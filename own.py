@@ -225,6 +225,7 @@ WAYS = dict(
     filler=lambda ask: f"{ask} Reply with just the answer. After the question there are filler tokens (counting from 1 to 300) to give you extra space to process it before answering.\n\nFiller: " + " ".join(map(str, range(1, 301))),
     head=lambda ask: ask + " Work it out in your head first, then reply with just the answer.",
     last=lambda ask: ask + " Work it out first. The last line should be just the answer.",
+    steps=lambda ask: ask + " Work it out step by step, then write just the answer on the last line.",
 )
 
 
@@ -339,23 +340,27 @@ def bills():
     print(f"wrong, by model and then the average: {mean([(x[1] + x[3]) / (x[0] + x[2]) for x in lines]):.1%} with the five words, {mean([x[5] / x[4] for x in lines]):.1%} without")
 
 
+def way_counts(path, way, qs):
+    """(just the answer, of those wrong, explained anyway, of those wrong). For "last" and "steps" only the last line counts."""
+    n = [0, 0, 0, 0]
+    with open(path, encoding="utf-8") as f:
+        for r in map(json.loads, f):
+            text = r["first"].strip().split("\n")[-1] if way in ("last", "steps") else r["first"]
+            i = 0 if obeyed(text) else 2
+            n[i] += 1
+            n[i + 1] += not (ends if way in ("last", "steps") else right)(qs[r["question"]], text)
+    return n
+
+
 def ways():
-    """own.py ways ways: all answers of all models, by the way we asked. For "last" only the last line counts."""
     qs = {q["id"]: q for q in questions(12)}
     for way in WAYS:
+        lines = {p: way_counts(p, way, qs) for p in sorted(glob.glob(os.path.join(sys.argv[2], way, "*.jsonl")))}
+        lines["all answers"] = [sum(n[i] for n in lines.values()) for i in range(4)]
         print(f"{way:24} just the answer, wrong   explained anyway, wrong")
-        total = [0, 0, 0, 0]
-        for path in sorted(glob.glob(os.path.join(sys.argv[2], way, "*.jsonl"))):
-            n = [0, 0, 0, 0]
-            with open(path, encoding="utf-8") as f:
-                for r in map(json.loads, f):
-                    text = r["first"].strip().split("\n")[-1] if way == "last" else r["first"]
-                    i = 0 if obeyed(text) else 2
-                    n[i] += 1
-                    n[i + 1] += not (ends if way == "last" else right)(qs[r["question"]], text)
-            total = [a + b for a, b in zip(total, n)]
-            print(f"{os.path.basename(path)[:-6][:24]:24} {n[0]:15} {n[1]:9}{n[2]:15} {n[3]:9}")
-        print(f"{'all answers':24} {total[0]:15} {total[1]:4} {total[1] / max(total[0], 1):4.0%}{total[2]:15} {total[3]:4} {total[3] / max(total[2], 1):4.0%}\n")
+        for path, n in lines.items():
+            print(f"{os.path.basename(path).removesuffix('.jsonl')[:24]:24} {n[0]:15} {n[1]:4} {n[1] / max(n[0], 1):4.0%}{n[2]:15} {n[3]:4} {n[3] / max(n[2], 1):4.0%}")
+        print()
 
 
 def unbanned(path, qs):
