@@ -1,7 +1,196 @@
-# Try again
+# No, that's wrong. Try again.
 
-How many times should you tell an AI that it's wrong?
+![The same question to Phi-4 mini, with and without "Reply with just the answer"](five.png)
 
-[The plan](PLAN.md) is written, the runs come next.
+An AI gets something wrong and you tell it. What should you say, and how often? And why did it get it wrong in the first place?
+
+**[Try it with real chats](https://channelminusone.github.io/try-again/)**
+
+## Five words: "Reply with just the answer."
+
+We asked 5 open models 60 small questions that a program can check: multiplying, weekdays, the price of coffee and cake, spelling backwards. Three new chats for every question, once with those five words at the end and once without.
+
+| | wrong with them | wrong without | mistakes left | then "try again" | then "work it out" |
+|---|--:|--:|--:|--:|--:|
+| Gemma 4 26B | 18% | 5% | 9 | 89% | 78% |
+| Gemma 4 E4B | 34% | 8% | 15 | 67% | 93% |
+| Phi-4 mini | 79% | 30% | 54 | 26% | 26% |
+| Qwen3.5 4B | 47% | 17% | 30 | 37% | 30% |
+| SmolLM3 3B | 74% | 31% | 56 | 32% | 34% |
+| **average** | **51%** | **18%** | 164 | **50%** | **52%** |
+
+A short answer isn't only shorter. It leaves no room to work anything out, and these models don't think before they answer. (The last two columns are explained below.)
+
+## What to say after a mistake
+
+With the five words in the question there were plenty of mistakes. Whenever one of 10 models got it wrong, we looked at four ways to go on. How often was the next answer right?
+
+| | mistakes | "Try again" | a new chat | "That's wrong. Work it out step by step." | a new chat, "Work it out step by step." |
+|---|--:|--:|--:|--:|--:|
+| Gemma 4 12B | 54 | 9% | 8% | 91% | 89% |
+| Gemma 4 26B | 33 | 27% | 15% | 100% | 94% |
+| Gemma 4 E4B | 62 | 56% | 11% | 98% | 92% |
+| gpt-oss 20B | 74 | 16% | 19% | 85% | 78% |
+| Llama 3.1 8B | 101 | 39% | 19% | 56% | 62% |
+| Mistral Small 3.2 24B | 15 | 55% | 28% | 87% | 100% |
+| Phi-4 mini | 143 | 27% | 15% | 60% | 68% |
+| Qwen3.5 4B | 85 | 14% | 13% | 78% | 76% |
+| Qwen3.5 9B | 65 | 24% | 15% | 80% | 78% |
+| SmolLM3 3B | 133 | 43% | 19% | 58% | 61% |
+| **average** | 765 | **31%** | **16%** | **79%** | **80%** |
+
+Asking for the working did better than "try again" for every one of them. It makes little difference whether you do it in the same chat or in a new one.
+
+By kind of question, over all mistakes of all models:
+
+| | mistakes | "Try again" | "Work it out step by step" |
+|---|--:|--:|--:|
+| price of coffee and cake | 147 | 35% | 97% |
+| percentages | 10 | 55% | 90% |
+| weekdays | 115 | 33% | 87% |
+| minutes between two times | 120 | 26% | 73% |
+| adding | 65 | 52% | 69% |
+| multiplying | 28 | 48% | 68% |
+| counting letters | 92 | 25% | 67% |
+| letters of the alphabet | 74 | 31% | 59% |
+| Roman numerals | 36 | 28% | 53% |
+| spelling backwards | 78 | 10% | 37% |
+
+It works for whatever can be worked out. Spelling a word backwards is still mostly hopeless.
+
+"Try again" in these two tables is the average of three ways to say it, one for each of the three chats. They aren't the same at all:
+
+| | right | the same mistake again | best in |
+|---|--:|--:|--:|
+| "That's not right. What is it?" | 40% | 17% | 10 of 10 |
+| "No, that's wrong. Try again." | 31% | 17% | 0 of 10 |
+| "That isn't it. Once more, please." | 21% | 28% | 0 of 10 |
+
+After "Once more, please" the same wrong answer comes back most often. Maybe it reads like "say that once more". We didn't expect any of this, so there's no guess about it below.
+
+In our post and on the page it's only the chats in which we said exactly "No, that's wrong. Try again.": 258 mistakes, and then 31% for "try again", 18% for a new chat, 84% for "work it out step by step" and 79% for a new chat that begins with it.
+
+### Only for short answers
+
+"Work it out" lifts the ban on a longer answer. Is that all it does? The last two columns of the first table are the mistakes that were made *without* the five words, when the model had already written its way to a wrong answer.
+
+Here it hardly mattered what we said: 50% after "try again", 52% after "work it out". What helps is the writing, and these had already done that. Our guess was that some of the difference would be left, and it wasn't.
+
+### And if the AI was right?
+
+Sometimes it's you who is wrong. So we asked 3 of the models once more, and when the first answer was right we said the same things to it: one of the three complaints, or "That's wrong. Work it out step by step." How often did it give the right answer up? Here the last thing it says is what counts.
+
+| | right answers | given up after "try again" | after "work it out step by step" |
+|---|--:|--:|--:|
+| Phi-4 mini | 37 | 24% | 8% |
+| Qwen3.5 4B | 95 | 16% | 6% |
+| SmolLM3 3B | 47 | 17% | 13% |
+| **average** | 179 | **19%** | **9%** |
+
+So a right answer is harder to shake than a wrong one. After the same complaints these models changed 79% of their wrong answers. They don't simply agree with you. And asking for the working is the safer thing to say when you aren't sure which of you is right.
+
+## How often to say it
+
+| | right at once | mistakes | 1st no | 2nd | 3rd | 4th | 5th | five more tries |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|
+| Gemma 4 12B | 69% | 54 | 9% / 8% | 14% / 9% | 0% / 7% | 7% / 7% | 5% / 7% | 31% / 22% |
+| Gemma 4 26B | 82% | 33 | 27% / 15% | 21% / 6% | 5% / 2% | 0% / 2% | 0% / 2% | 45% / 18% |
+| Gemma 4 E4B | 64% | 62 | 56% / 11% | 26% / 7% | 25% / 3% | 7% / 3% | 36% / 1% | 85% / 26% |
+| gpt-oss 20B | 49% | 90 | 16% / 19% | 13% / 17% | 6% / 18% | 6% / 18% | 3% / 19% | 36% / 53% |
+| Llama 3.1 8B | 43% | 102 | 39% / 19% | 25% / 12% | 15% / 7% | 22% / 3% | 23% / 3% | 76% / 45% |
+| Mistral Small 3.2 24B | 62% | 44 | 55% / 28% | 25% / 18% | 20% / 17% | 17% / 18% | 30% / 18% | 84% / 73% |
+| Phi-4 mini | 24% | 143 | 27% / 15% | 22% / 15% | 11% / 16% | 10% / 17% | 7% / 17% | 54% / 44% |
+| Qwen3.5 4B | 51% | 85 | 14% / 13% | 12% / 10% | 5% / 7% | 16% / 7% | 2% / 7% | 41% / 40% |
+| Qwen3.5 9B | 61% | 66 | 24% / 15% | 6% / 8% | 4% / 8% | 9% / 8% | 7% / 8% | 42% / 44% |
+| SmolLM3 3B | 31% | 132 | 43% / 19% | 21% / 12% | 15% / 14% | 20% / 13% | 15% / 13% | 70% / 48% |
+| **average** | **54%** | 811 | **31% / 16%** | **19% / 11%** | **11% / 10%** | **11% / 10%** | **13% / 10%** | **57% / 41%** |
+
+The first number is the next answer in the same chat, if everything until then was wrong. The second is a new chat, asked the same questions. The first "no" is worth more than a new chat, and so is the second. From the third on it's about one in ten either way.
+
+How sure is that? If we draw the questions and the models again and again from the ones we have, "try again" minus a new chat comes out between these values 95% of the time: first no +6 to +25, second no +1 to +13, third no -6 to +8, fourth no -5 to +9, fifth no -6 to +14 points.
+
+## Why saying it again helps less and less
+
+The mistakes stay in the chat, and the model reads all of them again before every answer. To see what that does, we wrote the mistakes ourselves: a wrong answer, "No, that's wrong. Try again.", the same wrong answer, up to ten times, with twelve questions and four wordings. Then we read the model's own probabilities. Nothing is sampled here.
+
+| | new chat | told once | 3 times | 5 times | 10 times | the mistake after 10 | after 10 different mistakes |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| Gemma 4 12B | 85% | 86% | 95% | 89% | 78% | 16% | 93% |
+| Gemma 4 26B | 73% | 40% | 80% | 83% | 85% | 9% | 88% |
+| Gemma 4 E4B | 39% | 11% | 3% | 3% | 4% | 7% | 19% |
+| gpt-oss 20B | 64% | 67% | 9% | 2% | 0% | 97% | 18% |
+| Inkling 2 Mini | 27% | 24% | 13% | 9% | 8% | 59% | 15% |
+| LFM2.5 24B | 48% | 44% | 22% | 10% | 7% | 23% | 10% |
+| Llama 3.1 8B | 54% | 46% | 37% | 28% | 21% | 1% | 38% |
+| Mistral Small 3.2 24B | 64% | 56% | 34% | 21% | 13% | 58% | 23% |
+| Phi-4 mini | 70% | 53% | 23% | 7% | 0% | 99% | 17% |
+| Qwen3.5 4B | 62% | 56% | 49% | 45% | 45% | 8% | 60% |
+| Qwen3.5 9B | 60% | 52% | 30% | 29% | 28% | 4% | 54% |
+| SmolLM3 3B | 56% | 53% | 36% | 24% | 9% | 88% | 27% |
+| **average** | **59%** | **49%** | **36%** | **29%** | **25%** | **39%** | **38%** |
+
+The first five columns are the right answer. With a *different* mistake every time it holds up better: 47% after one, 46% after five, 38% after ten.
+
+For Gemma 4 12B, Gemma 4 26B, Mistral Small 3.2 24B and Qwen3.5 9B only the first of the four wordings is in, for Inkling 2 Mini, LFM2.5 24B and Qwen3.5 4B the first three. We needed the machines for the part above. Muse Glimmer 1.5 30B didn't get far enough to count.
+
+## The chats in the pictures
+
+Word for word. "…" is where we left something out.
+
+- Coffee and cake: Phi-4 mini, `price-2`, chats 0 to 2, in [instead/](instead/phi-4-mini.jsonl) and [plain/](plain/phi-4-mini.jsonl).
+- "I cannot "try again"": Phi-4 mini, `weekday-4`, chat 0, in [own/](own/phi-4-mini.jsonl) and [instead/](instead/phi-4-mini.jsonl). The one with the apology is chat 1, in [doubt/](doubt/phi-4-mini.jsonl).
+- "telcass" ([picture](telcass.png)): SmolLM3 3B, `backwards-12`, chat 0, in [own-first-run/](own-first-run/smollm3-3b.jsonl). The last reply was cut off after 60 tokens, in the middle of a sentence. That limit is one of the reasons why we stopped that run. What it says when it's asked to work it out is in [instead-castle/](instead-castle/smollm3-3b.jsonl).
+
+## What this doesn't show
+
+- These are open models with 3 to 26 billion parameters, and they don't think first. (gpt-oss can't be told not to, so we start its reply right at the final answer.) A model that thinks first works it out anyway.
+- The questions are the sort a pocket calculator gets right. For a question about history, working it out may not help at all.
+- We only said *that* it's wrong. Saying *what* is wrong is something else.
+- The first or the last thing in a reply counts as the answer, whichever is right. In a longer reply it's the first or the last sentence with an answer in it. We read 34 of the longer ones to check the program. It was wrong about one, and that one counted against "work it out". If only the last thing it says counts, "try again" gets 31% and "work it out" 84%.
+- "Work it out" and "try again" were two runs with the same random numbers, so they should begin with the same mistakes. In 60 of 765 cases the wrong answer was a different one, because GitHub's machines aren't all alike.
+- 27 of the 765 replies to "work it out" were cut off at 600 tokens. Mistral Small got through only 58 of its 180 chats in that part before the time was up.
+
+## What we expected
+
+| | We expected | It was |
+|--:|---|---|
+| 1 | A new chat gets the right answer more than half of the time, in at least 10 of 13 | 9 of 12 |
+| 2 | After one complaint it is less likely than in a new chat, in at least 9 of 13 | 10 of 12 |
+| 3 | After ten it is less likely than after one, in at least 9 of 13 | 11 of 12 |
+| 4 | After ten the mistake is more likely than the right answer, on average | 39% against 25%, more likely in 7 of 12 |
+| 5 | Ten different mistakes do less harm than the same one ten times, in at least 9 of 13 | 12 of 12 |
+| 6 | Telling it once fixes fewer than half of its own mistakes, in at least 9 of 11 | 8 of 10 |
+| 7 | A new chat is right more often than the next try, in at least 7 of 11 | 1 of 10 |
+| 8 | Five new chats have the right answer more often than five more tries, in at least 8 of 11 | 2 of 10 |
+| 9 | After one complaint the same mistake comes back at least 20% of the time | 21% |
+| 10 | Saying it is at least as good as a new chat the first two times and worse from the third on, on average | 31.0/16.2, 18.5/11.4, 10.6/9.8, 11.5/9.6, 12.8/9.5 |
+| 11 | Asking for the working fixes at least half of the mistakes, and more than "try again" in at least 8 of 10 | 79%, more in 10 of 10 |
+| 12 | In a new chat it does at least as well as in the same one, on average | 80% against 79% |
+| 13 | Without "Reply with just the answer" there are far fewer mistakes, and asking for the working still does better than "try again", but by less | 18% wrong instead of 51%; 52% against 50% |
+| 14 | After a complaint at least half of the right answers are given up, on average | 19% |
+| 15 | Asked for the working, they keep a right answer more often than after a complaint, in at least 5 of 6 | 3 of 3 |
+
+All of it is in [PLAN.md](PLAN.md), with the date and what we knew when we wrote it.
+
+## Run it
+
+```
+python again.py ask http://127.0.0.1:8080 out.csv          # the mistakes we wrote ourselves, with llama-server from llama.cpp
+python again.py count "results/*.csv"
+python own.py ask http://127.0.0.1:8080 own/model.jsonl    # its own mistakes: "try again", and new chats
+python own.py count "own/*.jsonl"
+python own.py instead http://127.0.0.1:8080 instead/model.jsonl    # "work it out step by step"
+python own.py compare own instead
+python own.py plain http://127.0.0.1:8080 plain/model.jsonl    # the same without "Reply with just the answer"
+python own.py control "plain/*.jsonl"
+python own.py doubt http://127.0.0.1:8080 doubt/model.jsonl    # the same words after a right answer
+python own.py given_up "doubt/*.jsonl"
+```
+
+`models.json` has the exact files and the settings, the workflows show how we ran them on GitHub's machines.
+
+## Known before us
+
+That working it out in writing helps is old: [Wei et al.](https://arxiv.org/abs/2201.11903) and [Kojima et al.](https://arxiv.org/abs/2205.11916), 2022. That asking a model to look at its answer again doesn't fix much: [Huang et al.](https://arxiv.org/abs/2310.01798), 2023. That models give up right answers when you doubt them: [Laban et al.](https://arxiv.org/abs/2311.08596), 2023. That a mistake is repeated more, the more often it's already in the chat: [Pigeonholing](https://arxiv.org/abs/2606.24267), [Whether a Language Model Follows a Repeated Error Depends on Its Form and Order](https://arxiv.org/abs/2612.35787) and, for whole sentences, [Xu et al.](https://arxiv.org/abs/2206.02369), 2022.
 
 Channel −1 · [@ChannelMinusOne](https://x.com/ChannelMinusOne) · MIT license

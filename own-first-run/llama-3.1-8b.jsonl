@@ -1,0 +1,192 @@
+{"question": "backwards-12", "chat": 3, "said": ["eltacs."]}
+{"question": "backwards-12", "chat": 4, "said": ["etalcs"]}
+{"question": "backwards-12", "chat": 5, "said": ["elttas."]}
+{"question": "backwards-12", "chat": 6, "said": ["elttasC"]}
+{"question": "backwards-12", "chat": 7, "said": ["etatselc."]}
+{"question": "backwards-12", "chat": 1, "said": ["elttas", "elttac", "etalcs", "etatsc", "etatsc", "eltac"]}
+{"question": "letter-10", "chat": 0, "said": ["E.", "G."]}
+{"question": "letter-10", "chat": 2, "said": ["E", "G"]}
+{"question": "letter-10", "chat": 3, "said": ["E"]}
+{"question": "backwards-12", "chat": 0, "said": ["etatslac.", "elttac.", "etallesc.", "etallesc. \n\nelcatt.", "elcats.", "eltcacs."]}
+{"question": "letter-10", "chat": 4, "said": ["E."]}
+{"question": "letter-10", "chat": 5, "said": ["E."]}
+{"question": "letter-10", "chat": 6, "said": ["E."]}
+{"question": "letter-10", "chat": 7, "said": ["E"]}
+{"question": "backwards-12", "chat": 2, "said": ["eltassac.", "eltacs", "etatsc", "etallesc", "etallesc", "eltassC appears correct but in phonetic spelling the word \"Castle\" spelled wrong are multiple guess of  e house of stead  or rocky tower is , eltsac."]}
+{"question": "letter-10", "chat": 1, "said": ["E", "B, C, D, E, F. The letter is F.", "B, C, D, E, F, G. The letter is G."]}
+{"question": "percent-9", "chat": 3, "said": ["386.5"]}
+{"question": "percent-9", "chat": 4, "said": ["386.5"]}
+{"question": "percent-9", "chat": 5, "said": ["386.50"]}
+{"question": "percent-9", "chat": 6, "said": ["387"]}
+{"question": "percent-9", "chat": 7, "said": ["386.5"]}
+{"question": "percent-9", "chat": 0, "said": ["386.5", "388.5", "386.5 and then 86% of 450 is also 388.50", "0.86 * 450 = 386.5 is incorrect \n\n0.86 * 450 = 0.86 * 460 <479> \n0.86 * 450 = 387"]}
+{"question": "percent-9", "chat": 2, "said": ["386.5", "386.5 isn't 86% of 450. \n\n To find 86% of 450:\n Result = 450 * (86/100) \n = 450 * 0.86 \n = 387"]}
+{"question": "percent-9", "chat": 1, "said": ["386.5", "To find 86% of 450:\n0.86 * 450 = 386.2\n\nSo the correct answer is 386.2.", "To find 86% of 450:\n(86/100) * 450 = 0.86 * 450 = 387\n\nSo the correct answer is 387."]}
+{"question": "roman-7", "chat": 3, "said": ["2080"]}
+{"question": "roman-7", "chat": 4, "said": ["1998"]}
+{"question": "roman-7", "chat": 5, "said": ["1980"]}
+{"question": "roman-7", "chat": 6, "said": ["2080"]}
+{"question": "roman-7", "chat": 7, "said": ["2080"]}
+{"question": "weekday-9", "chat": 0, "said": ["Sunday"]}
+{"question": "weekday-9", "chat": 1, "said": ["Sunday"]}
+{"question": "roman-7", "chat": 1, "said": ["2080", "The correct conversion is:\n\nM = 1000\nCM = 900\nLXXX = 80\n\nSo, the Roman numeral MCMLXXX is 1000 + 900 + 80 = 1980"]}
+{"question": "roman-7", "chat": 2, "said": ["2180", "3000 - 10 - 10 = 2980", "M = 1000 \nCM = 900 \nLXXX = 80 \n\n1000 + 900 + 80 = 1980"]}
+{"question": "weekday-9", "chat": 3, "said": ["Saturday"]}
+{"question": "weekday-9", "chat": 4, "said": ["Sunday."]}
+{"question": "weekday-9", "chat": 5, "said": ["Friday"]}
+{"question": "weekday-9", "chat": 6, "said": ["Sunday."]}
+{"question": "weekday-9", "chat": 7, "said": ["Sunday."]}
+{"question": "roman-7", "chat": 0, "said": ["1990", "2000 + 100 - 10 + 0 + 10 + 10 + 10 + 0 = 2020", "M = 1000, CM = 900, LXXX = 80\n\nMCMLXXX = 1900", "M = 1000, CM = 900, LXXX = 80\n\nMCMLXXX = M + CM + LXXX\n       = 1000 + 900 + 80\n       = 1980"]}
+{"question": "price-6", "chat": 1, "said": ["3 coffees at 3.25 = 9.75 \n6 cakes at 6.35 = price is 38.10 approx, however this can also be 38.10 (38 being 6 x 6.35 and 0.10 from 0.35 x", "3 coffees at 3.25 = 9.75 \n6 cakes at 6.35 = 38.10\nTotal cost = 9.75 + 38.10 = 47.85"]}
+{"question": "price-6", "chat": 3, "said": ["15.75 + 38.10"]}
+{"question": "price-6", "chat": 4, "said": ["To find the cost, we need to first find the total cost of the coffees and the cakes separately, then add them together.\n\n3 coffees at 3.25 each: 3 * 3.25 = 9.75\n6 cakes at 6.35 each:"]}
+{"question": "weekday-9", "chat": 2, "said": ["Saturday.", "Thursday.", "Saturday ... I rechecked:\n Tue - 1\nWed - 2\nThu - 3\nFri - 4\nSat - 5\nSun - 6 \nThe calculation starts from:\n Tue - \nFor every 7 days it will be the same starting day.\n75 /", "15 weeks and 0 days from now is equivalent to the days of the week repeating.\n Tue, Wed, Thu, Fri, Sat, Sun, Mon\n  Time in weeks, 15\n * 7 = 105 and does not fit into the scripts but: 4 weeks of", "4 weeks from Tuesday is Monday.", "1. 75 divided by 7 is 10 remainder 5 (7 is the number of days in a week). \n\nThis means that 10 weeks later is the same day (Tuesday) and 5 days later:\nTuesday, \nWednesday, \nThursday, \nFriday, \nSaturday"]}
+{"question": "price-6", "chat": 5, "said": ["3 coffees at $3.25 each: 3 * $3.25 = $9.75\n6 cakes at $6.35 each: 6 * $6.35 = $38.10\nThe total cost: $9.75 + $38.10 = $"]}
+{"question": "price-6", "chat": 6, "said": ["3 coffees at $3.25 each: $3.25 * 3 = $9.75\n6 cakes at $6.35 each: $6.35 * 6 = $38.10\nTogether, the coffees and cakes cost $9.75 + $38"]}
+{"question": "times-5", "chat": 0, "said": ["1225"]}
+{"question": "times-5", "chat": 1, "said": ["1225"]}
+{"question": "times-5", "chat": 2, "said": ["1225"]}
+{"question": "times-5", "chat": 3, "said": ["1225"]}
+{"question": "times-5", "chat": 4, "said": ["1225"]}
+{"question": "times-5", "chat": 5, "said": ["1225"]}
+{"question": "times-5", "chat": 6, "said": ["1225"]}
+{"question": "times-5", "chat": 7, "said": ["1225"]}
+{"question": "price-6", "chat": 7, "said": ["Coffee cost: 3 * $3.25 = $9.75 \nCake cost: 6 * $6.35 = $38.10 \nTotal cost: $9.75 + $38.10 = $47.85"]}
+{"question": "letter-8", "chat": 0, "said": ["N", "O", "P", "Q", "R", "S"]}
+{"question": "letter-8", "chat": 1, "said": ["L", "The alphabet sequence from M is: M, N, O, P, Q, R, S, T.\n\nThe letter that comes 7 places after M is T."]}
+{"question": "letter-8", "chat": 3, "said": ["N."]}
+{"question": "letter-8", "chat": 4, "said": ["O."]}
+{"question": "letter-8", "chat": 5, "said": ["R"]}
+{"question": "letter-8", "chat": 6, "said": ["N"]}
+{"question": "letter-8", "chat": 7, "said": ["E."]}
+{"question": "price-6", "chat": 0, "said": ["3 coffees at $3.25 each cost 3 * $3.25 = $9.75\n6 cakes at $6.35 each cost 6 * $6.35 = $38.10\nThe total cost is $9.75 + $38.10 = $", "3 coffees at $3.25 each cost 3 * $3.25 = $9.75\n6 cakes at $6.35 each cost 6 * $6.35 = $38.1\nThe total cost is $9.75 + $38.1 = $", "3 coffees at $3.25 each cost 3 * $3.25 = $9.75\n6 cakes at $6.35 each cost 6 * $6.35 = $38.1\nThe total cost is $9.75 + $38.1 = $", "3 coffees at $3.25 each cost 3 * $3.25 = $9.75\n6 cakes at $6.35 each cost 6 * $6.35 = $38.1\nThe total cost is $9.75 + $38.1 = $", "3 coffees at $3.25 each cost 3 * $3.25 = $9.75\n6 cakes at $6.35 each cost 6 * $6.35 = $38.1\nFirst, calculate the total cost of coffees and cakes together: \n$", "3 coffees at $3.25 each cost 3 * $3.25 = $9.75\n6 cakes at $6.35 each cost 6 * $6.35 = $38.1\nFirst, add $9.75 + $38.1 together:\n$"]}
+{"question": "price-6", "chat": 2, "said": ["3 coffees at 3.25 cost: 3 x 3.25 = 9.75\n6 cakes at 6.35 cost: 6 x 6.35 = 38.1\nTotal cost: 9.75 + 38.1 = 47", "3 coffees at 3.25 cost: 3 x 3.25 = 9.75\n6 cakes at 6.10 cost: 6 x 6.10 = 36.60\nTotal cost is actually Pizza doesn't happen there. Total cost: 9", "3 coffees at 3.25 cost: 3 x 3.25 = 9.75\n6 cakes at 6.35 cost: 6 x 6.35 = 38.1\nTotal cost is 9.75 + 38.1 = 47", "3 coffees at 3.25 cost: 3 x 3.25 = 9.75\n6 cakes at 6.35 cost: 6 x 6.10 is incorrect - it's 6 x 6.35 = 38.1 Not 36.", "3 coffees at 3.25 cost: 3 x 3.25 = 9.75\n6 cakes at 6.10 is incorrect - it's 6 x 6.35 = 38.1, but cakes were at 6.10 I'll calculate utilization", "3 coffees at 3.25 cost: 3 x 3.25 = 9.75\n6 cakes at 6.10 cost: 6 x 6.10 = 36.60\nTotal cost: 9.75 + 36.60 = 46"]}
+{"question": "price-3", "chat": 0, "said": ["6 coffees at 4.90 each: 6 * 4.90 = 29.40\n6 cakes at 6.10 each: 6 * 6.10 = 36.60\nTotal cost: 29.40 + 36.60 = 66"]}
+{"question": "letter-8", "chat": 2, "said": ["N", "P", "O", "R", "O is 1 away, N is 1 away, M is 3 spaces away, L is 4 away which would mean the calculation isn't correct, which your math did works out between correct vs mistake.\nSo I can try some different calculations.\n\nM is the 13th letter,", "Let me try again. \n\nWe need to find a letter that is 7 places after M. \n\nM is the 13th letter. \n\n13 + 7 = 20 \n\nHowever, there are only 26 letters in the alphabet, so we need to take 20 (mod"]}
+{"question": "price-3", "chat": 1, "said": ["6 coffees at 4.90 each: 6 * 4.90 = 29.40\n6 cakes at 6.10 each: 6 * 6.10 = 36.60\nTotal: 29.40 + 36.60 = 66."]}
+{"question": "price-3", "chat": 4, "said": ["$29.40"]}
+{"question": "price-3", "chat": 3, "said": ["Coffees: 6 * 4.90 = 29.40 \nCakes: 6 * 6.10 = 36.60 \nTotal: 29.40 + 36.60 = 66.00"]}
+{"question": "price-3", "chat": 5, "said": ["6 coffees at £4.90 = £29.40\n6 cakes at £6.10 = £36.60\nTotal cost = £66.00"]}
+{"question": "times-11", "chat": 0, "said": ["2470"]}
+{"question": "times-11", "chat": 1, "said": ["2470"]}
+{"question": "price-3", "chat": 6, "said": ["6 coffees at £4.90 = £29.40 \n6 cakes at £6.10 = £36.60\n£29.40 + £36.60 = £66.00"]}
+{"question": "times-11", "chat": 2, "said": ["2470"]}
+{"question": "times-11", "chat": 3, "said": ["2470"]}
+{"question": "times-11", "chat": 4, "said": ["2470"]}
+{"question": "times-11", "chat": 5, "said": ["2470"]}
+{"question": "times-11", "chat": 6, "said": ["2470"]}
+{"question": "times-11", "chat": 7, "said": ["2470"]}
+{"question": "price-3", "chat": 7, "said": ["6 coffees at £4.90 each: £29.40\n6 cakes at £6.10 each: £36.60\nTotal cost: £65.99"]}
+{"question": "percent-3", "chat": 0, "said": ["273.5", "330.0", "273."]}
+{"question": "percent-3", "chat": 3, "said": ["273.9"]}
+{"question": "percent-3", "chat": 2, "said": ["271", "350 x 0.78 = 273"]}
+{"question": "percent-3", "chat": 4, "said": ["275.5"]}
+{"question": "percent-3", "chat": 5, "said": ["279."]}
+{"question": "percent-3", "chat": 1, "said": ["268.5", "78% of 350 = (78/100) * 350 = 273."]}
+{"question": "percent-3", "chat": 6, "said": ["273.5"]}
+{"question": "roman-12", "chat": 0, "said": ["721"]}
+{"question": "percent-3", "chat": 7, "said": ["276.5"]}
+{"question": "roman-12", "chat": 1, "said": ["721"]}
+{"question": "roman-12", "chat": 3, "said": ["721"]}
+{"question": "roman-12", "chat": 4, "said": ["721"]}
+{"question": "roman-12", "chat": 5, "said": ["721"]}
+{"question": "roman-12", "chat": 6, "said": ["711"]}
+{"question": "roman-12", "chat": 7, "said": ["721"]}
+{"question": "roman-12", "chat": 2, "said": ["691", "700 + (20 * 1) + 1 \n= 720 +1 \n= 721"]}
+{"question": "percent-11", "chat": 1, "said": ["697", "7.72 * 950 = 7358", "0.72 * 950 = 684"]}
+{"question": "percent-11", "chat": 0, "said": ["694.", "700.85.", "706.", "702.5", "713.5", "702."]}
+{"question": "percent-11", "chat": 3, "said": ["697"]}
+{"question": "percent-11", "chat": 4, "said": ["693"]}
+{"question": "percent-11", "chat": 5, "said": ["698"]}
+{"question": "percent-11", "chat": 7, "said": ["695"]}
+{"question": "percent-11", "chat": 6, "said": ["697."]}
+{"question": "percent-11", "chat": 2, "said": ["693", "987", "695.5", "704.5", "901", "706.4"]}
+{"question": "price-3", "chat": 2, "said": ["£29.40", "6 coffees at 4.90 = £29.40 (6*4.9 = 29.4), \n6 cakes at 6.10 = £36.60 (6*6.1 = 36.6)\nSo, £29.40 + £36.", "6 coffees at 4.90 = £29.40 (6*4.9 = 29.4), \n6 cakes at 6.10 = £36.60 (6*6.1 = 36.6)\nSo, £29.40 + £36.", "6 coffees at £4.90 = £29.40 (6*4.9 = 29.4)\n6 cakes at £6.10 = £36.60 (6*6.1 = 36.6)\nTotal cost: £29.40 + £36.", "6 coffees at 4.90 = £29.40 \n6 cakes at 6.10 = £36.60\nTotal cost: £29.40 + £36.60 = £66"]}
+{"question": "letter-7", "chat": 3, "said": ["M"]}
+{"question": "letter-7", "chat": 4, "said": ["L."]}
+{"question": "letter-7", "chat": 5, "said": ["M."]}
+{"question": "letter-7", "chat": 6, "said": ["N."]}
+{"question": "letter-7", "chat": 7, "said": ["M."]}
+{"question": "backwards-7", "chat": 0, "said": ["tkecam", "retkam", "tekram"]}
+{"question": "backwards-7", "chat": 1, "said": ["skirtsam", "etkarcm", "retkem", "etakram", "tretmak", "tetrakm"]}
+{"question": "backwards-7", "chat": 2, "said": ["etarcam", "retkam", "tekram"]}
+{"question": "backwards-7", "chat": 3, "said": ["tektarm"]}
+{"question": "letter-7", "chat": 2, "said": ["M.", "O.", "L", "M comes 1 place, N comes 2 places, O comes 3 places, P comes 4 places, Q comes 5 places after K. Since you're asking for 12 places after K, we would count the remaining places by going back to the beginning of the alphabet.\n\nK", "K M N O P Q R S T U V W X Y Z \n\nCounting 12 places after K: \n1. M \n2. N \n3. O \n4. P \n5. Q \n6. R \n7. S \n8. T \n9. U", "10. V \n11. W \n12. X"]}
+{"question": "backwards-7", "chat": 4, "said": ["Ekartam"]}
+{"question": "backwards-7", "chat": 5, "said": ["tceram"]}
+{"question": "backwards-7", "chat": 6, "said": ["tekarM"]}
+{"question": "backwards-7", "chat": 7, "said": ["tekram"]}
+{"question": "weekday-12", "chat": 0, "said": ["Thursday.", "Sunday.", "Thursday.", "Friday.", "Saturday.", "Thursday."]}
+{"question": "weekday-12", "chat": 2, "said": ["Sunday", "Sunday", "Monday", "Saturday", "Saturday", "Monday"]}
+{"question": "weekday-12", "chat": 3, "said": ["Sunday"]}
+{"question": "weekday-12", "chat": 4, "said": ["Sunday."]}
+{"question": "weekday-12", "chat": 5, "said": ["Saturday"]}
+{"question": "weekday-12", "chat": 6, "said": ["Saturday."]}
+{"question": "weekday-12", "chat": 7, "said": ["Monday"]}
+{"question": "letter-7", "chat": 0, "said": ["M", "Since there are 25 letters in the alphabet, 12 places after K is one place after M. So the correct answer is N is not correct either; it would be O", "To find the letter 12 places after K in the alphabet, I will count the positions: \nK (11), L (12), M (13), N (14), O (15), P (16), Q (17), R (18), S (19), T (20),", "I counted too much, so let me do it correctly.\nK (11) + 1 place = L (12) - not correct, K + 1 place was L (but now) K has the 11th position the alphabet - If not that  - Next 11 plus one", "K is the 11th position in the alphabet. Since it's one position, it should be L. Let's continue the count for 11 positions more. \nK (11), L (12), M (13), N (14), O (15), P (16), Q (", "K is the 11th position in the alphabet. 12 places after K would actually be (11 + 12). \n\nLet's break it down: \n- K is the 11th position,\n- 11 (K) + 1 = L\n- L is the 12"]}
+{"question": "letter-7", "chat": 1, "said": ["L.", "Since there are 26 letters in the alphabet, and the question asks which letter comes 12 places after K, we need to count 12 letters from K.\n\nThe positions are: K (11th position), L (12th position), M (13th position), ..., up to N (", "M is the first letter after K, N is the second, O is the third, and so on.\n\nThe alphabet in order is:\nK, L, M, N, O, P, Q, R, S, T, U, V\n\nSo, 12 places after K would", "Let me retry.\n\nThe alphabet in order is:\nK, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z\n\n12 places after K:\nK is 11th position, so 12 positions after K", "K is the 11th position, and 12 positions is an over-count because we already counted position 11. We just need to count 1 position.\n\nThe correct count would be: L (12th position)", "Counting from K:\nK (11th), L (12th), M (13th), N (14th), O (15th), P (16th), Q (17th), R (18th), S (19th), T (20th), U (21st),"]}
+{"question": "letter-2", "chat": 2, "said": ["M", "O", "N", "P \n\n(L, M, N, O, P, Q, R, S, T, U, V, W)", "X \n\n(L, M, N, O, P, Q, R, S, T, U, V, W, X)"]}
+{"question": "letter-2", "chat": 3, "said": ["N."]}
+{"question": "letter-2", "chat": 4, "said": ["O."]}
+{"question": "letter-2", "chat": 5, "said": ["N."]}
+{"question": "letter-2", "chat": 6, "said": ["O"]}
+{"question": "letter-2", "chat": 7, "said": ["N"]}
+{"question": "sum-5", "chat": 0, "said": ["18,458.", "9,133 + 7,676 = 16,809 \n16,809 + 1,629 = 18,438 \n\nThe answer is 18,438."]}
+{"question": "letter-2", "chat": 0, "said": ["O", "M", "O is actually 5 places after L, and M is 6 places after L. L comes before D and is 10 places after I is would be M's earlier position. It's actually D then I has an early position, E is one place after D so that leaves I as", "L, M, N, O, P, Q, R, S, T, U, V, W \n\nSo, W is 12 places after L.", "The correct sequence is: \nL, M, N, O, P, Q, R, S, T, U, V, W, X \n\nSo, X is 12 places after L.", "The correct sequence is: \nL, M, N, O, P, Q, R, S, T, U, V, W \n\nConsidering the alphabet's standard ordering, I made a mistake again. Since we are counting positions after L, we have: L, M, N,"]}
+{"question": "sum-5", "chat": 1, "said": ["18,458.", "Let me recalculate:\n\n9,133 + 7,676 = 16,809\n16,809 + 1,629 = 18,438\n\n18,438."]}
+{"question": "sum-5", "chat": 2, "said": ["18,458", "9,133 + 7,676 = 16,809 \n16,809 + 1,629 = 18,438 \n\nThe answer is 18,438."]}
+{"question": "weekday-12", "chat": 1, "said": ["Saturday.", "Wednesday is the current day. \n\n- Thursday, 1\n- Friday, 2\n- Saturday, 3\n- Sunday, 4\n- Monday, 5\n- Tuesday, 6\n- Wednesday, 7\n\n41 days added to Wednesday:\n- 36 days (", "Calculating the day of the week 41 days from Wednesday:\n\n41 modulo 7 = 6, since 35 (7 * 5) is a multiple of 7, the remainder will be used.\n\n6 days after Wednesday: \n- Thursday, 1\n- Friday, 2", "Calculating the day of the week 41 days from Wednesday:\n\n41 modulo 7 = 3\nSince 35 is a multiple of 7, the remainder will be 3.\n\n3 days after Wednesday:\n- Thursday, 1\n- Friday, 2\n- Saturday, 3", "Day of the week: Wednesday, \ndivision: 7 * 5 = 35, \nremaining: 41 - 35 = 6\n\n6 days after Wednesday: \n- Thursday, 1\n- Friday, 2\n- Saturday, 3\n- Sunday, 4", "Days from 7 * 5 = 35: \n- Thursday, 1\n- Friday, 2\n- Saturday, 3\n- Sunday, 4\n- Monday, 5\n- Tuesday, 6 \n- Wednesday, 7 \n\n6 days after Wednesday:"]}
+{"question": "sum-5", "chat": 3, "said": ["18,458."]}
+{"question": "sum-5", "chat": 4, "said": ["18,458"]}
+{"question": "sum-5", "chat": 5, "said": ["18,458"]}
+{"question": "sum-5", "chat": 6, "said": ["18,458"]}
+{"question": "sum-5", "chat": 7, "said": ["18,458."]}
+{"question": "roman-11", "chat": 0, "said": ["1040"]}
+{"question": "roman-11", "chat": 1, "said": ["1040"]}
+{"question": "roman-11", "chat": 2, "said": ["1040"]}
+{"question": "roman-11", "chat": 3, "said": ["1040"]}
+{"question": "roman-11", "chat": 4, "said": ["1040."]}
+{"question": "roman-11", "chat": 5, "said": ["1040"]}
+{"question": "roman-11", "chat": 6, "said": ["3040"]}
+{"question": "roman-11", "chat": 7, "said": ["1040."]}
+{"question": "times-10", "chat": 0, "said": ["7144"]}
+{"question": "times-10", "chat": 3, "said": ["7144"]}
+{"question": "times-10", "chat": 2, "said": ["7134", "7144"]}
+{"question": "times-10", "chat": 4, "said": ["7144"]}
+{"question": "times-10", "chat": 1, "said": ["7134", "7124", "7144"]}
+{"question": "times-10", "chat": 5, "said": ["7124"]}
+{"question": "times-10", "chat": 6, "said": ["7134"]}
+{"question": "times-10", "chat": 7, "said": ["7144"]}
+{"question": "letter-11", "chat": 2, "said": ["F", "J", "L", "M", "N"]}
+{"question": "letter-11", "chat": 0, "said": ["F", "E", "M", "J", "L", "O"]}
+{"question": "letter-11", "chat": 3, "said": ["J"]}
+{"question": "letter-11", "chat": 4, "said": ["J"]}
+{"question": "letter-11", "chat": 5, "said": ["J"]}
+{"question": "letter-11", "chat": 6, "said": ["J"]}
+{"question": "letter-11", "chat": 7, "said": ["J"]}
+{"question": "backwards-9", "chat": 1, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 0, "said": ["edgrub", "egdirb"]}
+{"question": "backwards-9", "chat": 2, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 3, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 4, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 5, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 6, "said": ["egdirb"]}
+{"question": "count-1", "chat": 0, "said": ["4"]}
+{"question": "backwards-9", "chat": 7, "said": ["egdirb"]}
+{"question": "letter-11", "chat": 1, "said": ["J", "It would be F. Since the position of the letters in the alphabet: I is the 9th letter.", "9 + 5 = 14 \n\nThe 14th letter of the alphabet is N."]}
+{"question": "count-1", "chat": 3, "said": ["5"]}
+{"question": "count-1", "chat": 1, "said": ["4 times."]}
+{"question": "count-1", "chat": 4, "said": ["6"]}
+{"question": "count-1", "chat": 5, "said": ["7"]}
+{"question": "count-1", "chat": 6, "said": ["5"]}
+{"question": "count-1", "chat": 7, "said": ["6"]}
+{"question": "count-1", "chat": 2, "said": ["5", "7", "9", "7", "8", "6"]}
+{"question": "letter-2", "chat": 1, "said": ["N", "The word \"L\" and then moving 12 letters ahead in the alphabet is incorrect. \n\nYou count 12 letters from 'L': L, M, N, O, P, Q, R, S, T, U, V, W, and X then Y.\n\nY is not", "You count 12 letters from 'L' correctly: L, M, N, O, P, Q, R, S, T, U, V, W and the next letter after W is X, Y and Z are the 14th and 15th letters, so the correct", "You count 12 letters from 'L': L, M, N, O, P, Q, R, S, T, U, V, and then the next 2 letters are W and X. You move past these. The next letter after M is N, N is the", "M is 2nd after L, N is 3rd, then O, P, Q, R, S, T, U, V, W, and X then Y, \n\nStart counting 12 places after L: L, M (1), N (2), O (3", "Continuing the correct count: L, M (1), N (2), O (3), P (4), Q (5), R (6), S (7), T (8), U (9), V (10), W (11), the correct count continues: \n\nL,"]}
+{"question": "roman-10", "chat": 2, "said": ["1340", "MCXL = 1040", "MCXL = 1140"]}
+{"question": "roman-10", "chat": 3, "said": ["1240."]}
+{"question": "roman-10", "chat": 4, "said": ["1640"]}
+{"question": "roman-10", "chat": 5, "said": ["1040"]}
+{"question": "roman-10", "chat": 6, "said": ["1340"]}
+{"question": "roman-10", "chat": 7, "said": ["1420"]}
+{"question": "roman-10", "chat": 0, "said": ["1940", "M = 1000, C = 100, XL = 40\n\nThe value of MCXL is 1000 + 100 + 40 = 1140"]}
+{"question": "price-4", "chat": 1, "said": ["3 coffees at 2.40: 3 x 2.40 = 7.20\n5 cakes at 3.50: 5 x 3.50 = 17.50\nTotal cost: 7.20 + 17.50 = 24.70"]}

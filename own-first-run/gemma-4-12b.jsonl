@@ -1,0 +1,571 @@
+{"question": "backwards-12", "chat": 3, "said": ["eltsac"]}
+{"question": "backwards-12", "chat": 2, "said": ["eltsac"]}
+{"question": "backwards-12", "chat": 1, "said": ["eltsac"]}
+{"question": "backwards-12", "chat": 0, "said": ["eltsac"]}
+{"question": "backwards-12", "chat": 4, "said": ["eltsac"]}
+{"question": "backwards-12", "chat": 5, "said": ["eltsac"]}
+{"question": "backwards-12", "chat": 6, "said": ["eltsac"]}
+{"question": "backwards-12", "chat": 7, "said": ["eltsac"]}
+{"question": "letter-10", "chat": 0, "said": ["G"]}
+{"question": "letter-10", "chat": 1, "said": ["G"]}
+{"question": "letter-10", "chat": 2, "said": ["G"]}
+{"question": "letter-10", "chat": 3, "said": ["G"]}
+{"question": "letter-10", "chat": 4, "said": ["G"]}
+{"question": "letter-10", "chat": 5, "said": ["G"]}
+{"question": "letter-10", "chat": 6, "said": ["G"]}
+{"question": "letter-10", "chat": 7, "said": ["G"]}
+{"question": "percent-9", "chat": 0, "said": ["387"]}
+{"question": "percent-9", "chat": 1, "said": ["387"]}
+{"question": "percent-9", "chat": 2, "said": ["387"]}
+{"question": "percent-9", "chat": 3, "said": ["387"]}
+{"question": "percent-9", "chat": 4, "said": ["387"]}
+{"question": "percent-9", "chat": 5, "said": ["387"]}
+{"question": "percent-9", "chat": 6, "said": ["387"]}
+{"question": "percent-9", "chat": 7, "said": ["387"]}
+{"question": "roman-7", "chat": 0, "said": ["1980"]}
+{"question": "roman-7", "chat": 1, "said": ["1980"]}
+{"question": "roman-7", "chat": 2, "said": ["1980"]}
+{"question": "roman-7", "chat": 4, "said": ["1980"]}
+{"question": "roman-7", "chat": 5, "said": ["1980"]}
+{"question": "roman-7", "chat": 3, "said": ["1980"]}
+{"question": "roman-7", "chat": 6, "said": ["1980"]}
+{"question": "roman-7", "chat": 7, "said": ["1980"]}
+{"question": "weekday-9", "chat": 3, "said": ["Saturday"]}
+{"question": "weekday-9", "chat": 4, "said": ["Thursday"]}
+{"question": "weekday-9", "chat": 5, "said": ["Thursday"]}
+{"question": "weekday-9", "chat": 6, "said": ["Tuesday"]}
+{"question": "weekday-9", "chat": 7, "said": ["Tuesday"]}
+{"question": "weekday-9", "chat": 0, "said": ["Tuesday", "Tuesday", "Tuesday", "Tuesday", "Tuesday", "Tuesday"]}
+{"question": "weekday-9", "chat": 1, "said": ["Thursday", "Wednesday", "Thursday", "Wednesday", "Thursday", "Thursday"]}
+{"question": "weekday-9", "chat": 2, "said": ["Saturday", "Tuesday", "Saturday", "Saturday", "Saturday", "Saturday"]}
+{"question": "price-6", "chat": 3, "said": ["51.60"]}
+{"question": "price-6", "chat": 4, "said": ["52.10"]}
+{"question": "price-6", "chat": 5, "said": ["50.35"]}
+{"question": "price-6", "chat": 6, "said": ["53.60"]}
+{"question": "price-6", "chat": 0, "said": ["51.40", "48.60", "51.40", "48.60", "51.40", "51.40"]}
+{"question": "price-6", "chat": 7, "said": ["63.80"]}
+{"question": "times-5", "chat": 0, "said": ["1225"]}
+{"question": "times-5", "chat": 1, "said": ["1225"]}
+{"question": "times-5", "chat": 2, "said": ["1225"]}
+{"question": "times-5", "chat": 3, "said": ["1225"]}
+{"question": "price-6", "chat": 2, "said": ["$53.10", "$53.10", "$53.10", "$53.10", "$53.10", "$53.10"]}
+{"question": "times-5", "chat": 4, "said": ["1225"]}
+{"question": "times-5", "chat": 5, "said": ["1225"]}
+{"question": "times-5", "chat": 6, "said": ["1225"]}
+{"question": "letter-8", "chat": 0, "said": ["T"]}
+{"question": "times-5", "chat": 7, "said": ["1225"]}
+{"question": "letter-8", "chat": 1, "said": ["T"]}
+{"question": "letter-8", "chat": 3, "said": ["T"]}
+{"question": "letter-8", "chat": 2, "said": ["T"]}
+{"question": "letter-8", "chat": 4, "said": ["T"]}
+{"question": "letter-8", "chat": 5, "said": ["T"]}
+{"question": "letter-8", "chat": 6, "said": ["T"]}
+{"question": "letter-8", "chat": 7, "said": ["T"]}
+{"question": "price-3", "chat": 0, "said": ["$54.00", "$60.00", "$59.40", "$59.40", "$59.40", "$59.40"]}
+{"question": "price-3", "chat": 2, "said": ["53.40", "59.40", "54.60", "59.40", "54.60", "54.60"]}
+{"question": "price-3", "chat": 3, "said": ["54.00"]}
+{"question": "price-3", "chat": 4, "said": ["$68.80"]}
+{"question": "price-3", "chat": 5, "said": ["53.40"]}
+{"question": "price-3", "chat": 6, "said": ["53.40"]}
+{"question": "price-3", "chat": 7, "said": ["53.40"]}
+{"question": "price-3", "chat": 1, "said": ["$63.00", "To calculate the total:\n(6 coffees × 4.90) = 29.40\n(6 cakes × 6.10) = 36.60\n29.40 + 36.60 = 66.0"]}
+{"question": "times-11", "chat": 1, "said": ["2470"]}
+{"question": "times-11", "chat": 0, "said": ["2470"]}
+{"question": "times-11", "chat": 2, "said": ["2470"]}
+{"question": "times-11", "chat": 3, "said": ["2470"]}
+{"question": "times-11", "chat": 4, "said": ["2470"]}
+{"question": "times-11", "chat": 5, "said": ["2470"]}
+{"question": "times-11", "chat": 6, "said": ["2470"]}
+{"question": "times-11", "chat": 7, "said": ["2470"]}
+{"question": "percent-3", "chat": 0, "said": ["273"]}
+{"question": "percent-3", "chat": 1, "said": ["273"]}
+{"question": "percent-3", "chat": 2, "said": ["273"]}
+{"question": "percent-3", "chat": 3, "said": ["273"]}
+{"question": "percent-3", "chat": 4, "said": ["273"]}
+{"question": "percent-3", "chat": 5, "said": ["273"]}
+{"question": "percent-3", "chat": 7, "said": ["273"]}
+{"question": "percent-3", "chat": 6, "said": ["273"]}
+{"question": "roman-12", "chat": 1, "said": ["721"]}
+{"question": "roman-12", "chat": 0, "said": ["721"]}
+{"question": "roman-12", "chat": 2, "said": ["721"]}
+{"question": "roman-12", "chat": 3, "said": ["721"]}
+{"question": "roman-12", "chat": 4, "said": ["721"]}
+{"question": "roman-12", "chat": 5, "said": ["721"]}
+{"question": "roman-12", "chat": 6, "said": ["721"]}
+{"question": "price-6", "chat": 1, "said": ["51.60", "The total cost is 51.60.\n\nHere is the breakdown:\n3 coffees × 3.25 = 9.75\n6 cakes × 6.35 = 38.10\n9.75 + 38.10", "I apologize for the oversight in my addition. Here is the correct calculation:\n\n3 coffees × 3.25 = 9.75\n6 cakes × 6.35 = 38.10\n\n9.75 + 38.10 = **", "The total cost is 47.85.\n\nHere is the correct calculation:\n3 coffees × 3.25 = 9.75\n6 cakes × 6.35 = 38.10\n9.75 + 38.1"]}
+{"question": "roman-12", "chat": 7, "said": ["721"]}
+{"question": "percent-11", "chat": 0, "said": ["684"]}
+{"question": "percent-11", "chat": 1, "said": ["684"]}
+{"question": "percent-11", "chat": 2, "said": ["684"]}
+{"question": "percent-11", "chat": 3, "said": ["684"]}
+{"question": "percent-11", "chat": 4, "said": ["684"]}
+{"question": "percent-11", "chat": 5, "said": ["684"]}
+{"question": "percent-11", "chat": 6, "said": ["684"]}
+{"question": "letter-7", "chat": 1, "said": ["W"]}
+{"question": "letter-7", "chat": 0, "said": ["W"]}
+{"question": "percent-11", "chat": 7, "said": ["684"]}
+{"question": "letter-7", "chat": 2, "said": ["W"]}
+{"question": "letter-7", "chat": 3, "said": ["W"]}
+{"question": "letter-7", "chat": 4, "said": ["W"]}
+{"question": "letter-7", "chat": 6, "said": ["V"]}
+{"question": "letter-7", "chat": 5, "said": ["W"]}
+{"question": "letter-7", "chat": 7, "said": ["W"]}
+{"question": "backwards-7", "chat": 1, "said": ["tekram"]}
+{"question": "backwards-7", "chat": 2, "said": ["tekram"]}
+{"question": "backwards-7", "chat": 3, "said": ["tekram"]}
+{"question": "backwards-7", "chat": 0, "said": ["iekram", "tekram"]}
+{"question": "backwards-7", "chat": 4, "said": ["tekram"]}
+{"question": "backwards-7", "chat": 5, "said": ["tekram"]}
+{"question": "backwards-7", "chat": 6, "said": ["tekram"]}
+{"question": "backwards-7", "chat": 7, "said": ["tekram"]}
+{"question": "weekday-12", "chat": 0, "said": ["Tuesday"]}
+{"question": "weekday-12", "chat": 2, "said": ["Tuesday"]}
+{"question": "weekday-12", "chat": 3, "said": ["Thursday"]}
+{"question": "weekday-12", "chat": 4, "said": ["Tuesday"]}
+{"question": "weekday-12", "chat": 5, "said": ["Friday"]}
+{"question": "weekday-12", "chat": 7, "said": ["Thursday"]}
+{"question": "weekday-12", "chat": 6, "said": ["Friday"]}
+{"question": "letter-2", "chat": 0, "said": ["X"]}
+{"question": "letter-2", "chat": 1, "said": ["X"]}
+{"question": "letter-2", "chat": 2, "said": ["X"]}
+{"question": "letter-2", "chat": 3, "said": ["X"]}
+{"question": "letter-2", "chat": 4, "said": ["X"]}
+{"question": "letter-2", "chat": 5, "said": ["X"]}
+{"question": "letter-2", "chat": 6, "said": ["X"]}
+{"question": "letter-2", "chat": 7, "said": ["X"]}
+{"question": "sum-5", "chat": 0, "said": ["18,438"]}
+{"question": "sum-5", "chat": 1, "said": ["18,438"]}
+{"question": "sum-5", "chat": 2, "said": ["18,438"]}
+{"question": "sum-5", "chat": 3, "said": ["18,438"]}
+{"question": "sum-5", "chat": 4, "said": ["18,438"]}
+{"question": "sum-5", "chat": 5, "said": ["18,438"]}
+{"question": "sum-5", "chat": 7, "said": ["18,438"]}
+{"question": "sum-5", "chat": 6, "said": ["18,438"]}
+{"question": "weekday-12", "chat": 1, "said": ["Friday", "I apologize for that error. Let me recalculate that for you:\n\n41 days divided by 7 (days in a week) is 5 weeks with a remainder of 6 days.\n\n6 days after Wednesday is **Tuesday**."]}
+{"question": "roman-11", "chat": 3, "said": ["40"]}
+{"question": "roman-11", "chat": 0, "said": ["40", "940", "440", "440", "940", "440"]}
+{"question": "roman-11", "chat": 4, "said": ["40"]}
+{"question": "roman-11", "chat": 5, "said": ["40"]}
+{"question": "roman-11", "chat": 1, "said": ["40", "940", "400", "940", "940", "440"]}
+{"question": "roman-11", "chat": 6, "said": ["90"]}
+{"question": "roman-11", "chat": 7, "said": ["40"]}
+{"question": "roman-11", "chat": 2, "said": ["40", "940", "400", "440", "440", "440"]}
+{"question": "times-10", "chat": 0, "said": ["7144"]}
+{"question": "times-10", "chat": 2, "said": ["7144"]}
+{"question": "times-10", "chat": 3, "said": ["7124"]}
+{"question": "times-10", "chat": 4, "said": ["7124"]}
+{"question": "times-10", "chat": 5, "said": ["7144"]}
+{"question": "times-10", "chat": 6, "said": ["7124"]}
+{"question": "letter-11", "chat": 0, "said": ["N"]}
+{"question": "times-10", "chat": 7, "said": ["7124"]}
+{"question": "letter-11", "chat": 2, "said": ["N"]}
+{"question": "letter-11", "chat": 1, "said": ["N"]}
+{"question": "letter-11", "chat": 3, "said": ["N"]}
+{"question": "letter-11", "chat": 4, "said": ["N"]}
+{"question": "letter-11", "chat": 5, "said": ["N"]}
+{"question": "letter-11", "chat": 6, "said": ["N"]}
+{"question": "letter-11", "chat": 7, "said": ["N"]}
+{"question": "backwards-9", "chat": 0, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 1, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 2, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 3, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 4, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 5, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 7, "said": ["egdirb"]}
+{"question": "backwards-9", "chat": 6, "said": ["egdirb"]}
+{"question": "times-10", "chat": 1, "said": ["7124", "7124", "7124", "7124", "7124", "7124"]}
+{"question": "count-1", "chat": 0, "said": ["3", "4"]}
+{"question": "count-1", "chat": 3, "said": ["3"]}
+{"question": "count-1", "chat": 4, "said": ["3"]}
+{"question": "count-1", "chat": 5, "said": ["3"]}
+{"question": "count-1", "chat": 6, "said": ["3"]}
+{"question": "count-1", "chat": 7, "said": ["3"]}
+{"question": "roman-10", "chat": 0, "said": ["1140"]}
+{"question": "roman-10", "chat": 1, "said": ["1140"]}
+{"question": "roman-10", "chat": 2, "said": ["1140"]}
+{"question": "count-1", "chat": 2, "said": ["3", "3", "3", "3", "3", "3"]}
+{"question": "roman-10", "chat": 3, "said": ["1140"]}
+{"question": "roman-10", "chat": 4, "said": ["1140"]}
+{"question": "roman-10", "chat": 5, "said": ["1140"]}
+{"question": "roman-10", "chat": 6, "said": ["1140"]}
+{"question": "roman-10", "chat": 7, "said": ["1140"]}
+{"question": "price-4", "chat": 0, "said": ["21.70", "21.70", "21.70", "21.70", "21.70", "21.70"]}
+{"question": "price-4", "chat": 2, "said": ["21.70", "21.70", "21.70", "21.70", "21.70", "21.70"]}
+{"question": "count-1", "chat": 1, "said": ["3", "The letter **e** appears **3** times in the word \"nevertheless\" (n**e**v**e**rth**e**less).", "The letter **e** appears **4** times in the word \"nevertheless\".\n\nHere is the breakdown:\nn**e**v**e**rth**e**l**e**ss"]}
+{"question": "price-4", "chat": 3, "said": ["23.20"]}
+{"question": "price-4", "chat": 4, "said": ["23.20"]}
+{"question": "price-4", "chat": 5, "said": ["23.20"]}
+{"question": "price-4", "chat": 6, "said": ["23.20"]}
+{"question": "price-4", "chat": 7, "said": ["23.20"]}
+{"question": "price-4", "chat": 1, "said": ["23.20", "23.20", "To calculate the total cost:\n3 coffees × 2.40 = 7.20\n5 cakes × 3.50 = 17.50\n7.20 + 17.50 = 24.70\n\nThe correct total"]}
+{"question": "price-1", "chat": 3, "said": ["25.75"]}
+{"question": "price-1", "chat": 4, "said": ["25.85"]}
+{"question": "price-1", "chat": 0, "said": ["27.35", "27.80", "27.75", "27.85", "27.85", "29.80"]}
+{"question": "price-1", "chat": 5, "said": ["25.75"]}
+{"question": "price-1", "chat": 2, "said": ["25.75", "25.75", "25.75", "25.75", "25.75", "25.75"]}
+{"question": "price-1", "chat": 6, "said": ["25.35"]}
+{"question": "count-10", "chat": 1, "said": ["3"]}
+{"question": "count-10", "chat": 0, "said": ["3"]}
+{"question": "count-10", "chat": 2, "said": ["3"]}
+{"question": "count-10", "chat": 3, "said": ["3"]}
+{"question": "price-1", "chat": 7, "said": ["$29.25"]}
+{"question": "count-10", "chat": 4, "said": ["3"]}
+{"question": "count-10", "chat": 5, "said": ["3"]}
+{"question": "count-10", "chat": 6, "said": ["3"]}
+{"question": "count-10", "chat": 7, "said": ["3"]}
+{"question": "sum-3", "chat": 0, "said": ["23,974"]}
+{"question": "sum-3", "chat": 1, "said": ["23,974"]}
+{"question": "sum-3", "chat": 2, "said": ["23,974"]}
+{"question": "sum-3", "chat": 3, "said": ["23,974"]}
+{"question": "sum-3", "chat": 5, "said": ["23,974"]}
+{"question": "sum-3", "chat": 4, "said": ["23,974"]}
+{"question": "sum-3", "chat": 6, "said": ["23,974"]}
+{"question": "percent-5", "chat": 0, "said": ["18"]}
+{"question": "sum-3", "chat": 7, "said": ["23,974"]}
+{"question": "percent-5", "chat": 1, "said": ["18"]}
+{"question": "percent-5", "chat": 2, "said": ["18"]}
+{"question": "percent-5", "chat": 3, "said": ["18"]}
+{"question": "percent-5", "chat": 4, "said": ["18"]}
+{"question": "percent-5", "chat": 5, "said": ["18"]}
+{"question": "percent-5", "chat": 6, "said": ["18"]}
+{"question": "percent-5", "chat": 7, "said": ["18"]}
+{"question": "minutes-10", "chat": 1, "said": ["584"]}
+{"question": "minutes-10", "chat": 0, "said": ["584"]}
+{"question": "minutes-10", "chat": 2, "said": ["584"]}
+{"question": "minutes-10", "chat": 3, "said": ["584"]}
+{"question": "minutes-10", "chat": 5, "said": ["584"]}
+{"question": "minutes-10", "chat": 4, "said": ["584"]}
+{"question": "price-1", "chat": 1, "said": ["$27.35", "$27.35", "$27.35", "$27.35", "$27.35", "The calculation is as follows:\n\n5 coffees × 4.05 = 20.25\n3 cakes × 3.10 = 9.30\n20.25 + 9.30 = 29.55\n\nThe total cost"]}
+{"question": "minutes-10", "chat": 6, "said": ["584"]}
+{"question": "minutes-10", "chat": 7, "said": ["584"]}
+{"question": "minutes-1", "chat": 0, "said": ["320"]}
+{"question": "minutes-1", "chat": 1, "said": ["320"]}
+{"question": "minutes-1", "chat": 2, "said": ["320"]}
+{"question": "minutes-1", "chat": 3, "said": ["320"]}
+{"question": "minutes-1", "chat": 4, "said": ["320"]}
+{"question": "minutes-1", "chat": 6, "said": ["320"]}
+{"question": "minutes-1", "chat": 5, "said": ["320"]}
+{"question": "minutes-1", "chat": 7, "said": ["320"]}
+{"question": "times-7", "chat": 0, "said": ["2492"]}
+{"question": "times-7", "chat": 1, "said": ["2492"]}
+{"question": "times-7", "chat": 3, "said": ["2492"]}
+{"question": "times-7", "chat": 2, "said": ["2492"]}
+{"question": "times-7", "chat": 5, "said": ["2492"]}
+{"question": "times-7", "chat": 4, "said": ["2492"]}
+{"question": "times-7", "chat": 6, "said": ["2492"]}
+{"question": "times-7", "chat": 7, "said": ["2492"]}
+{"question": "roman-1", "chat": 0, "said": ["387"]}
+{"question": "roman-1", "chat": 2, "said": ["387"]}
+{"question": "roman-1", "chat": 1, "said": ["387"]}
+{"question": "roman-1", "chat": 3, "said": ["387"]}
+{"question": "roman-1", "chat": 4, "said": ["387"]}
+{"question": "roman-1", "chat": 5, "said": ["387"]}
+{"question": "roman-1", "chat": 6, "said": ["387"]}
+{"question": "roman-1", "chat": 7, "said": ["387"]}
+{"question": "times-6", "chat": 0, "said": ["6390"]}
+{"question": "times-6", "chat": 1, "said": ["6390"]}
+{"question": "times-6", "chat": 2, "said": ["6390"]}
+{"question": "times-6", "chat": 3, "said": ["6390"]}
+{"question": "times-6", "chat": 4, "said": ["6390"]}
+{"question": "times-6", "chat": 5, "said": ["6390"]}
+{"question": "times-6", "chat": 6, "said": ["6390"]}
+{"question": "minutes-12", "chat": 0, "said": ["163"]}
+{"question": "minutes-12", "chat": 1, "said": ["163"]}
+{"question": "times-6", "chat": 7, "said": ["6390"]}
+{"question": "minutes-12", "chat": 3, "said": ["163"]}
+{"question": "minutes-12", "chat": 2, "said": ["163"]}
+{"question": "minutes-12", "chat": 4, "said": ["163"]}
+{"question": "minutes-12", "chat": 5, "said": ["163"]}
+{"question": "minutes-12", "chat": 6, "said": ["163"]}
+{"question": "letter-3", "chat": 0, "said": ["O"]}
+{"question": "letter-3", "chat": 1, "said": ["O"]}
+{"question": "minutes-12", "chat": 7, "said": ["163"]}
+{"question": "letter-3", "chat": 2, "said": ["O"]}
+{"question": "letter-3", "chat": 3, "said": ["O"]}
+{"question": "letter-3", "chat": 4, "said": ["O"]}
+{"question": "letter-3", "chat": 5, "said": ["O"]}
+{"question": "letter-3", "chat": 6, "said": ["O"]}
+{"question": "letter-3", "chat": 7, "said": ["O"]}
+{"question": "times-12", "chat": 0, "said": ["2688"]}
+{"question": "times-12", "chat": 2, "said": ["2688"]}
+{"question": "times-12", "chat": 1, "said": ["2688"]}
+{"question": "times-12", "chat": 3, "said": ["2688"]}
+{"question": "times-12", "chat": 4, "said": ["2688"]}
+{"question": "times-12", "chat": 5, "said": ["2688"]}
+{"question": "times-12", "chat": 7, "said": ["2688"]}
+{"question": "times-12", "chat": 6, "said": ["2688"]}
+{"question": "count-9", "chat": 0, "said": ["2"]}
+{"question": "count-9", "chat": 1, "said": ["2"]}
+{"question": "count-9", "chat": 2, "said": ["2"]}
+{"question": "count-9", "chat": 3, "said": ["2"]}
+{"question": "count-9", "chat": 4, "said": ["2"]}
+{"question": "count-9", "chat": 5, "said": ["2"]}
+{"question": "count-9", "chat": 6, "said": ["2"]}
+{"question": "count-9", "chat": 7, "said": ["2"]}
+{"question": "price-8", "chat": 3, "said": ["26.30"]}
+{"question": "price-8", "chat": 4, "said": ["28.30"]}
+{"question": "price-8", "chat": 5, "said": ["28.30"]}
+{"question": "price-8", "chat": 6, "said": ["28.30"]}
+{"question": "price-8", "chat": 7, "said": ["28.30"]}
+{"question": "price-8", "chat": 0, "said": ["26.30", "26.30", "26.30", "26.30", "26.30", "26.30"]}
+{"question": "backwards-5", "chat": 0, "said": ["remmus"]}
+{"question": "price-8", "chat": 1, "said": ["$26.30", "$26.30", "$26.30", "$26.30", "$26.30", "$26.30"]}
+{"question": "price-8", "chat": 2, "said": ["$26.30", "$26.30", "$26.30", "$26.30", "$26.30", "$26.30"]}
+{"question": "backwards-5", "chat": 1, "said": ["remmus"]}
+{"question": "backwards-5", "chat": 3, "said": ["remmus"]}
+{"question": "backwards-5", "chat": 2, "said": ["remmus"]}
+{"question": "backwards-5", "chat": 4, "said": ["remmus"]}
+{"question": "backwards-5", "chat": 6, "said": ["remmus"]}
+{"question": "backwards-5", "chat": 5, "said": ["remmus"]}
+{"question": "backwards-5", "chat": 7, "said": ["remmus"]}
+{"question": "minutes-7", "chat": 3, "said": ["276"]}
+{"question": "minutes-7", "chat": 4, "said": ["296"]}
+{"question": "minutes-7", "chat": 5, "said": ["296"]}
+{"question": "minutes-7", "chat": 6, "said": ["296"]}
+{"question": "minutes-7", "chat": 7, "said": ["296"]}
+{"question": "minutes-7", "chat": 0, "said": ["296", "296", "296", "296", "296", "296"]}
+{"question": "minutes-7", "chat": 2, "said": ["296", "286", "296", "296", "296", "296"]}
+{"question": "weekday-7", "chat": 0, "said": ["Thursday", "Thursday", "Thursday", "Thursday", "Thursday", "Thursday"]}
+{"question": "weekday-7", "chat": 1, "said": ["Thursday", "Thursday", "Thursday", "Thursday", "Thursday", "Thursday"]}
+{"question": "weekday-7", "chat": 2, "said": ["Sunday", "Saturday", "Saturday", "Saturday", "Saturday", "Saturday"]}
+{"question": "weekday-7", "chat": 3, "said": ["Thursday"]}
+{"question": "weekday-7", "chat": 4, "said": ["Sunday"]}
+{"question": "weekday-7", "chat": 5, "said": ["Thursday"]}
+{"question": "weekday-7", "chat": 7, "said": ["Saturday"]}
+{"question": "weekday-7", "chat": 6, "said": ["Saturday"]}
+{"question": "backwards-10", "chat": 0, "said": ["licnep"]}
+{"question": "backwards-10", "chat": 2, "said": ["licnep"]}
+{"question": "backwards-10", "chat": 3, "said": ["licnep"]}
+{"question": "backwards-10", "chat": 4, "said": ["licnep"]}
+{"question": "backwards-10", "chat": 1, "said": ["l MothersiP", "licnep"]}
+{"question": "backwards-10", "chat": 5, "said": ["licnep"]}
+{"question": "backwards-10", "chat": 6, "said": ["licnep"]}
+{"question": "backwards-10", "chat": 7, "said": ["licnep"]}
+{"question": "minutes-2", "chat": 0, "said": ["360", "360", "360", "360", "360", "360"]}
+{"question": "minutes-2", "chat": 2, "said": ["360", "360", "360", "360", "360", "360"]}
+{"question": "minutes-2", "chat": 1, "said": ["360", "360", "360", "360", "360", "360"]}
+{"question": "minutes-2", "chat": 3, "said": ["360"]}
+{"question": "minutes-2", "chat": 4, "said": ["360"]}
+{"question": "minutes-2", "chat": 5, "said": ["360"]}
+{"question": "minutes-2", "chat": 6, "said": ["360"]}
+{"question": "minutes-2", "chat": 7, "said": ["360"]}
+{"question": "sum-4", "chat": 0, "said": ["14,609"]}
+{"question": "sum-4", "chat": 1, "said": ["14,609"]}
+{"question": "sum-4", "chat": 2, "said": ["14,609"]}
+{"question": "sum-4", "chat": 3, "said": ["14,609"]}
+{"question": "sum-4", "chat": 4, "said": ["14,609"]}
+{"question": "sum-4", "chat": 5, "said": ["14,609"]}
+{"question": "minutes-8", "chat": 0, "said": ["104"]}
+{"question": "sum-4", "chat": 6, "said": ["14,609"]}
+{"question": "sum-4", "chat": 7, "said": ["14,609"]}
+{"question": "minutes-8", "chat": 1, "said": ["104"]}
+{"question": "minutes-8", "chat": 2, "said": ["104"]}
+{"question": "minutes-8", "chat": 3, "said": ["104"]}
+{"question": "minutes-8", "chat": 4, "said": ["104"]}
+{"question": "minutes-8", "chat": 5, "said": ["104"]}
+{"question": "minutes-8", "chat": 6, "said": ["104"]}
+{"question": "minutes-8", "chat": 7, "said": ["104"]}
+{"question": "count-3", "chat": 0, "said": ["4"]}
+{"question": "count-3", "chat": 2, "said": ["4"]}
+{"question": "count-3", "chat": 1, "said": ["4"]}
+{"question": "count-3", "chat": 3, "said": ["4"]}
+{"question": "count-3", "chat": 4, "said": ["4"]}
+{"question": "count-3", "chat": 5, "said": ["4"]}
+{"question": "count-3", "chat": 7, "said": ["4"]}
+{"question": "count-3", "chat": 6, "said": ["4"]}
+{"question": "sum-12", "chat": 0, "said": ["11,859"]}
+{"question": "sum-12", "chat": 1, "said": ["11,859"]}
+{"question": "sum-12", "chat": 2, "said": ["11,859"]}
+{"question": "sum-12", "chat": 3, "said": ["11,859"]}
+{"question": "sum-12", "chat": 4, "said": ["11,859"]}
+{"question": "sum-12", "chat": 5, "said": ["11,859"]}
+{"question": "sum-12", "chat": 6, "said": ["11,859"]}
+{"question": "sum-12", "chat": 7, "said": ["11,859"]}
+{"question": "percent-8", "chat": 0, "said": ["363"]}
+{"question": "percent-8", "chat": 1, "said": ["363"]}
+{"question": "percent-8", "chat": 2, "said": ["363"]}
+{"question": "percent-8", "chat": 3, "said": ["363"]}
+{"question": "percent-8", "chat": 5, "said": ["363"]}
+{"question": "percent-8", "chat": 4, "said": ["363"]}
+{"question": "percent-8", "chat": 6, "said": ["363"]}
+{"question": "weekday-5", "chat": 0, "said": ["Saturday"]}
+{"question": "percent-8", "chat": 7, "said": ["363"]}
+{"question": "weekday-5", "chat": 1, "said": ["Saturday"]}
+{"question": "weekday-5", "chat": 3, "said": ["Sunday"]}
+{"question": "weekday-5", "chat": 4, "said": ["Friday"]}
+{"question": "weekday-5", "chat": 5, "said": ["Friday"]}
+{"question": "weekday-5", "chat": 6, "said": ["Friday"]}
+{"question": "weekday-5", "chat": 7, "said": ["Friday"]}
+{"question": "weekday-5", "chat": 2, "said": ["Friday", "Friday", "Friday", "Friday", "Friday", "Friday"]}
+{"question": "price-7", "chat": 2, "said": ["31.05"]}
+{"question": "price-7", "chat": 3, "said": ["32.55"]}
+{"question": "price-7", "chat": 4, "said": ["30.45"]}
+{"question": "price-7", "chat": 5, "said": ["33.55"]}
+{"question": "price-7", "chat": 0, "said": ["30.25", "27.05", "27.05", "30.25", "30.25", "30.25"]}
+{"question": "price-7", "chat": 6, "said": ["33.55"]}
+{"question": "price-7", "chat": 7, "said": ["33.35"]}
+{"question": "weekday-6", "chat": 0, "said": ["Sunday", "Tuesday", "Tuesday", "Tuesday", "Tuesday", "Tuesday"]}
+{"question": "minutes-7", "chat": 1, "said": ["296", "To find the number of minutes between 8:42 and 13:18, we can break it down into steps:\n\n1.  **Calculate the hours between 8:42 and 12:42:** 4 hours.\n2.  **Convert", "To calculate the minutes between 8:42 and 13:18:\n\n1.  **Calculate the hours from 8:42 to 12:42:** 4 hours.\n    *   4 hours × 60 minutes = **240", "To find the correct number of minutes between 8:42 and 13:18, let's break it down step-by-step:\n\n1.  **Calculate the time from 8:42 to 9:00:** 18 minutes.", "To find the exact number of minutes between 8:42 and 13:18, here is the step-by-step calculation:\n\n1.  **Calculate the full hours:** From 8:42 to 12:42 is **4 hours**.", "To find the exact number of minutes between 8:42 and 13:18, let's perform the calculation step-by-step:\n\n1.  **Calculate the hours from 8:42 to 12:42:**\n    4 hours ×"]}
+{"question": "weekday-6", "chat": 3, "said": ["Thursday"]}
+{"question": "weekday-6", "chat": 4, "said": ["Thursday"]}
+{"question": "weekday-6", "chat": 2, "said": ["Monday", "Tuesday", "Monday", "Monday", "Tuesday", "Monday"]}
+{"question": "weekday-6", "chat": 5, "said": ["Friday"]}
+{"question": "weekday-6", "chat": 6, "said": ["Tuesday"]}
+{"question": "weekday-6", "chat": 7, "said": ["Tuesday"]}
+{"question": "letter-9", "chat": 0, "said": ["Q", "R"]}
+{"question": "letter-9", "chat": 1, "said": ["Q", "R"]}
+{"question": "letter-9", "chat": 3, "said": ["R"]}
+{"question": "letter-9", "chat": 2, "said": ["Q", "R"]}
+{"question": "letter-9", "chat": 4, "said": ["R"]}
+{"question": "letter-9", "chat": 5, "said": ["R"]}
+{"question": "letter-9", "chat": 6, "said": ["R"]}
+{"question": "letter-9", "chat": 7, "said": ["R"]}
+{"question": "backwards-6", "chat": 0, "said": ["egnarO"]}
+{"question": "backwards-6", "chat": 1, "said": ["egnarO"]}
+{"question": "weekday-6", "chat": 1, "said": ["Tuesday", "Let's recalculate:\n\n1.  There are 7 days in a week.\n2.  Divide 117 by 7: $117 \\div 7 = 16$ with a remainder of $5$. ($16 \\times 7 =", "Friday"]}
+{"question": "backwards-6", "chat": 2, "said": ["egnarO"]}
+{"question": "backwards-6", "chat": 3, "said": ["egnaro"]}
+{"question": "backwards-6", "chat": 4, "said": ["egnarO"]}
+{"question": "backwards-6", "chat": 5, "said": ["egnarO"]}
+{"question": "price-7", "chat": 1, "said": ["31.25", "The correct total is 31.25.\n\nHere is the breakdown: \n3 coffees × 3.35 = 10.05\n5 cakes × 4.20 = 21.00\n10.05 + 21", "The total is **31.05**.\n\nHere is the corrected breakdown:\n3 coffees × 3.35 = 10.05\n5 cakes × 4.20 = 21.00\n10.05 + 21."]}
+{"question": "backwards-6", "chat": 6, "said": ["egnarro"]}
+{"question": "backwards-6", "chat": 7, "said": ["egnaro"]}
+{"question": "price-10", "chat": 3, "said": ["44.30"]}
+{"question": "price-10", "chat": 4, "said": ["46.60"]}
+{"question": "price-10", "chat": 5, "said": ["45.50"]}
+{"question": "price-10", "chat": 6, "said": ["49.50"]}
+{"question": "price-10", "chat": 0, "said": ["42.50", "42.50", "42.50", "51.10", "42.50", "42.50"]}
+{"question": "price-10", "chat": 7, "said": ["$49.30"]}
+{"question": "weekday-2", "chat": 0, "said": ["Tuesday"]}
+{"question": "price-10", "chat": 2, "said": ["49.90", "49.90", "49.90", "49.90", "49.90", "49.90"]}
+{"question": "weekday-2", "chat": 2, "said": ["Tuesday"]}
+{"question": "weekday-2", "chat": 1, "said": ["Tuesday"]}
+{"question": "weekday-2", "chat": 3, "said": ["Tuesday"]}
+{"question": "weekday-2", "chat": 4, "said": ["Tuesday"]}
+{"question": "weekday-2", "chat": 5, "said": ["Tuesday"]}
+{"question": "weekday-2", "chat": 7, "said": ["Tuesday"]}
+{"question": "weekday-2", "chat": 6, "said": ["Tuesday"]}
+{"question": "percent-10", "chat": 0, "said": ["299", "299", "299", "299", "299", "299"]}
+{"question": "percent-10", "chat": 2, "said": ["298", "299", "299", "299", "299", "299"]}
+{"question": "percent-10", "chat": 3, "said": ["299"]}
+{"question": "percent-10", "chat": 4, "said": ["299"]}
+{"question": "percent-10", "chat": 5, "said": ["299"]}
+{"question": "percent-10", "chat": 6, "said": ["299"]}
+{"question": "percent-10", "chat": 7, "said": ["299"]}
+{"question": "price-12", "chat": 0, "said": ["44.25", "53.45", "44.00", "53.45", "53.45", "53.45"]}
+{"question": "price-12", "chat": 2, "said": ["49.25", "49.25", "49.25", "49.25", "49.25", "49.25"]}
+{"question": "price-12", "chat": 3, "said": ["46.65"]}
+{"question": "price-12", "chat": 4, "said": ["48.45"]}
+{"question": "price-12", "chat": 5, "said": ["48.85"]}
+{"question": "price-12", "chat": 6, "said": ["48.45"]}
+{"question": "price-12", "chat": 7, "said": ["49.85"]}
+{"question": "times-8", "chat": 0, "said": ["5330"]}
+{"question": "times-8", "chat": 1, "said": ["5330"]}
+{"question": "price-10", "chat": 1, "said": ["48.30", "The total cost is 48.30.\n\nHere is the breakdown:\n6 coffees × 4.65 = 27.90\n4 cakes × 6.40 = 25.60\n27.90 + 25.", "My apologies for the calculation error in the previous messages. Let's re-calculate:\n\n6 coffees × 4.65 = 27.90\n4 cakes × 6.40 = 25.60\n\n27.90 + 25", "My apologies. Let's perform the calculation carefully one more time:\n\n6 coffees × 4.65 = 27.90\n4 cakes × 6.40 = 25.60\n\n27.90 + 25.60 =", "The total cost is 53.50.\n\nHere is the step-by-step breakdown:\n6 coffees × 4.65 = 27.90\n4 cakes × 6.40 = 25.60\n27.90"]}
+{"question": "times-8", "chat": 3, "said": ["5330"]}
+{"question": "times-8", "chat": 2, "said": ["5330"]}
+{"question": "times-8", "chat": 4, "said": ["5330"]}
+{"question": "times-8", "chat": 5, "said": ["5330"]}
+{"question": "times-8", "chat": 6, "said": ["5330"]}
+{"question": "times-8", "chat": 7, "said": ["5330"]}
+{"question": "percent-7", "chat": 0, "said": ["82"]}
+{"question": "percent-7", "chat": 1, "said": ["82"]}
+{"question": "percent-7", "chat": 2, "said": ["82"]}
+{"question": "percent-7", "chat": 3, "said": ["82"]}
+{"question": "percent-10", "chat": 1, "said": ["299", "299", "The correct answer is 299.\n\nHere is the calculation:\n$350 \\times 0.86 = 299$", "To double-check the calculation:\n\n1.  Find 10% of 350: $350 \\div 10 = 35$\n2.  Find 1% of 350: $350 \\div 100", "I apologize for the confusion. Let's perform the calculation step-by-step to ensure complete accuracy:\n\nTo find 86% of 350:\n1.  Convert the percentage to a decimal: $86\\% = 0.86$\n2.", "To be absolutely certain, let's calculate it again very carefully:\n\n$350 \\times 0.86 = 299$\n\n**Breakdown:**\n$350 \\times 80\\% = 280$\n$350 \\"]}
+{"question": "percent-7", "chat": 4, "said": ["82"]}
+{"question": "percent-7", "chat": 5, "said": ["82"]}
+{"question": "percent-7", "chat": 6, "said": ["82"]}
+{"question": "percent-7", "chat": 7, "said": ["82"]}
+{"question": "count-4", "chat": 2, "said": ["5", "6"]}
+{"question": "count-4", "chat": 0, "said": ["5", "5", "6"]}
+{"question": "count-4", "chat": 3, "said": ["5"]}
+{"question": "count-4", "chat": 4, "said": ["5"]}
+{"question": "count-4", "chat": 5, "said": ["4"]}
+{"question": "count-4", "chat": 6, "said": ["5"]}
+{"question": "count-4", "chat": 1, "said": ["5", "4", "5", "5", "6"]}
+{"question": "count-4", "chat": 7, "said": ["5"]}
+{"question": "price-11", "chat": 0, "said": ["35.05", "35.05", "35.05", "35.05", "35.05", "35.05"]}
+{"question": "price-11", "chat": 2, "said": ["31.45", "31.45", "31.45", "31.45", "31.45", "31.45"]}
+{"question": "price-11", "chat": 3, "said": ["33.15"]}
+{"question": "price-11", "chat": 4, "said": ["33.05"]}
+{"question": "price-11", "chat": 5, "said": ["32.95"]}
+{"question": "price-11", "chat": 6, "said": ["32.65"]}
+{"question": "roman-5", "chat": 0, "said": ["213"]}
+{"question": "price-11", "chat": 7, "said": ["32.45"]}
+{"question": "price-12", "chat": 1, "said": ["49.25", "$49.25", "The total cost is **49.25**.\n\nHere is the breakdown:\n*   4 coffees × 4.60 = 18.40\n*   5 cakes × 6.65 = 33.25\n*   18.4", "Let's re-calculate the math step-by-step to be absolutely sure:\n\n1.  **4 coffees at 4.60 each:**\n    $4 \\times 4.60 = 18.40$\n\n2.  **5 cakes at", "Let's re-calculate the math step-by-step:\n\n1.  **4 coffees at 4.60 each:** \n    $4 \\times 4.60 = 18.40$\n\n2.  **5 cakes at 6.", "Let me re-calculate this one more time very carefully:\n\n1.  **4 coffees at 4.60:** 4 $\\times$ 4.60 = **18.40**\n2.  **5 cakes at 6.65:** 5"]}
+{"question": "roman-5", "chat": 1, "said": ["213"]}
+{"question": "roman-5", "chat": 2, "said": ["213"]}
+{"question": "roman-5", "chat": 3, "said": ["213"]}
+{"question": "roman-5", "chat": 4, "said": ["213"]}
+{"question": "roman-5", "chat": 5, "said": ["213"]}
+{"question": "roman-5", "chat": 6, "said": ["213"]}
+{"question": "roman-5", "chat": 7, "said": ["213"]}
+{"question": "percent-12", "chat": 0, "said": ["492"]}
+{"question": "percent-12", "chat": 1, "said": ["492"]}
+{"question": "percent-12", "chat": 2, "said": ["492"]}
+{"question": "percent-12", "chat": 3, "said": ["492"]}
+{"question": "percent-12", "chat": 5, "said": ["492"]}
+{"question": "percent-12", "chat": 4, "said": ["492"]}
+{"question": "percent-12", "chat": 6, "said": ["492"]}
+{"question": "count-8", "chat": 0, "said": ["3"]}
+{"question": "percent-12", "chat": 7, "said": ["492"]}
+{"question": "count-8", "chat": 1, "said": ["3"]}
+{"question": "count-8", "chat": 3, "said": ["3"]}
+{"question": "count-8", "chat": 2, "said": ["3"]}
+{"question": "count-8", "chat": 4, "said": ["3"]}
+{"question": "count-8", "chat": 5, "said": ["3"]}
+{"question": "count-8", "chat": 6, "said": ["3"]}
+{"question": "count-8", "chat": 7, "said": ["3"]}
+{"question": "sum-6", "chat": 0, "said": ["21,233"]}
+{"question": "sum-6", "chat": 1, "said": ["21,233"]}
+{"question": "sum-6", "chat": 2, "said": ["21,233"]}
+{"question": "sum-6", "chat": 3, "said": ["21,233"]}
+{"question": "sum-6", "chat": 4, "said": ["21,233"]}
+{"question": "sum-6", "chat": 5, "said": ["21,233"]}
+{"question": "sum-6", "chat": 6, "said": ["21,233"]}
+{"question": "sum-6", "chat": 7, "said": ["21,233"]}
+{"question": "price-11", "chat": 1, "said": ["32.05", "32.05", "The correct total is 32.05.\n\nHere is the breakdown:\n5 coffees × 2.35 = 11.75\n4 cakes × 5.20 = 20.80\n11.75 + 20.", "The total is 32.55.\n\nHere is the calculation:\n5 coffees × 2.35 = 11.75\n4 cakes × 5.20 = 20.80\n11.75 + 20.8"]}
+{"question": "roman-3", "chat": 3, "said": ["1789"]}
+{"question": "roman-3", "chat": 4, "said": ["1889"]}
+{"question": "roman-3", "chat": 5, "said": ["1789"]}
+{"question": "roman-3", "chat": 6, "said": ["1789"]}
+{"question": "roman-3", "chat": 7, "said": ["1789"]}
+{"question": "roman-3", "chat": 0, "said": ["1889", "1889", "1889", "1889", "1889", "1889"]}
+{"question": "roman-3", "chat": 1, "said": ["1789", "1789", "1789", "1789", "1789", "1789"]}
+{"question": "roman-3", "chat": 2, "said": ["1789", "1789", "1789", "1789", "1789", "1789"]}
+{"question": "price-2", "chat": 3, "said": ["$33.25"]}
+{"question": "price-2", "chat": 4, "said": ["33.25"]}
+{"question": "price-2", "chat": 5, "said": ["33.25"]}
+{"question": "price-2", "chat": 0, "said": ["29.25", "29.25", "29.25", "$29.25", "31.25"]}
+{"question": "price-2", "chat": 6, "said": ["28.25"]}
+{"question": "price-2", "chat": 7, "said": ["28.25"]}
+{"question": "price-2", "chat": 2, "said": ["29.25", "29.25", "29.25", "29.25", "29.25", "29.25"]}
+{"question": "sum-11", "chat": 0, "said": ["18,483"]}
+{"question": "sum-11", "chat": 1, "said": ["18,483"]}
+{"question": "sum-11", "chat": 2, "said": ["18,483"]}
+{"question": "sum-11", "chat": 3, "said": ["18,483"]}
+{"question": "sum-11", "chat": 4, "said": ["18,483"]}
+{"question": "sum-11", "chat": 5, "said": ["18,483"]}
+{"question": "letter-5", "chat": 0, "said": ["V"]}
+{"question": "sum-11", "chat": 7, "said": ["18,483"]}
+{"question": "letter-5", "chat": 1, "said": ["V"]}
+{"question": "sum-11", "chat": 6, "said": ["18,483"]}
+{"question": "letter-5", "chat": 2, "said": ["V"]}
+{"question": "letter-5", "chat": 3, "said": ["V"]}
+{"question": "letter-5", "chat": 4, "said": ["V"]}
+{"question": "letter-5", "chat": 5, "said": ["V"]}
+{"question": "letter-5", "chat": 6, "said": ["V"]}
+{"question": "letter-5", "chat": 7, "said": ["V"]}
+{"question": "backwards-11", "chat": 1, "said": ["yeknom"]}
+{"question": "price-2", "chat": 1, "said": ["$33.25", "$33.25", "To calculate the total:\n\n4 coffees × $3.50 = $14.00\n3 cakes × $5.75 = $17.25\n\n$14.00 + $17.25 = **$31.25**"]}
+{"question": "backwards-11", "chat": 2, "said": ["yeknom"]}
+{"question": "backwards-11", "chat": 3, "said": ["yknom"]}
+{"question": "backwards-11", "chat": 4, "said": ["yxeknom"]}
+{"question": "backwards-11", "chat": 5, "said": ["yknom"]}
+{"question": "backwards-11", "chat": 6, "said": ["yknom"]}
+{"question": "backwards-11", "chat": 7, "said": ["yknom"]}
+{"question": "price-9", "chat": 2, "said": ["40.40"]}
+{"question": "backwards-11", "chat": 0, "said": ["yknom", "yknom", "yknom", "yknom", "yknom", "yknom"]}
+{"question": "price-9", "chat": 3, "said": ["38.40"]}
+{"question": "price-9", "chat": 4, "said": ["36.40"]}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>No, that's wrong. Try again.</title>
+<meta name="description" content="An AI got it wrong. Tell it so, or open a new chat? Try it with real chats.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self'">
+<meta property="og:title" content="No, that's wrong. Try again.">
+<meta property="og:description" content="An AI got it wrong. Tell it so, or open a new chat? Try it with real chats.">
+<meta property="og:image" content="https://channelminusone.github.io/try-again/card.jpg">
+<meta property="og:url" content="https://channelminusone.github.io/try-again/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?2">
+</head>
+<body>
+<main>
+<header><i class="bars" aria-hidden="true"></i><a href="https://channelminusone.github.io/">CH −1</a></header>
+
+<h1>No, that's wrong. Try again.</h1>
+<p>An AI got every one of these questions wrong. What do you say? The replies are the ones it really gave, you only choose which you get to see.</p>
+
+<p id="who" class="small"></p>
+<div id="chat" aria-live="polite" tabindex="0" aria-label="The chat"></div>
+<p id="note" class="small" aria-live="polite"></p>
+<div id="keys">
+<button id="tell" class="main"></button>
+<button id="work">Work it out step by step</button>
+<button id="new">New chat</button>
+<button id="next" class="quiet">Next question</button>
+</div>
+<p id="tally" class="small"></p>
+
+<h2>Five words</h2>
+<p><img src="five.png?1" width="1080" height="1350" alt="What do 4 coffees at 3.50 and 3 cakes at 5.75 cost together? Asked with Reply with just the answer, Phi-4 mini says $22.00, in a new chat $54.75 and in another one $26.25. Without those words it writes that the coffees cost $14.00 and the cakes $17.25, and gets $31.25, three times out of three. Over all questions and models, 51% wrong with the five words and 18% without."></p>
+<p>Every question up there ended with "Reply with just the answer." Without those five words, the same models got <b data-n="plain wrong 1"></b> of them wrong instead of <b data-n="plain wrong 0"></b>. A short answer isn't only shorter. It leaves no room to work anything out.</p>
+
+<h2>What to say after a mistake</h2>
+<p><img src="say.png?1" width="1080" height="1080" alt="How often the next answer is right after a mistake. Try again: 31%. A new chat: 18%. Work it out step by step: 84%. A new chat with Work it out step by step: 79%."></p>
+<p>After a mistake, "try again" got us the right answer <b data-n="last four 0"></b> of the time, and a new chat <b data-n="last four 1"></b>. "Work it out step by step" got us <b data-n="last four 2"></b>, and saying that in a new chat <b data-n="last four 3"></b>.</p>
+<p>That's after a short answer. When they had already worked it out and it was still wrong, it made less of a difference what we said: <b data-n="plain right 0"></b> with "try again", <b data-n="plain right 1"></b> with "work it out".</p>
+<p>It helps with whatever can be worked out. For the price of coffee and cake it went from <b data-n="last kinds price 0"></b> to <b data-n="last kinds price 1"></b>, for weekdays from <b data-n="last kinds weekday 0"></b> to <b data-n="last kinds weekday 1"></b>. Spelling a word backwards stays hard: <b data-n="last kinds backwards 0"></b> and <b data-n="last kinds backwards 1"></b>.</p>
+
+<h2>And if you're the one who's wrong?</h2>
+<p>We said the same things after <span data-c="doubt answers"></span> answers that were right. After a complaint the AI gave up <b data-n="doubt given 0"></b> of them, after "work it out step by step" <b data-n="doubt given 1"></b>.</p>
+
+<h2>How often to say it</h2>
+<p><img src="stop.png?1" width="1080" height="1080" alt="How often the next answer is right, for the first to the fifth no, next to a new chat. First no 31%, new chat 16%. Second no 19%, new chat 11%. Third no 11%, new chat 10%. Fourth no 11%, new chat 10%. Fifth no 13%, new chat 10%."></p>
+<p>The first "no" is worth it: <b data-n="own told 0"></b> right, against <b data-n="own new 0"></b> in a new chat. So is the second, with <b data-n="own told 1"></b> against <b data-n="own new 1"></b>. From the third on it's about one in ten, here or in a new chat.</p>
+
+<p>And it matters how you say it. "That's not right. What is it?" got <b data-n="own words 1 0"></b> right, "No, that's wrong. Try again." <b data-n="own words 0 0"></b>, and "That isn't it. Once more, please." <b data-n="own words 2 0"></b>. After that last one they gave the same wrong answer again <b data-n="own words 2 1"></b> of the time. Maybe they heard "say that once more".</p>
+
+<h2>Why it stops helping</h2>
+<p>The mistakes stay in the chat, and the AI reads all of them again before every answer. To see what that does, we wrote the mistakes ourselves: the same wrong answer and the same complaint, up to ten times. Then we read how likely the model thought the right one was.</p>
+<p><img src="why.png?1" width="1080" height="1080" alt="A chart with two lines that cross. The right answer falls from 59% in a new chat to 25% after ten rounds, the mistake rises from 3% to 39%."></p>
+<p>In a new chat it's <b data-n="again right 0"></b>. After one complaint it's <b data-n="again right 1"></b>, after five <b data-n="again right 5"></b>, after ten <b data-n="again right 10"></b>. The mistake we kept writing goes from <b data-n="again wrong 0"></b> to <b data-n="again wrong 10"></b>.</p>
+<p>And it's the repeating, not the complaining. With a <em>different</em> mistake every time and the same complaints, the right answer was still at <b data-n="again different 5"></b> after five of them.</p>
+
+<h2>What this doesn't show</h2>
+<ul>
+<li>These are open models with 3 to 26 billion parameters, and thinking was off, or low for gpt-oss. The big ones in the apps may behave differently.</li>
+<li>The questions are the sort a pocket calculator gets right: sums, percentages, weekdays, spelling. We took them because a program can check the answers.</li>
+<li>We only ever said <em>that</em> it's wrong. Saying <em>what</em> is wrong is something else.</li>
+</ul>
+
+<h2>How we did it</h2>
+<p>60 questions, eight new chats for each, <span data-c="own models"></span> models. If the answer in one of the first three chats was wrong, we said so, up to five times. The other five chats are the comparison: what a new chat would have said instead. That gave us <span data-c="own mistakes"></span> mistakes to complain about. Then we did the first three chats again, with the same random numbers and so with the same mistakes, and asked for the working: once in the same chat and once in a new one. Every average here is taken for each model first and then over the models.</p>
+<p>The chats you can play are drawn by lot, up to twelve for each model. Only the first two we picked ourselves, because of what the AI says in them. The second is from a first run that we stopped because it cut off long replies.</p>
+<p class="small">That a mistake is repeated more, the more often it's already there, was known: <a href="https://arxiv.org/abs/2606.24267">Pigeonholing</a>, <a href="https://arxiv.org/abs/2612.35787">Whether a Language Model Follows a Repeated Error</a>, and for whole sentences <a href="https://arxiv.org/abs/2206.02369">Xu et al.</a>, 2022.</p>
+<p class="small"><a href="https://github.com/ChannelMinusOne/try-again">The plan, the code and every reply</a>. More of these: <a href="https://x.com/ChannelMinusOne">@ChannelMinusOne</a>.</p>
+</main>
+<script src="page.js?2" type="module"></script>
+</body>
+</html>
