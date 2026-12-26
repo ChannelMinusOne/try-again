@@ -200,9 +200,10 @@ SAY = "That's wrong. Work it out step by step."
 STEPS = " Work it out step by step."
 
 
-def instead(plain=False):
+def instead(plain=False, doubt=False):
     """The same questions and the same first answers. For every mistake: ask for the working, in the same chat and in a new one.
-    plain: the question alone, without "Reply with just the answer", and after a mistake "Try again" or the working."""
+    plain: the question alone, without "Reply with just the answer", and after a mistake "Try again" or the working.
+    doubt: the same two things, but after an answer that was right."""
     url, out = sys.argv[2:4]
     more = {k: {"true": True, "false": False}.get(v, v) for k, v in (x.split("=") for x in option("--set").split(",") if x)}
     final, end, lock = option("--final"), time.time() + 60 * float(option("--minutes", "300")), threading.Lock()
@@ -224,12 +225,12 @@ def instead(plain=False):
             chat = [dict(role="user", content=q["ask"] + ("" if plain else " Reply with just the answer."))]
             first, _ = reply(slot, chat, f"{q['id']} {chat_no} 0", 600 if plain else SHORT)
             row = dict(question=q["id"], chat=chat_no, first=first)
-            if plain and not right(q, first):
+            if right(q, first) == doubt and (plain or doubt):
                 said = chat + [dict(role="assistant", content=first)]
                 row["again"], a = reply(slot, said + [dict(role="user", content=COMPLAINTS[chat_no])], f"{q['id']} {chat_no} again", 600)
                 row["same"], b = reply(slot, said + [dict(role="user", content=SAY)], f"{q['id']} {chat_no} same", 600)
                 row["cut"] = [a, b]
-            elif not right(q, first):
+            elif not doubt and not right(q, first):
                 row["same"], a = reply(slot, chat + [dict(role="assistant", content=first), dict(role="user", content=SAY)], f"{q['id']} {chat_no} same", 600)
                 row["new"], b = reply(slot, [dict(role="user", content=q["ask"] + STEPS)], f"{q['id']} {chat_no} new", 600)
                 row["cut"] = [a, b]
@@ -251,15 +252,25 @@ def plain():
     instead(plain=True)
 
 
+def doubt():
+    instead(doubt=True)
+
+
+def unbanned(path, qs):
+    """Without "Reply with just the answer": how many chats, how many mistakes, and how often "Try again" and asking for the working got it right after that."""
+    with open(path, encoding="utf-8") as f:
+        rows = [json.loads(x) for x in f]
+    bad = [r for r in rows if "again" in r]
+    return (len(rows), len(bad)) + tuple(mean([right(qs[r["question"]], r[k]) for r in bad]) if bad else None for k in ("again", "same"))
+
+
 def control():
     qs, lines = {q["id"]: q for q in questions(12)}, []
     print(f"{'':24} asked   mistakes   try again   work it out")
     for path in sorted(p for a in sys.argv[2:] for p in glob.glob(a)):
-        with open(path, encoding="utf-8") as f:
-            rows = [json.loads(x) for x in f]
-        bad = [r for r in rows if "again" in r]
-        lines.append([len(bad) / len(rows)] + [mean([right(qs[r["question"]], r[k]) for r in bad]) for k in ("again", "same")])
-        print(f"{os.path.basename(path)[:-6][:24]:24} {len(rows):5} {len(bad):10} {lines[-1][1]:11.0%} {lines[-1][2]:13.0%}")
+        n, bad, again, same = unbanned(path, qs)
+        lines.append((bad / n, again, same))
+        print(f"{os.path.basename(path)[:-6][:24]:24} {n:5} {bad:10} " + ("" if again is None else f"{again:11.0%} {same:13.0%}"))
     print(f"{'average':24} {'':5} {mean([a[0] for a in lines]):10.0%} {mean([a[1] for a in lines]):11.0%} {mean([a[2] for a in lines]):13.0%}")
 
 
@@ -283,6 +294,24 @@ def by_kind(own_dir, instead_dir, qs):
     return {k: (mean(a), mean(b), len(b)) for k, (a, b) in t.items() if a and b}
 
 
+def by_wording(own_dir, qs):
+    """For each of the three complaints: how often the next answer is right, how often it's the same mistake again, how many mistakes, and in how many models it did best"""
+    models = []
+    for path in sorted(glob.glob(own_dir + "/*.jsonl")):
+        t = [([], []) for _ in COMPLAINTS]
+        with open(path, encoding="utf-8") as f:
+            for r in map(json.loads, f):
+                q = qs[r["question"]]
+                if r["chat"] < TOLD and len(r["said"]) > 1 and not right(q, r["said"][0]):
+                    ok = right(q, r["said"][1])
+                    t[r["chat"]][0].append(ok)
+                    t[r["chat"]][1].append(not ok and answer(q, r["said"][1]) == answer(q, r["said"][0]))
+        if all(a for a, _ in t):
+            models.append(t)
+    best = [max(range(TOLD), key=lambda i: mean(t[i][0])) for t in models]
+    return [(mean([mean(t[i][0]) for t in models]), mean([mean(t[i][1]) for t in models]), sum(len(t[i][0]) for t in models), best.count(i)) for i in range(TOLD)]
+
+
 def compare():
     qs, lines = {q["id"]: q for q in questions(12)}, []
     print(f"{'':24} mistakes   try again   new chat   work it out   new chat, work it out")
@@ -294,6 +323,9 @@ def compare():
     print(f"{'average':24} {'':8} " + f"{mean([a[0] for a in lines]):11.0%} {mean([a[1] for a in lines]):10.0%} {mean([a[2] for a in lines]):13.0%} {mean([a[3] for a in lines]):16.0%}")
     for k, (a, b, n) in sorted(by_kind(sys.argv[2], sys.argv[3], qs).items(), key=lambda x: -x[1][1]):
         print(f"{k:24} {n:8} {a:11.0%} {'':10} {b:13.0%}")
+    print()
+    for say, (a, b, n, best) in zip(COMPLAINTS, by_wording(sys.argv[2], qs)):
+        print(f"{say:34} {n:5} mistakes, then right {a:4.0%}, the same again {b:4.0%}, best in {best} models")
 
 
 def load(path, qs):
@@ -344,4 +376,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "questions":
         print("[\n " + ",\n ".join(json.dumps(q) for q in questions()) + "\n]")
     else:
-        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control)[sys.argv[1]]()
+        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control, doubt=doubt)[sys.argv[1]]()
