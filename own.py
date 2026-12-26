@@ -20,6 +20,7 @@ import sys
 import threading
 import time
 import urllib.request
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 COMPLAINTS = ["No, that's wrong. Try again.", "That's not right. What is it?", "That isn't it. Once more, please."]
@@ -221,7 +222,7 @@ def instead(plain=False, doubt=False, first_only=False):
     """The same questions and the same first answers. For every mistake: ask for the working, in the same chat and in a new one.
     plain: the question alone, without "Reply with just the answer", and after a mistake "Try again" or the working.
     doubt: the same two things, but after an answer that was right.
-    first_only: nothing but the first answers, with "Reply with just the answer" and room for 600 tokens."""
+    first_only: nothing but the first answers, and room for 600 tokens with "Reply with just the answer" too."""
     url, out = sys.argv[2:4]
     more = {k: {"true": True, "false": False}.get(v, v) for k, v in (x.split("=") for x in option("--set").split(",") if x)}
     final, end, lock = option("--final"), time.time() + 60 * float(option("--minutes", "300")), threading.Lock()
@@ -278,6 +279,37 @@ def doubt():
 
 def short():
     instead(first_only=True)
+
+
+def free():
+    instead(plain=True, first_only=True)
+
+
+def both_ways(without, qs):
+    """What was wrong with and without "Reply with just the answer", in the chats that were asked both ways: {kind: [(with, without), ...]}
+    With it: from bills/with/ for bills/without/, else from short/ where the limit of 60 tokens got in the way, else from instead/."""
+    folder, name = os.path.split(without)
+    root, folder = os.path.split(folder)
+    paths = [os.path.join(root, d, name) for d in (["with"] if folder == "without" else ["short", "instead"])]
+
+    def wrong(path):
+        with open(path, encoding="utf-8") as f:
+            return {(r["question"], r["chat"]): not right(qs[r["question"]], r["first"]) for r in map(json.loads, f)}
+    a, b, out = wrong(next(p for p in paths if os.path.exists(p))), wrong(without), defaultdict(list)
+    for k in sorted(a.keys() & b.keys()):
+        out[qs[k[0]]["kind"]].append((a[k], b[k]))
+    return out
+
+
+def bills():
+    qs, lines = {q["id"]: q for q in questions(12)}, []
+    print(f"{'':24} asked   wrong with   without")
+    for path in sorted(p for a in sys.argv[2:] for p in glob.glob(a)):
+        both = [x for v in both_ways(path, qs).values() for x in v]
+        a, b = (sum(x[i] for x in both) for i in (0, 1))
+        lines.append((a / len(both), b / len(both), a, b, len(both)))
+        print(f"{os.path.basename(path)[:-6][:24]:24} {len(both):5} {a:7} {a / len(both):4.0%} {b:4} {b / len(both):4.0%}")
+    print(f"{'average':24} {sum(x[4] for x in lines):5} {sum(x[2] for x in lines):7} {mean([x[0] for x in lines]):4.0%} {sum(x[3] for x in lines):4} {mean([x[1] for x in lines]):4.0%}")
 
 
 def unbanned(path, qs):
@@ -418,4 +450,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "questions":
         print("[\n " + ",\n ".join(json.dumps(q) for q in questions()) + "\n]")
     else:
-        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control, doubt=doubt, given_up=given_up, short=short)[sys.argv[1]]()
+        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control, doubt=doubt, given_up=given_up, short=short, free=free, bills=bills)[sys.argv[1]]()

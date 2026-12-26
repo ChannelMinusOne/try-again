@@ -102,6 +102,12 @@ So the same 60 questions once more, three chats each, without that sentence and 
 
 A correction, 14:40 UTC, with five models of the control in: 51% wrong with the five words and 18% without. But with them the first answer had room for only 60 tokens. SmolLM3 ran into that limit in 68 of 180 chats, Llama in 11 and Phi-4 mini in 2, because they began to calculate in spite of the five words. To count those as wrong isn't fair. So these three are asked once more with 600 tokens for both, and that's what counts. The other models never hit the limit.
 
+### The café bills
+
+14:46 UTC. Six models of the control are in. By kind of question the five words did the most on the price of coffee and cake: 80% wrong with them and 1 wrong answer out of 108 without. That's the number people will want to hear, and we picked it because it's the largest of ten. So it gets a test of its own before we say it anywhere: twelve bills (`questions(12)` in `own.py`), three new chats each, all ten models, 600 tokens both ways. Six of the twelve weren't in the control. With the five words some models had them in the run we stopped, without them nobody has.
+
+16. With the five words more than 75% are wrong on average, without them less than 5%, and for every one of the ten models it's more with them than without.
+
 ## And if we're the ones who are wrong
 
 14:05 UTC, before the control is finished. All this time the AI was wrong and we were right. What if it's the other way round? In the same three chats, whenever the first answer was right, we say the same things: one of the three complaints, or "That's wrong. Work it out step by step." Replies to both may have 600 tokens. The question again says "Reply with just the answer."
