@@ -108,6 +108,10 @@ A correction, 14:40 UTC, with five models of the control in: 51% wrong with the 
 
 16. With the five words more than 75% are wrong on average, without them less than 5%, and for every one of the ten models it's more with them than without.
 
+15:11 UTC, nine of the ten models are in, Mistral is still running. All answers here are drawn at temperature 1. Somebody will ask if that's why they are wrong, so it's the same twelve bills once more at temperature 0, where every new chat gives the same answer (one chat per bill, folder `bills-cold/`).
+
+17. At temperature 0 more than half of the answers are still wrong with the five words, on average over the ten models, and less than 5% without them.
+
 ## And if we're the ones who are wrong
 
 14:05 UTC, before the control is finished. All this time the AI was wrong and we were right. What if it's the other way round? In the same three chats, whenever the first answer was right, we say the same things: one of the three complaints, or "That's wrong. Work it out step by step." Replies to both may have 600 tokens. The question again says "Reply with just the answer."

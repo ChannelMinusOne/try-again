@@ -224,13 +224,14 @@ def instead(plain=False, doubt=False, first_only=False):
     doubt: the same two things, but after an answer that was right.
     first_only: nothing but the first answers, and room for 600 tokens with "Reply with just the answer" too."""
     url, out = sys.argv[2:4]
+    heat = float(option("--temperature", "1"))
     more = {k: {"true": True, "false": False}.get(v, v) for k, v in (x.split("=") for x in option("--set").split(",") if x)}
     final, end, lock = option("--final"), time.time() + 60 * float(option("--minutes", "300")), threading.Lock()
     slots = list(range(AT_ONCE))
 
     def reply(slot, chat, seed, n):
         page = post(url, "/apply-template", dict(messages=chat, chat_template_kwargs=more))["prompt"] + final
-        r = post(url, "/completion", dict(prompt=page, n_predict=n, temperature=1, top_k=0, top_p=1, min_p=0, stop=["<|end|>"], cache_prompt=True, id_slot=slot,
+        r = post(url, "/completion", dict(prompt=page, n_predict=n, temperature=heat, top_k=0, top_p=1, min_p=0, stop=["<|end|>"], cache_prompt=True, id_slot=slot,
                                           seed=random.Random(seed).randrange(2 ** 31)))
         return r["content"].strip(), r.get("stop_type") == "limit"
 
@@ -265,7 +266,7 @@ def instead(plain=False, doubt=False, first_only=False):
     todo = [q for q in questions(12) if q["id"] in option("--these").split(",")] or questions()
     random.Random(1).shuffle(todo)
     with open(out, "w", encoding="utf-8", newline="\n") as f, ThreadPoolExecutor(AT_ONCE) as pool:
-        for _ in pool.map(one, [(c, q) for q in todo for c in range(TOLD)]):
+        for _ in pool.map(one, [(c, q) for q in todo for c in range(TOLD if heat else 1)]):     # at temperature 0 every chat is the same
             pass
 
 

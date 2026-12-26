@@ -5,6 +5,7 @@ on:
     inputs:
       only: { description: "file names from models.json, with commas. Empty: all", default: "" }
       these: { description: "ids of questions, with commas", default: "price-1,price-2,price-3,price-4,price-5,price-6,price-7,price-8,price-9,price-10,price-11,price-12" }
+      temperature: { description: "1 is what everything else here was run with", default: "1" }
 permissions:
   contents: read
 jobs:
@@ -40,7 +41,7 @@ jobs:
           curl -sSfL --retry 5 -o model.gguf "$URL"
           echo "$SUM  model.gguf" | sha256sum -c
       # Big models: no second copy of the weights in memory, or the machine runs out of it.
-      - env: { LLAMA_ARG_CACHE_RAM: "0", LLAMA_ARG_REPACK: "${{ matrix.m.gb < 9 }}", FILE: "${{ matrix.m.file }}", SET: "${{ matrix.m.set }}", FINAL: "${{ matrix.m.final }}", THESE: "${{ inputs.these }}" }
+      - env: { LLAMA_ARG_CACHE_RAM: "0", LLAMA_ARG_REPACK: "${{ matrix.m.gb < 9 }}", FILE: "${{ matrix.m.file }}", SET: "${{ matrix.m.set }}", FINAL: "${{ matrix.m.final }}", THESE: "${{ inputs.these }}", HEAT: "${{ inputs.temperature }}" }
         run: |
           S=$(find llama -name llama-server | head -1)
           LD_LIBRARY_PATH=$(dirname "$S") "$S" -m model.gguf --jinja -np 4 -c 8192 -t 4 --port 8080 > server.log 2>&1 &
@@ -48,7 +49,7 @@ jobs:
           mkdir -p out/with out/without
           for w in "short with" "free without"; do
             set -- $w
-            python3 own.py $1 http://127.0.0.1:8080 "out/$2/$FILE.jsonl" --set "$SET" --final "$FINAL" --these "$THESE" || (tail -40 server.log; exit 1)
+            python3 own.py $1 http://127.0.0.1:8080 "out/$2/$FILE.jsonl" --set "$SET" --final "$FINAL" --these "$THESE" --temperature "$HEAT" || (tail -40 server.log; exit 1)
           done
       - uses: actions/upload-artifact@v4
         if: always()
