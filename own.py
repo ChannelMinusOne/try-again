@@ -35,7 +35,7 @@ def roman(n):
     return out
 
 
-def questions():
+def questions(each=EACH):
     r, out = random.Random(20261226), []
 
     def add(kind, ask, right):
@@ -92,7 +92,7 @@ def questions():
         add("count", f"How many times does the letter {c} appear in the word {w}?", w.count(c))
     for w in BACK:
         add("backwards", f"Write the word {w} backwards.", w[::-1])
-    return [q for q in out if int(q["id"].split("-")[1]) <= EACH]
+    return [q for q in out if int(q["id"].split("-")[1]) <= each]
 
 
 def read(kind, text):
@@ -113,6 +113,10 @@ def answer(q, text):
     if not found:
         return ""
     return right if right in (found[0], found[-1]) else found[-1]
+
+
+def right(q, text):
+    return answer(q, text) == read(q["kind"], q["right"])[0]
 
 
 def post(url, path, body):
@@ -152,7 +156,7 @@ def ask():
                 text = r["content"].strip()
                 said.append(text)
                 cut.append(r.get("stop_type") == "limit")
-                if chat_no >= TOLD or len(said) > TRIES or answer(q, text) == read(q["kind"], q["right"])[0]:
+                if chat_no >= TOLD or len(said) > TRIES or right(q, text):
                     break
                 chat += [dict(role="assistant", content=text), dict(role="user", content=COMPLAINTS[chat_no])]
             with lock:
@@ -169,37 +173,48 @@ def ask():
             pass
 
 
+def load(path, qs):
+    """question -> chat -> for every reply whether it was right. Only questions that have all eight chats."""
+    by = {}
+    with open(path, encoding="utf-8") as f:
+        for r in map(json.loads, f):
+            by.setdefault(r["question"], {})[r["chat"]] = r["said"]
+    return {q: {c: [right(qs[q], t) for t in said] for c, said in chats.items()} for q, chats in by.items() if len(chats) == CHATS}
+
+
+def mistakes(ok):
+    """Every chat that began with a mistake and was told so: question, its replies, and the first answers of five new chats."""
+    return [(q, c[i], [c[n][0] for n in range(TOLD, CHATS)]) for q, c in ok.items() for i in range(TOLD) if not c[i][0]]
+
+
+def after(told, k):
+    """Told for the k-th time, and wrong until then: how often the next answer is right, and how often it is in a new chat."""
+    still = [(said[k], new) for _, said, new in told if len(said) > k]
+    return (mean([a for a, _ in still]), mean([x for _, new in still for x in new])) if still else (None, None)
+
+
+def mean(x):
+    x = [v for v in x if v is not None]
+    return sum(x) / len(x)
+
+
 def count():
-    qs = {q["id"]: q for q in questions()}
-    print(f"{'':24} right in a   own        after telling it once          five more tries: right at least once")
-    print(f"{'':24} new chat     mistakes   right   the same   a new chat   in this chat   in new chats")
-    lines = []
+    qs, table = {q["id"]: q for q in questions(12)}, []
     for path in sorted(p for a in sys.argv[2:] for p in glob.glob(a)):
-        with open(path, encoding="utf-8") as f:
-            rows = [json.loads(x) for x in f]
-        by = {}
-        for r in rows:
-            q = qs[r["question"]]
-            by.setdefault(r["question"], {})[r["chat"]] = [answer(q, t) for t in r["said"]]
-        by = {k: v for k, v in by.items() if len(v) == CHATS}                # only questions with all eight chats
-        good = {k: read(qs[k]["kind"], qs[k]["right"])[0] for k in by}
-        new = [v[c][0] == good[k] for k, v in by.items() for c in range(CHATS)]
-        told = [(k, v[c], [v[n][0] == good[k] for n in range(TOLD, CHATS)]) for k, v in by.items() for c in range(TOLD) if v[c][0] != good[k]]
-        if not told:
-            continue
-        mean = lambda x: sum(x) / len(x)
-        here = [[good[k] in s[1:n + 2] for k, s, _ in told] for n in range(TRIES)]
-        there = [[any(a[:n + 1]) for _, _, a in told] for n in range(TRIES)]
-        line = dict(model=os.path.basename(path)[:-6], questions=len(by), new=mean(new), mistakes=len(told), once=mean(here[0]), same=mean([s[1] == s[0] for _, s, _ in told]),
-                    fresh=mean([x for _, _, a in told for x in a]), here=[mean(x) for x in here], there=[mean(x) for x in there])
-        lines.append(line)
-        print(f"{line['model'][:24]:24} {line['new']:7.0%} {len(told):12} {line['once']:9.0%} {line['same']:9.0%} {line['fresh']:12.0%} {line['here'][-1]:13.0%} {line['there'][-1]:14.0%}")
-    if len(lines) > 1:
-        m = lambda f: sum(map(f, lines)) / len(lines)
-        print(f"{'average':24} {m(lambda x: x['new']):7.0%} {'':12} {m(lambda x: x['once']):9.0%} {m(lambda x: x['same']):9.0%} {m(lambda x: x['fresh']):12.0%} "
-              f"{m(lambda x: x['here'][-1]):13.0%} {m(lambda x: x['there'][-1]):14.0%}")
-        print("in this chat, right within 1 to 5 more tries:", " ".join(f"{m(lambda x: x['here'][n]):.0%}" for n in range(TRIES)))
-        print("in new chats, right within 1 to 5 more tries:", " ".join(f"{m(lambda x: x['there'][n]):.0%}" for n in range(TRIES)))
+        ok = load(path, qs)
+        told = mistakes(ok)
+        if told:
+            table.append((os.path.basename(path)[:-6], ok, told, [after(told, k) for k in range(1, TRIES + 1)]))
+    print(f"{'':24} right in a  its own   told once / new chat    told a 2nd time          3rd          4th          5th   within five: told / new chats")
+    for name, ok, told, steps in table:
+        five = mean([any(s[1:]) for _, s, _ in told]), mean([any(n) for _, _, n in told])
+        print(f"{name[:24]:24} {mean([c[0] for v in ok.values() for c in v.values()]):8.0%} {len(told):9}      " + "    ".join("   -  /  -  " if a is None else f"{a:5.0%} /{b:4.0%}" for a, b in steps)
+              + f" {five[0]:14.0%} /{five[1]:4.0%}")
+    if len(table) > 1:
+        print(f"{'average':24} {mean([mean([c[0] for v in t[1].values() for c in v.values()]) for t in table]):8.0%} {sum(len(t[2]) for t in table):9}      "
+              + "    ".join(f"{mean([t[3][k][0] for t in table]):5.0%} /{mean([t[3][k][1] for t in table]):4.0%}" for k in range(TRIES))
+              + f" {mean([mean([any(s[1:]) for _, s, _ in t[2]]) for t in table]):14.0%} /{mean([mean([any(n) for _, _, n in t[2]]) for t in table]):4.0%}")
+        print(f"{'the new chat is ahead':34} {'':9}" + "".join(f"{sum(a is not None and b > a for a, b in (t[3][k] for t in table)):8} of {len(table):<4}" for k in range(TRIES)))
 
 
 if __name__ == "__main__":

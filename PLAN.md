@@ -63,3 +63,13 @@ Gemma 4 E4B was done first, and we looked. When it's told that it's wrong, it of
 We stopped the run and started again. Replies to a complaint may now have 300 tokens. To make up for the time it's 60 questions instead of 120, the first six of each kind, and the two slowest models, Muse Glimmer 1.5 30B and Inkling 2 Mini, are left out. The guesses stay. They were about 13 models, now it's 11, so "10 of 13", "9 of 13" and "8 of 13" become 9, 8 and 7 of 11.
 
 Two more things we saw in the stopped run, before the new one had any results. LFM2.5 24B doesn't keep to "Reply with just the answer". It thinks aloud first ("We need to figure out..."), so 60 tokens weren't enough for 40 of its 41 first answers. It's left out of the second part. That leaves 10 models. And gpt-oss 20B sometimes went on after the end of its reply: 34 of its 420 replies to a complaint. It's asked again on its own, and now a reply ends where it ends.
+
+## One more guess, from the stopped run
+
+We hadn't asked the obvious question: how often is it worth saying? The stopped run had eight models with enough mistakes, 654 in all. Told for the first time, the next answer was right 16% of the time, where a new chat got 14% on the same questions. The second time it was 13% against 10%. The third time 6% against 10%, then 7% against 10%, then 5% against 9%.
+
+So here's number 10, written while the new run is going and before we've seen anything of it:
+
+10. On average over the models, saying it again is at least as good as a new chat for the first two times, and worse from the third time on.
+
+The new run isn't a fresh sample. It has the first half of the same questions and the same random numbers, so many first answers will be the same. What's new is that the replies aren't cut off any more.
