@@ -5,7 +5,7 @@ on:
     inputs:
       only: { description: "file names from models.json, with commas. Empty: all", default: "" }
       these: { description: "ids of questions, with commas", default: "price-1,price-2,price-3,price-4,price-5,price-6,price-7,price-8,price-9,price-10,price-11,price-12" }
-      ways: { description: "repeat, filler, head, last, steps", default: "head last repeat filler" }
+      ways: { description: "repeat, filler, head, last, steps, direct", default: "head last repeat filler" }
 permissions:
   contents: read
 jobs:

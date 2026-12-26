@@ -129,6 +129,10 @@ A correction, 14:40 UTC, with five models of the control in: 51% wrong with the 
 
 22. With `steps` less than 5% are wrong, over all nine models.
 
+15:51 UTC. SmolLM3 never obeys our five words. Would it obey a stricter rule? `direct` is the wording from [Meincke, Mollick, Mollick and Shapiro](https://gail.wharton.upenn.edu/research-and-insights/tech-report-chain-of-thought/), who measured the same thing with big models in 2025: "Answer directly without any explanation or thinking. Just provide the answer."
+
+23. With `direct` SmolLM3 gives just the answer in at least half of its chats, and more than three quarters of those are wrong.
+
 ## And if we're the ones who are wrong
 
 14:05 UTC, before the control is finished. All this time the AI was wrong and we were right. What if it's the other way round? In the same three chats, whenever the first answer was right, we say the same things: one of the three complaints, or "That's wrong. Work it out step by step." Replies to both may have 600 tokens. The question again says "Reply with just the answer."

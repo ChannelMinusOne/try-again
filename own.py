@@ -226,6 +226,7 @@ WAYS = dict(
     head=lambda ask: ask + " Work it out in your head first, then reply with just the answer.",
     last=lambda ask: ask + " Work it out first. The last line should be just the answer.",
     steps=lambda ask: ask + " Work it out step by step, then write just the answer on the last line.",
+    direct=lambda ask: ask + " Answer directly without any explanation or thinking. Just provide the answer.",      # as Meincke, Mollick, Mollick and Shapiro asked, 2025
 )
 
 
