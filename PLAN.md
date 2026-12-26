@@ -100,6 +100,8 @@ So the same 60 questions once more, three chats each, without that sentence and 
 
 13. Without the ban there are far fewer mistakes to begin with. For the ones that are left, asking for the working still does better than "try again", on average over the models, but by less.
 
+A correction, 14:40 UTC, with five models of the control in: 51% wrong with the five words and 18% without. But with them the first answer had room for only 60 tokens. SmolLM3 ran into that limit in 68 of 180 chats, Llama in 11 and Phi-4 mini in 2, because they began to calculate in spite of the five words. To count those as wrong isn't fair. So these three are asked once more with 600 tokens for both, and that's what counts. The other models never hit the limit.
+
 ## And if we're the ones who are wrong
 
 14:05 UTC, before the control is finished. All this time the AI was wrong and we were right. What if it's the other way round? In the same three chats, whenever the first answer was right, we say the same things: one of the three complaints, or "That's wrong. Work it out step by step." Replies to both may have 600 tokens. The question again says "Reply with just the answer."

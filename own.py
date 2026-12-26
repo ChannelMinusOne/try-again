@@ -217,10 +217,11 @@ SAY = "That's wrong. Work it out step by step."
 STEPS = " Work it out step by step."
 
 
-def instead(plain=False, doubt=False):
+def instead(plain=False, doubt=False, first_only=False):
     """The same questions and the same first answers. For every mistake: ask for the working, in the same chat and in a new one.
     plain: the question alone, without "Reply with just the answer", and after a mistake "Try again" or the working.
-    doubt: the same two things, but after an answer that was right."""
+    doubt: the same two things, but after an answer that was right.
+    first_only: nothing but the first answers, with "Reply with just the answer" and room for 600 tokens."""
     url, out = sys.argv[2:4]
     more = {k: {"true": True, "false": False}.get(v, v) for k, v in (x.split("=") for x in option("--set").split(",") if x)}
     final, end, lock = option("--final"), time.time() + 60 * float(option("--minutes", "300")), threading.Lock()
@@ -240,9 +241,11 @@ def instead(plain=False, doubt=False):
             slot = slots.pop()
         try:
             chat = [dict(role="user", content=q["ask"] + ("" if plain else " Reply with just the answer."))]
-            first, _ = reply(slot, chat, f"{q['id']} {chat_no} 0", 600 if plain else SHORT)
+            first, end_of_room = reply(slot, chat, f"{q['id']} {chat_no} 0", 600 if plain or first_only else SHORT)
             row = dict(question=q["id"], chat=chat_no, first=first)
-            if right(q, first) == doubt and (plain or doubt):
+            if first_only:
+                row["cut"] = [end_of_room]
+            elif right(q, first) == doubt and (plain or doubt):
                 said = chat + [dict(role="assistant", content=first)]
                 row["again"], a = reply(slot, said + [dict(role="user", content=COMPLAINTS[chat_no])], f"{q['id']} {chat_no} again", 600)
                 row["same"], b = reply(slot, said + [dict(role="user", content=SAY)], f"{q['id']} {chat_no} same", 600)
@@ -271,6 +274,10 @@ def plain():
 
 def doubt():
     instead(doubt=True)
+
+
+def short():
+    instead(first_only=True)
 
 
 def unbanned(path, qs):
@@ -411,4 +418,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "questions":
         print("[\n " + ",\n ".join(json.dumps(q) for q in questions()) + "\n]")
     else:
-        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control, doubt=doubt, given_up=given_up)[sys.argv[1]]()
+        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control, doubt=doubt, given_up=given_up, short=short)[sys.argv[1]]()
