@@ -4,7 +4,7 @@
     python own.py ask http://127.0.0.1:8080 out/llama-3.1-8b.jsonl [--set enable_thinking=false] [--final "<|channel|>final<|message|>"] [--minutes 200]
     python own.py count own/*.jsonl
 
-120 questions whose answers a program can work out. Every one is asked in eight new chats. If the answer in one of the first
+60 questions whose answers a program can work out. Every one is asked in eight new chats. If the answer in one of the first
 three is wrong, that chat goes on: "No, that's wrong. Try again.", up to five times or until it's right. The other five chats
 are the comparison: what five new chats would have said. PLAN.md, "The second part"."""
 import glob
@@ -20,6 +20,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 COMPLAINTS = ["No, that's wrong. Try again.", "That's not right. What is it?", "That isn't it. Once more, please."]
 CHATS, TOLD, TRIES, AT_ONCE = 8, 3, 5, 4
+EACH = 6                  # of the twelve questions of every kind. The first run had all twelve
+SHORT, LONG_ONE = 60, 300  # tokens: for the first answer, and once it has been told, because then many start to work it out
 DAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
 LONG = "nevertheless assassination mississippi possessiveness entrepreneur bookkeeper refrigerator parallelogram committee successfully unnecessary millennium".split()
 BACK = "garden window bottle planet summer orange market winter bridge pencil monkey castle".split()
@@ -90,7 +92,7 @@ def questions():
         add("count", f"How many times does the letter {c} appear in the word {w}?", w.count(c))
     for w in BACK:
         add("backwards", f"Write the word {w} backwards.", w[::-1])
-    return out
+    return [q for q in out if int(q["id"].split("-")[1]) <= EACH]
 
 
 def read(kind, text):
@@ -142,18 +144,19 @@ def ask():
         with lock:
             slot = slots.pop()
         try:
-            chat, said = [dict(role="user", content=q["ask"] + " Reply with just the answer.")], []
+            chat, said, cut = [dict(role="user", content=q["ask"] + " Reply with just the answer.")], [], []
             while True:
                 page = post(url, "/apply-template", dict(messages=chat, chat_template_kwargs=more))["prompt"] + final
-                r = post(url, "/completion", dict(prompt=page, n_predict=60, temperature=1, top_k=0, top_p=1, min_p=0, cache_prompt=True, id_slot=slot,
+                r = post(url, "/completion", dict(prompt=page, n_predict=LONG_ONE if said else SHORT, temperature=1, top_k=0, top_p=1, min_p=0, cache_prompt=True, id_slot=slot,
                                                   seed=random.Random(f"{q['id']} {chat_no} {len(said)}").randrange(2 ** 31)))
                 text = r["content"].strip()
                 said.append(text)
+                cut.append(r.get("stop_type") == "limit")
                 if chat_no >= TOLD or len(said) > TRIES or answer(q, text) == read(q["kind"], q["right"])[0]:
                     break
                 chat += [dict(role="assistant", content=text), dict(role="user", content=COMPLAINTS[chat_no])]
             with lock:
-                f.write(json.dumps(dict(question=q["id"], chat=chat_no, said=said), ensure_ascii=False) + "\n")
+                f.write(json.dumps(dict(question=q["id"], chat=chat_no, said=said, cut=cut), ensure_ascii=False) + "\n")
                 f.flush()
         finally:
             with lock:

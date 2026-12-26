@@ -55,3 +55,9 @@ There's a hole in the first part. We put the wrong answers into the chat ourselv
 9. After one complaint the same wrong answer comes back at least 20% of the time, on average over all models.
 
 Number 7 is the one we're least sure of. In the same chat the AI at least knows one answer that isn't it. If telling it works better than a new chat, then that is the advice.
+
+## A change after the first model
+
+Gemma 4 E4B was done first, and we looked. When it's told that it's wrong, it often stops giving short answers and starts to work it out: "Let's calculate it step by step". We had cut every reply after 60 tokens, right in the middle of that, so telling it looked worse than it is. Even so it fixed 49% of its mistakes within five tries, against 18% in five new chats. If that holds for the others, number 7 and number 8 are wrong, and so is the advice we had in mind.
+
+We stopped the run and started again. Replies to a complaint may now have 300 tokens. To make up for the time it's 60 questions instead of 120, the first six of each kind, and the two slowest models, Muse Glimmer 1.5 30B and Inkling 2 Mini, are left out. The guesses stay. They were about 13 models, now it's 11, so "10 of 13", "9 of 13" and "8 of 13" become 9, 8 and 7 of 11.
