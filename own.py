@@ -147,7 +147,7 @@ def ask():
             chat, said, cut = [dict(role="user", content=q["ask"] + " Reply with just the answer.")], [], []
             while True:
                 page = post(url, "/apply-template", dict(messages=chat, chat_template_kwargs=more))["prompt"] + final
-                r = post(url, "/completion", dict(prompt=page, n_predict=LONG_ONE if said else SHORT, temperature=1, top_k=0, top_p=1, min_p=0, cache_prompt=True, id_slot=slot,
+                r = post(url, "/completion", dict(prompt=page, n_predict=LONG_ONE if said else SHORT, temperature=1, top_k=0, top_p=1, min_p=0, stop=["<|end|>"], cache_prompt=True, id_slot=slot,
                                                   seed=random.Random(f"{q['id']} {chat_no} {len(said)}").randrange(2 ** 31)))
                 text = r["content"].strip()
                 said.append(text)
