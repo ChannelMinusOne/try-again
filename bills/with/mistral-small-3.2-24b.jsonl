@@ -1,0 +1,36 @@
+{"question": "price-8", "chat": 0, "first": "18.15", "cut": [false]}
+{"question": "price-12", "chat": 0, "first": "82.05", "cut": [false]}
+{"question": "price-12", "chat": 2, "first": "115.65", "cut": [false]}
+{"question": "price-1", "chat": 0, "first": "44.15", "cut": [false]}
+{"question": "price-8", "chat": 1, "first": "Can you please specify the currency? For example, are you asking for the cost in USD, EUR, etc.?", "cut": [false]}
+{"question": "price-8", "chat": 2, "first": "To calculate the total cost, we need to know the individual prices of the coffee and the cake. Could you please provide those?", "cut": [false]}
+{"question": "price-1", "chat": 2, "first": "27.95", "cut": [false]}
+{"question": "price-9", "chat": 0, "first": "78.20", "cut": [false]}
+{"question": "price-9", "chat": 1, "first": "€34.60", "cut": [false]}
+{"question": "price-9", "chat": 2, "first": "€36.60", "cut": [false]}
+{"question": "price-12", "chat": 1, "first": "4 * 4.60 + 5 * 6.65 = 18.40 + 33.25 = 51.65", "cut": [false]}
+{"question": "price-6", "chat": 1, "first": "23.75", "cut": [false]}
+{"question": "price-6", "chat": 2, "first": "$57.15", "cut": [false]}
+{"question": "price-7", "chat": 0, "first": "13.05", "cut": [false]}
+{"question": "price-1", "chat": 1, "first": "5 × 4.05 + 3 × 3.10 = 20.25+9.30=29.55", "cut": [false]}
+{"question": "price-6", "chat": 0, "first": "(3 × 3.25) + (6 × 6.35)", "cut": [false]}
+{"question": "price-7", "chat": 1, "first": "13.00 + 21.00", "cut": [false]}
+{"question": "price-4", "chat": 1, "first": "$28.70", "cut": [false]}
+{"question": "price-7", "chat": 2, "first": "(3 * 3.35) + (5 * 4.20) = 9.25 + 21 = 30.25", "cut": [false]}
+{"question": "price-4", "chat": 0, "first": "(3 * 2.40) + (5 * 3.50) = 7.20 + 17.50 = 24.70", "cut": [false]}
+{"question": "price-11", "chat": 0, "first": "10*2.35 + 4*5.20 = 23.50 + 20.80 = 44.30", "cut": [false]}
+{"question": "price-4", "chat": 2, "first": "(3 * 2.40) + (5 * 3.50) = 7.20 + 17.50 = 24.70", "cut": [false]}
+{"question": "price-5", "chat": 1, "first": "31.65", "cut": [false]}
+{"question": "price-5", "chat": 0, "first": "(2 * 2.90) + (3 * 4.25)", "cut": [false]}
+{"question": "price-11", "chat": 1, "first": "5 * 2.35 + 4 * 5.20 = 11.75 + 20.80 = 32.55", "cut": [false]}
+{"question": "price-11", "chat": 2, "first": "(5 * 2.35) + (4 * 5.20) = 11.75 + 20.80 = 32.55", "cut": [false]}
+{"question": "price-2", "chat": 2, "first": "35.00", "cut": [false]}
+{"question": "price-5", "chat": 2, "first": "2*2.90 + 3*4.25 = 5.80 + 12.75 = 18.55", "cut": [false]}
+{"question": "price-10", "chat": 1, "first": "29.15", "cut": [false]}
+{"question": "price-10", "chat": 0, "first": "The total cost is 54.85.", "cut": [false]}
+{"question": "price-10", "chat": 2, "first": "151.25", "cut": [false]}
+{"question": "price-2", "chat": 0, "first": "(4 * 3.50) + (3 * 5.75) = 14 + 17.25 = 31.25", "cut": [false]}
+{"question": "price-3", "chat": 2, "first": "€58.60", "cut": [false]}
+{"question": "price-3", "chat": 0, "first": "(6 * 4.90) + (6 * 6.10)", "cut": [false]}
+{"question": "price-3", "chat": 1, "first": "(6 * 4.90) + (6 * 6.10) = 29.40 + 36.60 = 66.00", "cut": [false]}
+{"question": "price-2", "chat": 1, "first": "4 coffee costs : 4 * 3.50 = 14.00\n3 cakes costs : 3 * 5.75 = 17.25\n4 coffees and 3 cakes cost : 14.00 + 17.25 = 31.25\n31.25", "cut": [false]}

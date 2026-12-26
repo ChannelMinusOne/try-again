@@ -8,7 +8,7 @@ An AI gets something wrong and you tell it. What should you say, and how often? 
 
 ## Five words: "Reply with just the answer."
 
-We asked 9 open models what some coffees and some cakes cost together. Twelve bills like the one in the picture, three new chats for each, once with those five words at the end and once without.
+We asked 10 open models what some coffees and some cakes cost together. Twelve bills like the one in the picture, three new chats for each, once with those five words at the end and once without.
 
 | | did as it was told | explained anyway | without the five words |
 |---|--:|--:|--:|
@@ -17,30 +17,59 @@ We asked 9 open models what some coffees and some cakes cost together. Twelve bi
 | Gemma 4 E4B | 35 of 36 wrong | – | 0 of 36 wrong |
 | gpt-oss 20B | 36 of 36 wrong | – | 3 of 36 wrong |
 | Llama 3.1 8B | 2 of 2 wrong | 3 of 34 wrong | 1 of 36 wrong |
+| Mistral Small 3.2 24B | 18 of 18 wrong | 8 of 18 wrong | 3 of 26 wrong |
 | Phi-4 mini | 35 of 35 wrong | 1 of 1 wrong | 0 of 36 wrong |
 | Qwen3.5 4B | 35 of 35 wrong | 0 of 1 wrong | 0 of 36 wrong |
 | Qwen3.5 9B | 36 of 36 wrong | – | 0 of 36 wrong |
 | SmolLM3 3B | – | 3 of 36 wrong | 1 of 36 wrong |
-| **all answers** | **232 of 252 wrong, 92%** | **7 of 72 wrong, 10%** | **5 of 324 wrong, 2%** |
+| **all answers** | **250 of 270 wrong, 93%** | **15 of 90 wrong, 17%** | **8 of 350 wrong, 2%** |
 
-When a model did as it was told, 92% of its answers were wrong. When it ignored us and worked the bill out anyway, 10%. Without the five words, 2%. (Did as it was told: at most four words. All answers are counted together here, because SmolLM3 never obeyed.)
+When a model did as it was told, 93% of its answers were wrong. When it ignored us and wrote more than that, 17%. Without the five words, 2%. (Did as it was told: at most four words. All answers are counted together here, because SmolLM3 never obeyed.)
+
+Mistral Small is slow. Without the five words it got through 26 of its 36 chats before we stopped it. More than half of the mistakes in the middle column are its own, and not all of them are bad arithmetic: three times it wrote down only the formula, once it asked us for the prices and once for the currency.
+
+Without the five words the models nearly always worked it out before they answered. Three times one of them didn't, gpt-oss each time. Those are its three mistakes.
+
+Everything here is drawn at temperature 1, and that isn't the reason. At temperature 0, one chat for every bill, 84 of 120 answers are wrong with the five words and 0 of 120 without.
 
 A short answer isn't only shorter. It leaves no room to work anything out, and these models don't think before they answer. What they may not write down they have to guess.
 
-We chose bills because that's where the five words did the most. Over all ten kinds of question 45% of the answers were wrong with them and 19% without, for 7 models with six questions of each kind:
+### If you need just the answer
+
+Then there are better ways to ask for it. The same bills, 9 models (all but Mistral, which is too slow):
+
+| | all answers, wrong | just the answer | of those wrong |
+|---|--:|--:|--:|
+| "Reply with just the answer." | 239 of 324, 74% | 78% | 232 of 252, 92% |
+| "Answer directly without any explanation or thinking. Just provide the answer." | 257 of 324, 79% | 81% | 239 of 261, 92% |
+| The question five times, then "Reply with just the answer." | 244 of 324, 75% | 77% | 224 of 250, 90% |
+| "Reply with just the answer.", then "1 2 3 … 300" | 239 of 324, 74% | 78% | 231 of 252, 92% |
+| "Work it out in your head first, then reply with just the answer." | 213 of 324, 66% | 69% | 209 of 225, 93% |
+| "Work it out first. The last line should be just the answer." | 10 of 324, 3% | 76% | 10 of 246, 4% |
+| "Work it out step by step, then write just the answer on the last line." | 5 of 324, 2% | 77% | 4 of 250, 2% |
+
+In the last two rows "just the answer" is about the last line.
+
+"In your head" doesn't help, these models haven't got one. Saying the question five times or giving them room with filler are Ryan Greenblatt's tricks. They help some [big models](https://www.redwoodresearch.org/blog/recent-llms-can-use-filler-tokens), these small ones they don't.
+
+So let them write, and take the last line. "Work it out first" wasn't always enough, though. Phi-4 mini got 6 of 36 wrong with it, three times because it skipped the working. With "step by step" it got all 36 right.
+
+### Other questions
+
+We chose bills because that's where the five words did the most. Over all ten kinds of question 42% of the answers were wrong with them and 17% without, for 10 models with six questions of each kind. (Mistral got through 58 of its 180 chats here.)
 
 | | wrong with them | wrong without |
 |---|--:|--:|
-| price of coffee and cake | 67% | 1% |
-| weekdays | 61% | 8% |
-| minutes between two times | 68% | 22% |
-| letters of the alphabet | 48% | 20% |
-| adding | 37% | 9% |
-| multiplying | 21% | 6% |
-| counting letters | 62% | 48% |
+| price of coffee and cake | 74% | 2% |
+| weekdays | 66% | 6% |
+| minutes between two times | 68% | 20% |
+| letters of the alphabet | 43% | 14% |
+| adding | 33% | 11% |
+| counting letters | 60% | 47% |
+| multiplying | 16% | 10% |
 | percentages | 6% | 1% |
-| Roman numerals | 26% | 21% |
-| spelling backwards | 48% | 52% |
+| Roman numerals | 20% | 17% |
+| spelling backwards | 47% | 50% |
 
 And by model. (The last two columns are explained below.)
 
@@ -49,11 +78,14 @@ And by model. (The last two columns are explained below.)
 | Gemma 4 12B | 30% | 8% | 15 | 53% | 87% |
 | Gemma 4 26B | 18% | 5% | 9 | 89% | 78% |
 | Gemma 4 E4B | 34% | 8% | 15 | 67% | 93% |
+| gpt-oss 20B | 50% | 26% | 47 | 43% | 66% |
 | Llama 3.1 8B | 53% | 33% | 59 | 37% | 27% |
+| Mistral Small 3.2 24B | 24% | 5% | 3 | 67% | 33% |
 | Phi-4 mini | 79% | 30% | 54 | 26% | 26% |
 | Qwen3.5 4B | 47% | 17% | 30 | 37% | 30% |
+| Qwen3.5 9B | 36% | 8% | 14 | 43% | 57% |
 | SmolLM3 3B | 49% | 31% | 56 | 32% | 34% |
-| **average** | **45%** | **19%** | 238 | **49%** | **54%** |
+| **average** | **42%** | **17%** | 302 | **49%** | **53%** |
 
 ## What to say after a mistake
 
@@ -108,7 +140,7 @@ In our post and on the page it's only the chats in which we said exactly "No, th
 
 "Work it out" lifts the ban on a longer answer. Is that all it does? The last two columns of the table by model, further up, are the mistakes that were made *without* the five words, when the model had already written its way to a wrong answer.
 
-Here it hardly mattered what we said: 49% after "try again", 54% after "work it out". What helps is the writing, and these had already done that.
+Here it hardly mattered what we said: 49% after "try again", 53% after "work it out". What helps is the writing, and these had already done that.
 
 ### And if the AI was right?
 
@@ -206,10 +238,17 @@ Word for word. "…" is where we left something out.
 | 10 | Saying it is at least as good as a new chat the first two times and worse from the third on, on average | 31.0/16.2, 18.5/11.4, 10.6/9.8, 11.5/9.6, 12.8/9.5 |
 | 11 | Asking for the working fixes at least half of the mistakes, and more than "try again" in at least 8 of 10 | 79%, more in 10 of 10 |
 | 12 | In a new chat it does at least as well as in the same one, on average | 80% against 79% |
-| 13 | Without "Reply with just the answer" there are far fewer mistakes, and asking for the working still does better than "try again", but by less | 19% wrong instead of 45%; 54% against 49% |
+| 13 | Without "Reply with just the answer" there are far fewer mistakes, and asking for the working still does better than "try again", but by less | 17% wrong instead of 42%; 53% against 49% |
 | 14 | After a complaint at least half of the right answers are given up, on average | 20% |
 | 15 | Asked for the working, they keep a right answer more often than after a complaint, in at least 5 of 6 | 6 of 6 |
-| 16 | On café bills more than 75% are wrong with the five words, less than 5% without, and more with than without for every one of ten models | 74% and 2%, more in 9 of 9 |
+| 16 | On café bills more than 75% are wrong with the five words, less than 5% without, and more with than without for every one of ten models | 74% and 3%, more in 10 of 10 |
+| 17 | The same bills at temperature 0: still more than half wrong with the five words, less than 5% without | 70% and 0% |
+| 18 | With the question five times still more than three quarters of the short answers are wrong | 90% |
+| 19 | With "1 2 3 … 300" it is no better than without, give or take ten points | 92% against 92% |
+| 20 | With "in your head" still more than three quarters of the short answers are wrong | 93% |
+| 21 | With "The last line should be just the answer" less than 5% are wrong, and it is just the answer at least 80% of the time | 3% wrong, just the answer 76% of the time |
+| 22 | With "Work it out step by step, then write just the answer on the last line" less than 5% are wrong | 2% |
+| 23 | Told to "answer directly without any explanation or thinking", SmolLM3 gives just the answer in at least half of its chats, and more than three quarters of those are wrong | just the answer in 13 of 36, 13 of them wrong |
 
 All of it is in [PLAN.md](PLAN.md), with the date and what we knew when we wrote it.
 
@@ -227,6 +266,8 @@ python own.py control "plain/*.jsonl"
 python own.py short http://127.0.0.1:8080 bills/with/model.jsonl --these price-1,price-2    # only the first answers, with the five words
 python own.py free http://127.0.0.1:8080 bills/without/model.jsonl --these price-1,price-2    # and without them
 python own.py bills "bills/without/*.jsonl"
+python own.py short http://127.0.0.1:8080 ways/last/model.jsonl --these price-1,price-2 --way last    # other ways to ask
+python own.py ways ways
 python own.py doubt http://127.0.0.1:8080 doubt/model.jsonl    # the same words after a right answer
 python own.py given_up "doubt/*.jsonl"
 ```
@@ -234,6 +275,8 @@ python own.py given_up "doubt/*.jsonl"
 `models.json` has the exact files and the settings, the workflows show how we ran them on GitHub's machines.
 
 ## Known before us
+
+That asking for a direct answer can hurt: [Meincke, Mollick, Mollick and Shapiro](https://gail.wharton.upenn.edu/research-and-insights/tech-report-chain-of-thought/), 2025. That many models keep working it out when they're told not to: [Lei et al.](https://arxiv.org/abs/2610.11765), 2026. That "be concise" does no such harm: [Munkhbat et al.](https://arxiv.org/abs/2502.20122), 2025, table 1.
 
 That working it out in writing helps is old: [Wei et al.](https://arxiv.org/abs/2201.11903) and [Kojima et al.](https://arxiv.org/abs/2205.11916), 2022. That asking a model to look at its answer again doesn't fix much: [Huang et al.](https://arxiv.org/abs/2310.01798), 2023. That models give up right answers when you doubt them: [Laban et al.](https://arxiv.org/abs/2311.08596), 2023. That a mistake is repeated more, the more often it's already in the chat: [Pigeonholing](https://arxiv.org/abs/2606.24267), [Whether a Language Model Follows a Repeated Error Depends on Its Form and Order](https://arxiv.org/abs/2612.35787) and, for whole sentences, [Xu et al.](https://arxiv.org/abs/2206.02369), 2022.
 

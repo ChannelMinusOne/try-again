@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const data = await (await fetch('page.json?3')).json();
+const data = await (await fetch('page.json?4')).json();
 const tally = { tell: [0, 0], work: [0, 0], open: [0, 0] };       // how often, and how often it was right
 let item = 0, chat, said, tries, done, worked;
 

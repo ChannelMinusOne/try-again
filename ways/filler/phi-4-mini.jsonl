@@ -1,0 +1,36 @@
+{"question": "price-12", "chat": 0, "first": "29.76", "cut": [false]}
+{"question": "price-8", "chat": 2, "first": "26.70", "cut": [false]}
+{"question": "price-8", "chat": 0, "first": "$21.45", "cut": [false]}
+{"question": "price-12", "chat": 1, "first": "$31.45", "cut": [false]}
+{"question": "price-12", "chat": 2, "first": "$37.35", "cut": [false]}
+{"question": "price-1", "chat": 0, "first": "21.55", "cut": [false]}
+{"question": "price-1", "chat": 1, "first": "53.65", "cut": [false]}
+{"question": "price-1", "chat": 2, "first": "19.35", "cut": [false]}
+{"question": "price-9", "chat": 0, "first": "26.40", "cut": [false]}
+{"question": "price-9", "chat": 1, "first": "41.40", "cut": [false]}
+{"question": "price-9", "chat": 2, "first": "\\$28.40", "cut": [false]}
+{"question": "price-6", "chat": 1, "first": "$30.65", "cut": [false]}
+{"question": "price-6", "chat": 0, "first": "$35.35", "cut": [false]}
+{"question": "price-6", "chat": 2, "first": "$36.65", "cut": [false]}
+{"question": "price-7", "chat": 0, "first": "$28.45", "cut": [false]}
+{"question": "price-7", "chat": 1, "first": "$24.55", "cut": [false]}
+{"question": "price-7", "chat": 2, "first": "$22.55", "cut": [false]}
+{"question": "price-4", "chat": 0, "first": "$15.75", "cut": [false]}
+{"question": "price-4", "chat": 1, "first": "$33.50", "cut": [false]}
+{"question": "price-4", "chat": 2, "first": "$19.45", "cut": [false]}
+{"question": "price-11", "chat": 0, "first": "$34.50", "cut": [false]}
+{"question": "price-11", "chat": 1, "first": "59.40", "cut": [false]}
+{"question": "price-11", "chat": 2, "first": "$19.90", "cut": [false]}
+{"question": "price-5", "chat": 0, "first": "$17.15", "cut": [false]}
+{"question": "price-5", "chat": 1, "first": "$20.65", "cut": [false]}
+{"question": "price-2", "chat": 0, "first": "$24.00", "cut": [false]}
+{"question": "price-2", "chat": 1, "first": "$62.75", "cut": [false]}
+{"question": "price-2", "chat": 2, "first": "$23.25", "cut": [false]}
+{"question": "price-10", "chat": 0, "first": "82.60", "cut": [false]}
+{"question": "price-5", "chat": 2, "first": "$2.90 + $3.25 = $6.15", "cut": [false]}
+{"question": "price-10", "chat": 1, "first": "$41.30", "cut": [false]}
+{"question": "price-10", "chat": 2, "first": "$39.84", "cut": [false]}
+{"question": "price-3", "chat": 1, "first": "$54.60", "cut": [false]}
+{"question": "price-3", "chat": 0, "first": "$60.50", "cut": [false]}
+{"question": "price-3", "chat": 2, "first": "119.40", "cut": [false]}
+{"question": "price-8", "chat": 1, "first": "For the 6 coffees at 3.00 each: 6 * 3.00 = 18.00\nFor the 2 cakes at 5.15 each: 2 * 5.15 = 10.30\nTotal cost: 18.00 + 10.30 = 28.30", "cut": [false]}

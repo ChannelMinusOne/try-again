@@ -1,0 +1,36 @@
+{"question": "price-12", "chat": 0, "first": "The cost together is: $81.75", "cut": [false]}
+{"question": "price-8", "chat": 0, "first": "6 coffees at 3.00 cost 18.00 \n2 cakes at 5.15 cost 10.30\nTogether they cost 28.30", "cut": [false]}
+{"question": "price-12", "chat": 2, "first": "$23.30", "cut": [false]}
+{"question": "price-8", "chat": 1, "first": "Cost for 6 coffees: 6 * 3.00 = 18.00\nCost for 2 cakes: 2 * 5.15 = 10.30\nTotal cost = 18.00 + 10.30 = 28.30", "cut": [false]}
+{"question": "price-1", "chat": 0, "first": "44.65\n44.65\n44.65\n44.65\n44.65", "cut": [false]}
+{"question": "price-8", "chat": 2, "first": "Total cost for 6 coffees at 3.00 is 6 * 3.00 = 18.00\nTotal cost for 2 cakes at 5.15 is 2 * 5.15 = 10.30\nTotal cost together is 18.00 + 10.30 = 28.30", "cut": [false]}
+{"question": "price-12", "chat": 1, "first": "4 coffees at $4.60 cost $4.60 * 4 = $18.40.\n5 cakes at $6.65 cost $6.65 * 5 = $33.25.\nCost together is $18.40 + $33.25 = $51.65.", "cut": [false]}
+{"question": "price-9", "chat": 0, "first": "For each problem, the cost will be the same: \n\n3.00 * 5 + 20.40", "cut": [false]}
+{"question": "price-9", "chat": 2, "first": "£24.40", "cut": [false]}
+{"question": "price-1", "chat": 1, "first": "Total cost for 5 coffees: 5 * 4.05 ≈ 20.25\nTotal cost for 3 cakes: 3 * 3.10 = 9.30\nTotal combined cost: 20.25 + 9.30 ≈ 29.55", "cut": [false]}
+{"question": "price-6", "chat": 0, "first": "$19.50 \n$19.50 \n$19.50 \n$19.50 \n$19.50", "cut": [false]}
+{"question": "price-9", "chat": 1, "first": "Total cost of 5 coffees = 5 x 4.00 = 20.00\nTotal cost of 6 cakes = 6 x 3.40 = 20.40\nTotal cost = 20.00 + 20.40 = 40.40", "cut": [false]}
+{"question": "price-6", "chat": 1, "first": "9.75 + 38.10 = 47.85", "cut": [false]}
+{"question": "price-1", "chat": 2, "first": "The total cost is: \n- 5 coffees at 4.05: 5 * 4.05 = 20.25\n- 3 cakes at 3.10: 3 * 3.10 = 9.30\n- The total cost is 20.25 + 9.30 = 29.55", "cut": [false]}
+{"question": "price-6", "chat": 2, "first": "$19.55\n$19.55\n$19.55\n$19.55\n$19.55", "cut": [false]}
+{"question": "price-4", "chat": 0, "first": "$12.70 \n\n$12.70 \n\n$12.70 \n\n$12.70 \n\n$12.70", "cut": [false]}
+{"question": "price-7", "chat": 0, "first": "3 coffees at 3.35: 3 * 3.35 = 10.05\n5 cakes at 4.20: 5 * 4.20 = 21\n\nTogether they cost 10.05 + 21 = 31.05", "cut": [false]}
+{"question": "price-7", "chat": 1, "first": "3 coffees at 3.35: 3 * 3.35 = 10.05\n5 cakes at 4.20: 5 * 4.20 = 21\nTotal cost: 10.05 + 21 = 31.05", "cut": [false]}
+{"question": "price-4", "chat": 2, "first": "$12.90", "cut": [false]}
+{"question": "price-7", "chat": 2, "first": "3 coffees at 3.35 each: 3 * 3.35 = 10.05\n5 cakes at 4.20 each: 5 * 4.20 = 21.00\nTotal cost: 10.05 + 21.00 = 31.05", "cut": [false]}
+{"question": "price-4", "chat": 1, "first": "$17.30 \n$17.30 \n$17.30 \n$17.30 \n$17.30", "cut": [false]}
+{"question": "price-5", "chat": 0, "first": "$13.19 \n$13.19 \n$13.19 \n$13.19 \n$13.19", "cut": [false]}
+{"question": "price-11", "chat": 1, "first": "For 5 coffees at $2.35: 11.75\nFor 4 cakes at $5.20: 20.80\nTotal cost: 32.55", "cut": [false]}
+{"question": "price-5", "chat": 1, "first": "7.50 \n7.50 \n7.50 \n7.50 \n7.50", "cut": [false]}
+{"question": "price-11", "chat": 0, "first": "5 coffees at 2.35 each: 5 * 2.35 = 11.75\n4 cakes at 5.20 each: 4 * 5.20 = 20.80\nTotal cost: 11.75 + 20.80 = 32.55", "cut": [false]}
+{"question": "price-5", "chat": 2, "first": "2 * 2.90 = 5.80\n3 * 4.25 = 12.75\nTotal cost = 5.80 + 12.75 = 18.55", "cut": [false]}
+{"question": "price-2", "chat": 0, "first": "$14.00 \n$14.00 \n$14.00 \n$14.00 \n$14.00", "cut": [false]}
+{"question": "price-10", "chat": 0, "first": "74.40 \n\n74.40 \n\n74.40 \n\n74.40 \n\n74.40", "cut": [false]}
+{"question": "price-2", "chat": 1, "first": "7 coffees x $3.50 = $24.50\n3 cakes x $5.75 = $17.25\nTotal cost: $24.50 + $17.25 = $41.75", "cut": [false]}
+{"question": "price-2", "chat": 2, "first": "4 coffees at 3.50: 14.00\n3 cakes at 5.75: 17.25\nTotal: 31.25", "cut": [false]}
+{"question": "price-11", "chat": 2, "first": "$12.60 \n\nAlthough you repeated the question multiple times, the answer remains the same. \n\nTo calculate this, find the total cost of 5 coffees: \n5 coffees * $2.35 = $11.75\n\nFind the total cost of 4 cakes: \n4 cakes * $5.20 = $20.80\n\nAdd these two totals together: \n$11.75 + $20.80 = $32.55\n\nHowever, considering the context, the question likely refers to a price before taxes and might have been different.", "cut": [false]}
+{"question": "price-3", "chat": 0, "first": "$32.60 \n\n$32.60 \n\n$32.60 \n\n$32.60 \n\n$32.60", "cut": [false]}
+{"question": "price-3", "chat": 2, "first": "£36.40", "cut": [false]}
+{"question": "price-3", "chat": 1, "first": "$49.40 for coffees, $36.60 for cakes. \nTotal: $85.99 for both.", "cut": [false]}
+{"question": "price-10", "chat": 2, "first": "6 coffees at 4.65: 6 * 4.65 = 27.90\n4 cakes at 6.40: 4 * 6.40 = 25.60\nTotal cost: 27.90 + 25.60 = 53.50", "cut": [false]}
+{"question": "price-10", "chat": 1, "first": "6 coffees at 4.65 each cost: 6 * 4.65 = 27.90\n4 cakes at 6.40 each cost: 4 * 6.40 = 25.60\nTotal cost: 27.90 + 25.60 = 53.50", "cut": [false]}

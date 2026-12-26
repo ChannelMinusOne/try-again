@@ -34,9 +34,10 @@
 
 <h2>Five words</h2>
 <p><img src="two.png?1" width="1080" height="1350" alt="What do 4 coffees at 3.50 and 3 cakes at 5.75 cost together? Reply with just the answer. One AI obeyed: $22.00, in a new chat $54.75, and in another one $26.25. 36 of 36 wrong. The other did not: The total cost of 4 coffees is (4 x 3.50) dollars which equals $14.00. The total cost of 3 cakes is (3 x 5.75) dollars which equals $17.25. Therefore, together they cost $14.00 + $17.25 = $31.25. The same in two more chats. 33 of 36 right. Phi-4 mini and SmolLM3 3B, word for word."></p>
-<p>Every question up there ended with "Reply with just the answer." We put that under twelve café bills, too. When one of <span data-c="bills models"></span> models did as it was told, its answer was wrong <b data-n="bills wrong 0"></b> of the time. When it ignored us and worked the bill out anyway, <b data-n="bills wrong 1"></b>. Without those five words, <b data-n="bills wrong 2"></b>.</p>
+<p>Every question up there ended with "Reply with just the answer." We put that under twelve café bills, too. When one of <span data-c="bills models"></span> models did as it was told, its answer was wrong <b data-n="bills wrong 0"></b> of the time. When it ignored us and wrote more than that, <b data-n="bills wrong 1"></b>. Without those five words, <b data-n="bills wrong 2"></b>.</p>
 <p>A short answer isn't only shorter. It leaves no room to work anything out, and these models don't think before they answer. What they may not write down they have to guess.</p>
 <p>Bills are where it did the most. Over all ten kinds of question the five words took these models from <b data-n="plain wrong 1"></b> wrong to <b data-n="plain wrong 0"></b>.</p>
+<p>If you need just the answer, let it write first and take the last line. With "Work it out step by step, then write just the answer on the last line." it was wrong <b data-n="ways steps all"></b> of the time. "Work it out in your head first" was no help. When it then gave us just the answer, <b data-n="ways head short"></b> were wrong.</p>
 
 <h2>What to say after a mistake</h2>
 <p><img src="say.png?1" width="1080" height="1080" alt="How often the next answer is right after a mistake. Try again: 31%. A new chat: 18%. Work it out step by step: 84%. A new chat with Work it out step by step: 79%."></p>
@@ -69,9 +70,10 @@
 <h2>How we did it</h2>
 <p>60 questions, eight new chats for each, <span data-c="own models"></span> models. If the answer in one of the first three chats was wrong, we said so, up to five times. The other five chats are the comparison: what a new chat would have said instead. That gave us <span data-c="own mistakes"></span> mistakes to complain about. Then we did the first three chats again, with the same random numbers and so with the same mistakes, and asked for the working: once in the same chat and once in a new one. Every average here is taken for each model first and then over the models.</p>
 <p>The chats you can play are drawn by lot, up to twelve for each model. Only the first two we picked ourselves, because of what the AI says in them. The second is from a first run that we stopped because it cut off long replies.</p>
+<p class="small">Known before us: that asking for a direct answer can hurt, <a href="https://gail.wharton.upenn.edu/research-and-insights/tech-report-chain-of-thought/">Meincke, Mollick, Mollick and Shapiro</a>, 2025. That many models keep working it out when they're told not to, <a href="https://arxiv.org/abs/2610.11765">Lei et al.</a>, 2026. That writing it out helps, <a href="https://arxiv.org/abs/2205.11916">Kojima et al.</a>, 2022.</p>
 <p class="small">That a mistake is repeated more, the more often it's already there, was known: <a href="https://arxiv.org/abs/2606.24267">Pigeonholing</a>, <a href="https://arxiv.org/abs/2612.35787">Whether a Language Model Follows a Repeated Error</a>, and for whole sentences <a href="https://arxiv.org/abs/2206.02369">Xu et al.</a>, 2022.</p>
 <p class="small"><a href="https://github.com/ChannelMinusOne/try-again">The plan, the code and every reply</a>. More of these: <a href="https://x.com/ChannelMinusOne">@ChannelMinusOne</a>.</p>
 </main>
-<script src="page.js?3" type="module"></script>
+<script src="page.js?4" type="module"></script>
 </body>
 </html>

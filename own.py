@@ -346,7 +346,8 @@ def way_counts(path, way, qs):
     n = [0, 0, 0, 0]
     with open(path, encoding="utf-8") as f:
         for r in map(json.loads, f):
-            text = r["first"].strip().split("\n")[-1] if way in ("last", "steps") else r["first"]
+            lines = [x for x in r["first"].strip().split("\n") if re.search(r"\w", x)]             # a line with only the \] of a formula isn't one
+            text = lines[-1] if way in ("last", "steps") and lines else r["first"]
             i = 0 if obeyed(text) else 2
             n[i] += 1
             n[i + 1] += not (ends if way in ("last", "steps") else right)(qs[r["question"]], text)

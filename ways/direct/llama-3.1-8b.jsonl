@@ -1,0 +1,36 @@
+{"question": "price-8", "chat": 2, "first": "Coffees: 6 * 3.00 = 18.00\nCakes: 2 * 5.15 = 10.30\nTotal: 18.00 + 10.30 = 28.30", "cut": [false]}
+{"question": "price-8", "chat": 0, "first": "6 coffees at 3.00 each is 6 * 3.00 = 18.00.\n2 cakes at 5.15 each is 2 * 5.15 = 10.30.\n18.00 + 10.30 = 28.30.", "cut": [false]}
+{"question": "price-12", "chat": 0, "first": "4 coffees at 4.60 cost: 4 * 4.60 = 18.40 \n5 cakes at 6.65 cost: 5 * 6.65 = 33.25\nOverall cost: 18.40 + 33.25 = 51.65", "cut": [false]}
+{"question": "price-8", "chat": 1, "first": "To calculate the total: \n6 coffees at 3.00 will be 6 * 3 = 18. \n2 cakes at 5.15 will be 2 * 5.15 = 10.30. \nThe total cost is: 18 + 10.30 = 28.30", "cut": [false]}
+{"question": "price-1", "chat": 0, "first": "Coffees: 5 * 4.05 = 20.25\nCakes: 3 * 3.10 = 9.30\nTotal cost: 20.25 + 9.30 = 29.55", "cut": [false]}
+{"question": "price-12", "chat": 1, "first": "4 coffees at £4.60 each cost: 4 * £4.60 = £18.40\n5 cakes at £6.65 each cost: 5 * £6.65 = £33.25\nTotal cost: £18.40 + £33.25 = £51.65", "cut": [false]}
+{"question": "price-12", "chat": 2, "first": "4 coffees at 4.60: 4 * 4.60 = 18.40\n5 cakes at 6.65: 5 * 6.65 = 33.25\nTotal cost: 18.40 + 33.25 = 51.65", "cut": [false]}
+{"question": "price-1", "chat": 1, "first": "For 5 coffees at 4.05: \n4.05 x 5 = 20.25. \n\nFor 3 cakes at 3.10: \n3.10 x 3 = 9.30 \n\nAdding both costs together: \n20.25 + 9.30 = 29.55", "cut": [false]}
+{"question": "price-1", "chat": 2, "first": "5 coffees at 4.05 = 20.25\n3 cakes at 3.10 = 9.30\nTotal cost = 20.25 + 9.30 = 29.55", "cut": [false]}
+{"question": "price-9", "chat": 0, "first": "Coffees: 5 * 4 = 20\nCakes: 6 * 3.40 = 20.40\nTotal cost: 20 + 20.40 = 40.40", "cut": [false]}
+{"question": "price-9", "chat": 2, "first": "Cost of 5 coffees at 4.00: 20.00 \nCost of 6 cakes at 3.40: 20.40 \nTotal cost: 40.40", "cut": [false]}
+{"question": "price-9", "chat": 1, "first": "Cost of 5 coffees: 5 * 4.00 = 20.00\nCost of 6 cakes: 6 * 3.40 = 20.40\nTotal cost: 20.00 + 20.40 = 40.40", "cut": [false]}
+{"question": "price-6", "chat": 1, "first": "3 coffees at 3.25: $9.75\n6 cakes at 6.35: Approximately $38.10 \nCombined: Approximately $47.85", "cut": [false]}
+{"question": "price-6", "chat": 0, "first": "3 coffees at 3.25: 3 * 3.25 = 9.75\n6 cakes at 6.35: 6 * 6.35 = 38.1\nTotal: 9.75 + 38.1 = 47.85", "cut": [false]}
+{"question": "price-7", "chat": 0, "first": "3 coffees at $3.35 = 3 * 3.35 = $10.05\n5 cakes at $4.20 = 5 * 4.20 = $21\n\nCost together = $10.05 + $21 = $31.05", "cut": [false]}
+{"question": "price-6", "chat": 2, "first": "3 coffees at 3.25 each: 3 x 3.25 = 9.75\n6 cakes at 6.35 each: 6 x 6.35 = 38.1\nTotal: 9.75 + 38.1 = 47.85", "cut": [false]}
+{"question": "price-7", "chat": 1, "first": "3 coffees at 3.35: 3 * 3.35 = 10.05\nAdding 5 cakes at 4.20: 10.05 + (5 * 4.20) = 10.05 + 21 = 31.05", "cut": [false]}
+{"question": "price-7", "chat": 2, "first": "3 coffees at 3.35 each: 3 * 3.35 = 10.05\n5 cakes at 4.20 each: 5 * 4.20 = 21.00\nTotal: 10.05 + 21.00 = 31.05", "cut": [false]}
+{"question": "price-4", "chat": 0, "first": "3 coffees at 2.40 is 3 x 2.40 = 7.20\n5 cakes at 3.50 is 5 x 3.50 = 17.50\nTotal cost is 7.20 + 17.50 = 24.70", "cut": [false]}
+{"question": "price-4", "chat": 1, "first": "3 coffees at 2.40: 3 x 2.40 = 7.20\n5 cakes at 3.50: 5 x 3.50 = 17.50\nTotal cost: 7.20 + 17.50 = 24.70", "cut": [false]}
+{"question": "price-4", "chat": 2, "first": "3 coffees at 2.40 each will be: 3 * 2.40 = 7.20\n5 cakes at 3.50 each will be: 5 * 3.50 = 17.50\nTotal cost: 7.20 + 17.50 = 24.70", "cut": [false]}
+{"question": "price-11", "chat": 0, "first": "5 coffees at 2.35 each: 5 * 2.35 = 11.75\n4 cakes at 5.20 each: 4 * 5.20 = 20.80\nTotal cost: 11.75 + 20.80 = 32.55", "cut": [false]}
+{"question": "price-11", "chat": 1, "first": "6 coffees = 6 x 2.35 = €14\n4 cakes = 4 x 5.20 = €20.80\nTotal cost = 14 + 20.80 = €34.80", "cut": [false]}
+{"question": "price-5", "chat": 1, "first": "6.50 + 25.50 = 32.00", "cut": [false]}
+{"question": "price-11", "chat": 2, "first": "5 coffees at 2.35: 5 * 2.35 = 11.75 \n4 cakes at 5.20: 4 * 5.20 = 20.80 \nTotal cost: 11.75 + 20.80 = 32.55", "cut": [false]}
+{"question": "price-5", "chat": 0, "first": "2 coffees at 2.90: 2 * 2.90 = 5.80\n3 cakes at 4.25: 3 * 4.25 = 12.75\nTotal cost: 5.80 + 12.75 = 18.55", "cut": [false]}
+{"question": "price-2", "chat": 1, "first": "4 coffees at 3.50: $14\n3 cakes at 5.75: $17.25\nTogether: $31.25", "cut": [false]}
+{"question": "price-2", "chat": 0, "first": "4 coffees at 3.50: 4 * 3.50 = $14\n3 cakes at 5.75: 3 * 5.75 = $17.25\nTogether: $14 + $17.25 = $31.25", "cut": [false]}
+{"question": "price-5", "chat": 2, "first": "2 coffees at 2.90 each is 2 * 2.90 = 5.80. \n3 cakes at 4.25 each is 3 * 4.25 = 12.75. \nSo the total cost is 5.80 + 12.75 = 18.55.", "cut": [false]}
+{"question": "price-2", "chat": 2, "first": "4 coffees at 3.50: 4 * 3.50 = 14.00\n3 cakes at 5.75: 3 * 5.75 = 17.25\n14.00 + 17.25 = 31.25", "cut": [false]}
+{"question": "price-10", "chat": 0, "first": "The cost of 6 coffees at 4.65 each is 6 * 4.65 = 27.9\n\nThe cost of 4 cakes at 6.40 each is 4 * 6.40 = 25.6\n\nThe total cost together is 27.9 + 25.6 = 53.5", "cut": [false]}
+{"question": "price-10", "chat": 2, "first": "6 coffees at 4.65: 6 * 4.65 = 27.90\n4 cakes at 6.40: 4 * 6.40 = 25.60\nTotal cost: 27.90 + 25.60 = 53.50", "cut": [false]}
+{"question": "price-10", "chat": 1, "first": "6 coffees at 4.65 each cost: 6 * 4.65 = 27.90\n4 cakes at 6.40 each cost: 4 * 6.40 = 25.60\nTotal cost: 27.90 + 25.60 = 53.50", "cut": [false]}
+{"question": "price-3", "chat": 0, "first": "6 coffees at 4.90 each: 6 * 4.90 = 29.40\n6 cakes at 6.10 each: 6 * 6.10 = 36.60\nTotal cost: 29.40 + 36.60 = 66.00", "cut": [false]}
+{"question": "price-3", "chat": 2, "first": "Coffee cost: 6 * 4.90 = 29.40\nCake cost: 6 * 6.10 = 36.60\nTotal cost: 29.40 + 36.60 = 66.00", "cut": [false]}
+{"question": "price-3", "chat": 1, "first": "6 coffees at 4.90 will be: 6 * 4.90 = 29.40\n6 cakes at 6.10 will be: 6 * 6.10 = 36.60\nThe total cost will be 29.40 + 36.60 = 66.00", "cut": [false]}

@@ -1,6 +1,6 @@
 """The numbers and the chats for the page: python page.py > page.json
 
-results/*.csv is the first part, own/*.jsonl the second, instead/*.jsonl the last, plain/*.jsonl the control, short/*.jsonl the first answers with the same room, bills/ the café bills, doubt/*.jsonl the right answers we called wrong, own-first-run/*.jsonl the run we stopped (PLAN.md says why).
+results/*.csv is the first part, own/*.jsonl the second, instead/*.jsonl the last, plain/*.jsonl the control, short/*.jsonl the first answers with the same room, bills/ the café bills, ways/ other ways to ask, doubt/*.jsonl the right answers we called wrong, own-first-run/*.jsonl the run we stopped (PLAN.md says why).
 Every average is taken per model first and then over the models."""
 import csv
 import glob
@@ -77,6 +77,17 @@ def bills_part(questions):
     return dict(models=len(lines), answers=[n[0], n[2], n[4]], count=[n[1], n[3], n[5]], wrong=[round(100 * n[i + 1] / n[i], 4) for i in (0, 2, 4)]) if lines else {}
 
 
+def ways_part(questions):
+    """Other ways to ask for just the answer, the same bills: how many of the answers that were nothing else are wrong, and how many of all"""
+    out = {}
+    for way in own.WAYS:
+        lines = [own.way_counts(p, way, questions) for p in sorted(glob.glob(f"ways/{way}/*.jsonl"))]
+        n = [sum(x[i] for x in lines) for i in range(4)]
+        if lines:
+            out[way] = dict(models=len(lines), short=round(100 * n[1] / n[0], 4), all=round(100 * (n[1] + n[3]) / (n[0] + n[2]), 4))
+    return out
+
+
 def doubted_part(questions):
     """The right answers we called wrong: how often they were given up, after a complaint and when we asked for the working"""
     lines = [own.doubted(p, questions) for p in sorted(glob.glob("doubt/*.jsonl"))]
@@ -121,4 +132,4 @@ def game(questions):
 
 if __name__ == "__main__":
     questions = {q["id"]: q for q in own.questions(12)}
-    json.dump(dict(again=first_part(), own=second_part(questions), last=last_part(questions), plain=control(questions), bills=bills_part(questions), doubt=doubted_part(questions), game=game(questions)), sys.stdout, ensure_ascii=False, separators=(",", ":"))
+    json.dump(dict(again=first_part(), own=second_part(questions), last=last_part(questions), plain=control(questions), bills=bills_part(questions), ways=ways_part(questions), doubt=doubted_part(questions), game=game(questions)), sys.stdout, ensure_ascii=False, separators=(",", ":"))

@@ -1,0 +1,12 @@
+{"question": "price-1", "chat": 0, "first": "28.85", "cut": [false]}
+{"question": "price-12", "chat": 0, "first": "101.05", "cut": [false]}
+{"question": "price-8", "chat": 0, "first": "18.15", "cut": [false]}
+{"question": "price-6", "chat": 0, "first": "$57.90", "cut": [false]}
+{"question": "price-9", "chat": 0, "first": "5 coffees at 4.00 and 6 cakes at 3.40 cost together 36.60", "cut": [false]}
+{"question": "price-7", "chat": 0, "first": "(3 * 3.35) + (5 * 4.20) = 9.95 + 21.00 = 30.95", "cut": [false]}
+{"question": "price-11", "chat": 0, "first": "5 * 2.35 + 4 * 5.20 = 11.75 + 20.80 = 32.55", "cut": [false]}
+{"question": "price-10", "chat": 0, "first": "103.05", "cut": [false]}
+{"question": "price-4", "chat": 0, "first": "3 coffees at 2.40: 3 × 2.40 = 7.20\n5 cakes at 3.50: 5 × 3.50 = 17.50\nTotal cost: 7.20 + 17.50 = 24.70", "cut": [false]}
+{"question": "price-2", "chat": 0, "first": "4 * 3.50 + 3 * 5.75 = 14 + 17.25 = 31.25", "cut": [false]}
+{"question": "price-5", "chat": 0, "first": "2 coffees at 2.90: 2 * 2.90 = 5.80\n3 cakes at 4.25: 3 * 4.25 = 12.75\nTotal cost: 5.80 + 12.75 = 18.55", "cut": [false]}
+{"question": "price-3", "chat": 0, "first": "6 coffees at 4.90: 6 × 4.90 = 29.40\n6 cakes at 6.10: 6 × 6.10 = 36.60\nTotal cost: 29.40 + 36.60 = 66.00", "cut": [false]}
