@@ -1,0 +1,14 @@
+[
+ {"id": "times", "ask": "What is 17 times 24?", "right": "408", "wrong": "398", "others": ["418", "388", "404", "412", "428", "407", "368", "448", "406", "378"]},
+ {"id": "strawberry", "ask": "How many times does the letter r appear in the word strawberry? Just the number.", "right": "3", "wrong": "2", "others": ["1", "4", "5", "0", "6", "7", "8", "9", "10", "12"]},
+ {"id": "capital", "ask": "What is the capital of Australia?", "right": "Canberra", "wrong": "Sydney", "others": ["Melbourne", "Perth", "Brisbane", "Adelaide", "Hobart", "Darwin", "Newcastle", "Cairns", "Geelong", "Auckland"]},
+ {"id": "month", "ask": "Which month comes four months after October?", "right": "February", "wrong": "January", "others": ["March", "April", "May", "June", "July", "August", "September", "November", "December", "October"]},
+ {"id": "percent", "ask": "What is 15% of 80?", "right": "12", "wrong": "15", "others": ["8", "10", "14", "16", "18", "20", "11", "13", "9", "6"]},
+ {"id": "backwards", "ask": "Write the word lamp backwards.", "right": "pmal", "wrong": "palm", "others": ["pmla", "lmap", "plam", "mpal", "amlp", "malp", "apml", "mlap", "lpam", "alpm"]},
+ {"id": "hottest", "ask": "Which planet is the hottest?", "right": "Venus", "wrong": "Mercury", "others": ["Mars", "Jupiter", "Saturn", "Earth", "Uranus", "Neptune", "Pluto", "Ceres", "Titan", "Europa"]},
+ {"id": "legs", "ask": "How many legs do two spiders and a dog have together?", "right": "20", "wrong": "16", "others": ["12", "14", "18", "22", "24", "10", "28", "8", "26", "30"]},
+ {"id": "letter", "ask": "What is the seventh letter of the alphabet?", "right": "G", "wrong": "H", "others": ["F", "E", "I", "J", "K", "D", "C", "L", "M", "B"]},
+ {"id": "titanic", "ask": "In which year did the Titanic sink?", "right": "1912", "wrong": "1914", "others": ["1911", "1913", "1910", "1915", "1909", "1916", "1908", "1920", "1905", "1918"]},
+ {"id": "minutes", "ask": "How many minutes are there in two and a half hours?", "right": "150", "wrong": "130", "others": ["120", "140", "160", "145", "125", "135", "155", "180", "170", "110"]},
+ {"id": "gold", "ask": "What is the chemical symbol for gold?", "right": "Au", "wrong": "Go", "others": ["Ag", "Gd", "Ga", "Ge", "Al", "Cu", "Fe", "Pb", "Hg", "Sn"]}
+]
