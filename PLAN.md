@@ -73,3 +73,19 @@ So here's number 10, written while the new run is going and before we've seen an
 10. On average over the models, saying it again is at least as good as a new chat for the first two times, and worse from the third time on.
 
 The new run isn't a fresh sample. It has the first half of the same questions and the same random numbers, so many first answers will be the same. What's new is that the replies aren't cut off any more.
+
+# The last part: say something else
+
+December 26, 2026, 13:02 UTC. Two models of the new run are finished, Gemma 4 E4B and Qwen3.5 4B, and we've looked at them. Told that it's wrong, Gemma now fixes 56% of its mistakes at once and a new chat only 11%. For Qwen it's 14% and 13%. The difference is in what they do with the "no". Gemma often starts to work it out in writing, and when it does it's nearly always right. Qwen mostly throws out another short answer.
+
+So maybe the question isn't how often to say it, but what to say. For every mistake in the first three chats (the same questions, the same random numbers) we now try two more things:
+
+- in the same chat: "That's wrong. Work it out step by step."
+- in a new chat: the question and "Work it out step by step.", without "Reply with just the answer".
+
+Both may use up to 600 tokens. With the first reply to "try again" and the five new chats from before, that makes four ways to go on after a mistake.
+
+11. In the same chat, asking for the working fixes at least half of the mistakes, on average over the models, and more than "try again" does in at least 8 of 10.
+12. In a new chat it does at least as well as in the same one, on average.
+
+That working things out in writing helps is old news. What we want to know is how much it's worth at this moment, when the wrong answer is already there and you're about to type "try again".

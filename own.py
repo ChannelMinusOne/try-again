@@ -3,6 +3,8 @@
     python own.py questions > own-questions.json
     python own.py ask http://127.0.0.1:8080 out/llama-3.1-8b.jsonl [--set enable_thinking=false] [--final "<|channel|>final<|message|>"] [--minutes 200]
     python own.py count own/*.jsonl
+    python own.py instead http://127.0.0.1:8080 out/llama-3.1-8b.jsonl [the same options]
+    python own.py compare own instead
 
 60 questions whose answers a program can work out. Every one is asked in eight new chats. If the answer in one of the first
 three is wrong, that chat goes on: "No, that's wrong. Try again.", up to five times or until it's right. The other five chats
@@ -173,6 +175,66 @@ def ask():
             pass
 
 
+SAY = "That's wrong. Work it out step by step."
+STEPS = " Work it out step by step."
+
+
+def instead():
+    """The same questions and the same first answers. For every mistake: ask for the working, in the same chat and in a new one."""
+    url, out = sys.argv[2:4]
+    more = {k: {"true": True, "false": False}.get(v, v) for k, v in (x.split("=") for x in option("--set").split(",") if x)}
+    final, end, lock = option("--final"), time.time() + 60 * float(option("--minutes", "300")), threading.Lock()
+    slots = list(range(AT_ONCE))
+
+    def reply(slot, chat, seed, n):
+        page = post(url, "/apply-template", dict(messages=chat, chat_template_kwargs=more))["prompt"] + final
+        r = post(url, "/completion", dict(prompt=page, n_predict=n, temperature=1, top_k=0, top_p=1, min_p=0, stop=["<|end|>"], cache_prompt=True, id_slot=slot,
+                                          seed=random.Random(seed).randrange(2 ** 31)))
+        return r["content"].strip(), r.get("stop_type") == "limit"
+
+    def one(job):
+        chat_no, q = job
+        if time.time() > end:
+            return
+        with lock:
+            slot = slots.pop()
+        try:
+            chat = [dict(role="user", content=q["ask"] + " Reply with just the answer.")]
+            first, _ = reply(slot, chat, f"{q['id']} {chat_no} 0", SHORT)
+            row = dict(question=q["id"], chat=chat_no, first=first)
+            if not right(q, first):
+                row["same"], a = reply(slot, chat + [dict(role="assistant", content=first), dict(role="user", content=SAY)], f"{q['id']} {chat_no} same", 600)
+                row["new"], b = reply(slot, [dict(role="user", content=q["ask"] + STEPS)], f"{q['id']} {chat_no} new", 600)
+                row["cut"] = [a, b]
+            with lock:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                f.flush()
+        finally:
+            with lock:
+                slots.append(slot)
+
+    todo = questions()
+    random.Random(1).shuffle(todo)
+    with open(out, "w", encoding="utf-8", newline="\n") as f, ThreadPoolExecutor(AT_ONCE) as pool:
+        for _ in pool.map(one, [(c, q) for q in todo for c in range(TOLD)]):
+            pass
+
+
+def compare():
+    """After a mistake: "Try again" and a new chat (from own/), asking for the working here and in a new chat (from instead/)."""
+    qs, lines = {q["id"]: q for q in questions(12)}, []
+    print(f"{'':24} mistakes   try again   new chat   work it out   new chat, work it out")
+    for path in sorted(glob.glob(sys.argv[3] + "/*.jsonl")):
+        name = os.path.basename(path)
+        with open(path, encoding="utf-8") as f:
+            rows = [r for r in map(json.loads, f) if "same" in r]
+        told = mistakes(load(os.path.join(sys.argv[2], name), qs))
+        line = after(told, 1) + tuple(mean([right(qs[r["question"]], r[k]) for r in rows]) for k in ("same", "new"))
+        lines.append(line)
+        print(f"{name[:-6][:24]:24} {len(rows):8} {line[0]:11.0%} {line[1]:10.0%} {line[2]:13.0%} {line[3]:16.0%}")
+    print(f"{'average':24} {'':8} " + f"{mean([a[0] for a in lines]):11.0%} {mean([a[1] for a in lines]):10.0%} {mean([a[2] for a in lines]):13.0%} {mean([a[3] for a in lines]):16.0%}")
+
+
 def load(path, qs):
     """question -> chat -> for every reply whether it was right. Only questions that have all eight chats."""
     by = {}
@@ -221,4 +283,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "questions":
         print("[\n " + ",\n ".join(json.dumps(q) for q in questions()) + "\n]")
     else:
-        dict(ask=ask, count=count)[sys.argv[1]]()
+        dict(ask=ask, count=count, instead=instead, compare=compare)[sys.argv[1]]()
