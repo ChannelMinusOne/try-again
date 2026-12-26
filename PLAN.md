@@ -89,3 +89,13 @@ Both may use up to 600 tokens. With the first reply to "try again" and the five 
 12. In a new chat it does at least as well as in the same one, on average.
 
 That working things out in writing helps is old news. What we want to know is how much it's worth at this moment, when the wrong answer is already there and you're about to type "try again".
+
+One correction, 13:13, with six models of the new run in. "The first or the last thing in a reply counts" is fine for a short answer. It isn't for a long one: "So there are 380 minutes between 8:24 and 14:44" was counted as wrong, because it ends in 44. That's 15 replies so far, nearly all of them Phi-4 mini's. In a reply of more than 80 characters it's now the first or the last sentence with an answer in it, whichever is right. While a chat was running the old rule decided, so a few models were told that they're wrong when they weren't. For us the chat ends at the first right answer.
+
+## The control
+
+13:45 UTC. Five models are finished with the last part, and asking for the working fixes 79% of their mistakes, "try again" 34%. But we had told them "Reply with just the answer". Maybe all that "Work it out" does is to lift that ban.
+
+So the same 60 questions once more, three chats each, without that sentence and with up to 600 tokens for every reply. After a mistake we say either "try again" (the three wordings) or "That's wrong. Work it out step by step."
+
+13. Without the ban there are far fewer mistakes to begin with. For the ones that are left, asking for the working still does better than "try again", on average over the models, but by less.

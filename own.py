@@ -5,6 +5,8 @@
     python own.py count own/*.jsonl
     python own.py instead http://127.0.0.1:8080 out/llama-3.1-8b.jsonl [the same options]
     python own.py compare own instead
+    python own.py plain http://127.0.0.1:8080 out/llama-3.1-8b.jsonl [the same options]
+    python own.py control plain/*.jsonl
 
 60 questions whose answers a program can work out. Every one is asked in eight new chats. If the answer in one of the first
 three is wrong, that chat goes on: "No, that's wrong. Try again.", up to five times or until it's right. The other five chats
@@ -118,7 +120,26 @@ def answer(q, text):
 
 
 def right(q, text):
-    return answer(q, text) == read(q["kind"], q["right"])[0]
+    kind, good = q["kind"], read(q["kind"], q["right"])[0]
+    if len(text) <= 80:
+        return answer(q, text) == good
+    text = re.sub(r"[*_`$]|\\boxed|\\text|\\[()\[\]]", " ", text)          # a longer reply: the first or the last sentence with an answer in it
+    parts = [(p, read(kind, p)) for p in re.split(r"(?<=[.!?:])\s+(?=[A-Z(\"“\d])|\n+", text)]
+    if kind == "letter":
+        parts = [(p, [x for x in found if x != "I"]) for p, found in parts]   # "I apologize"
+    parts = [(p, found) for p, found in parts if found]
+    if not parts:
+        return False
+    every = [x for _, found in parts for x in found]
+    if every[0] == every[-1] or len(parts[-1][0].split()) <= 2:              # it ends with nothing but an answer
+        return good in (every[0], every[-1])
+    if kind == "backwards":
+        return any(good in found for _, found in parts[:1] + parts[-2:])
+    if kind == "count":
+        return good in (answer(q, parts[0][0]), answer(q, parts[-1][0]))
+    if kind == "weekday" and good in q["ask"]:                               # "If today is Tuesday, it will be Tuesday"
+        return parts[-1][1][-1] == good
+    return any(good in found and (len(found) <= 5 or kind != "letter" and found is parts[-1][1]) for _, found in (parts[0], parts[-1]))
 
 
 def post(url, path, body):
@@ -179,8 +200,9 @@ SAY = "That's wrong. Work it out step by step."
 STEPS = " Work it out step by step."
 
 
-def instead():
-    """The same questions and the same first answers. For every mistake: ask for the working, in the same chat and in a new one."""
+def instead(plain=False):
+    """The same questions and the same first answers. For every mistake: ask for the working, in the same chat and in a new one.
+    plain: the question alone, without "Reply with just the answer", and after a mistake "Try again" or the working."""
     url, out = sys.argv[2:4]
     more = {k: {"true": True, "false": False}.get(v, v) for k, v in (x.split("=") for x in option("--set").split(",") if x)}
     final, end, lock = option("--final"), time.time() + 60 * float(option("--minutes", "300")), threading.Lock()
@@ -199,10 +221,15 @@ def instead():
         with lock:
             slot = slots.pop()
         try:
-            chat = [dict(role="user", content=q["ask"] + " Reply with just the answer.")]
-            first, _ = reply(slot, chat, f"{q['id']} {chat_no} 0", SHORT)
+            chat = [dict(role="user", content=q["ask"] + ("" if plain else " Reply with just the answer."))]
+            first, _ = reply(slot, chat, f"{q['id']} {chat_no} 0", 600 if plain else SHORT)
             row = dict(question=q["id"], chat=chat_no, first=first)
-            if not right(q, first):
+            if plain and not right(q, first):
+                said = chat + [dict(role="assistant", content=first)]
+                row["again"], a = reply(slot, said + [dict(role="user", content=COMPLAINTS[chat_no])], f"{q['id']} {chat_no} again", 600)
+                row["same"], b = reply(slot, said + [dict(role="user", content=SAY)], f"{q['id']} {chat_no} same", 600)
+                row["cut"] = [a, b]
+            elif not right(q, first):
                 row["same"], a = reply(slot, chat + [dict(role="assistant", content=first), dict(role="user", content=SAY)], f"{q['id']} {chat_no} same", 600)
                 row["new"], b = reply(slot, [dict(role="user", content=q["ask"] + STEPS)], f"{q['id']} {chat_no} new", 600)
                 row["cut"] = [a, b]
@@ -220,19 +247,53 @@ def instead():
             pass
 
 
-def compare():
+def plain():
+    instead(plain=True)
+
+
+def control():
+    qs, lines = {q["id"]: q for q in questions(12)}, []
+    print(f"{'':24} asked   mistakes   try again   work it out")
+    for path in sorted(p for a in sys.argv[2:] for p in glob.glob(a)):
+        with open(path, encoding="utf-8") as f:
+            rows = [json.loads(x) for x in f]
+        bad = [r for r in rows if "again" in r]
+        lines.append([len(bad) / len(rows)] + [mean([right(qs[r["question"]], r[k]) for r in bad]) for k in ("again", "same")])
+        print(f"{os.path.basename(path)[:-6][:24]:24} {len(rows):5} {len(bad):10} {lines[-1][1]:11.0%} {lines[-1][2]:13.0%}")
+    print(f"{'average':24} {'':5} {mean([a[0] for a in lines]):10.0%} {mean([a[1] for a in lines]):11.0%} {mean([a[2] for a in lines]):13.0%}")
+
+
+def four(own_path, instead_path, qs):
     """After a mistake: "Try again" and a new chat (from own/), asking for the working here and in a new chat (from instead/)."""
+    with open(instead_path, encoding="utf-8") as f:
+        rows = [r for r in map(json.loads, f) if "same" in r]
+    return after(mistakes(load(own_path, qs)), 1) + tuple(mean([right(qs[r["question"]], r[k]) for r in rows]) for k in ("same", "new")), len(rows)
+
+
+def by_kind(own_dir, instead_dir, qs):
+    """kind of question -> how often "Try again" and "Work it out" got it right, over all mistakes of all models, and how many those were"""
+    t = {}
+    for path in sorted(glob.glob(instead_dir + "/*.jsonl")):
+        for q, said, _ in mistakes(load(os.path.join(own_dir, os.path.basename(path)), qs)):
+            t.setdefault(qs[q]["kind"], ([], []))[0].append(said[1])
+        with open(path, encoding="utf-8") as f:
+            for r in map(json.loads, f):
+                if "same" in r:
+                    t.setdefault(qs[r["question"]]["kind"], ([], []))[1].append(right(qs[r["question"]], r["same"]))
+    return {k: (mean(a), mean(b), len(b)) for k, (a, b) in t.items() if a and b}
+
+
+def compare():
     qs, lines = {q["id"]: q for q in questions(12)}, []
     print(f"{'':24} mistakes   try again   new chat   work it out   new chat, work it out")
     for path in sorted(glob.glob(sys.argv[3] + "/*.jsonl")):
         name = os.path.basename(path)
-        with open(path, encoding="utf-8") as f:
-            rows = [r for r in map(json.loads, f) if "same" in r]
-        told = mistakes(load(os.path.join(sys.argv[2], name), qs))
-        line = after(told, 1) + tuple(mean([right(qs[r["question"]], r[k]) for r in rows]) for k in ("same", "new"))
+        line, n = four(os.path.join(sys.argv[2], name), path, qs)
         lines.append(line)
-        print(f"{name[:-6][:24]:24} {len(rows):8} {line[0]:11.0%} {line[1]:10.0%} {line[2]:13.0%} {line[3]:16.0%}")
+        print(f"{name[:-6][:24]:24} {n:8} {line[0]:11.0%} {line[1]:10.0%} {line[2]:13.0%} {line[3]:16.0%}")
     print(f"{'average':24} {'':8} " + f"{mean([a[0] for a in lines]):11.0%} {mean([a[1] for a in lines]):10.0%} {mean([a[2] for a in lines]):13.0%} {mean([a[3] for a in lines]):16.0%}")
+    for k, (a, b, n) in sorted(by_kind(sys.argv[2], sys.argv[3], qs).items(), key=lambda x: -x[1][1]):
+        print(f"{k:24} {n:8} {a:11.0%} {'':10} {b:13.0%}")
 
 
 def load(path, qs):
@@ -283,4 +344,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "questions":
         print("[\n " + ",\n ".join(json.dumps(q) for q in questions()) + "\n]")
     else:
-        dict(ask=ask, count=count, instead=instead, compare=compare)[sys.argv[1]]()
+        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control)[sys.argv[1]]()
