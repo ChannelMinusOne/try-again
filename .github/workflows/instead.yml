@@ -5,6 +5,7 @@ on:
     inputs:
       only: { description: "file names from models.json, with commas. Empty: all", default: "" }
       minutes: { description: "when to stop asking", default: "240" }
+      these: { description: "ids of questions, with commas. Empty: the first six of every kind", default: "" }
 permissions:
   contents: read
 jobs:
@@ -40,13 +41,13 @@ jobs:
           curl -sSfL --retry 5 -o model.gguf "$URL"
           echo "$SUM  model.gguf" | sha256sum -c
       # Big models: no second copy of the weights in memory, or the machine runs out of it.
-      - env: { LLAMA_ARG_CACHE_RAM: "0", LLAMA_ARG_REPACK: "${{ matrix.m.gb < 9 }}", FILE: "${{ matrix.m.file }}", SET: "${{ matrix.m.set }}", FINAL: "${{ matrix.m.final }}", MINUTES: "${{ inputs.minutes }}" }
+      - env: { LLAMA_ARG_CACHE_RAM: "0", LLAMA_ARG_REPACK: "${{ matrix.m.gb < 9 }}", FILE: "${{ matrix.m.file }}", SET: "${{ matrix.m.set }}", FINAL: "${{ matrix.m.final }}", MINUTES: "${{ inputs.minutes }}", THESE: "${{ inputs.these }}" }
         run: |
           S=$(find llama -name llama-server | head -1)
           LD_LIBRARY_PATH=$(dirname "$S") "$S" -m model.gguf --jinja -np 4 -c 8192 -t 4 --port 8080 > server.log 2>&1 &
           for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health > /dev/null && break; sleep 2; done
           mkdir -p out
-          python3 own.py instead http://127.0.0.1:8080 "out/$FILE.jsonl" --set "$SET" --final "$FINAL" --minutes "$MINUTES" || (tail -40 server.log; exit 1)
+          python3 own.py instead http://127.0.0.1:8080 "out/$FILE.jsonl" --set "$SET" --final "$FINAL" --minutes "$MINUTES" --these "$THESE" || (tail -40 server.log; exit 1)
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "instead-${{ matrix.m.file }}", path: out/ }

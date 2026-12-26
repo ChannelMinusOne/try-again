@@ -241,7 +241,7 @@ def instead(plain=False, doubt=False):
             with lock:
                 slots.append(slot)
 
-    todo = questions()
+    todo = [q for q in questions(12) if q["id"] in option("--these").split(",")] or questions()
     random.Random(1).shuffle(todo)
     with open(out, "w", encoding="utf-8", newline="\n") as f, ThreadPoolExecutor(AT_ONCE) as pool:
         for _ in pool.map(one, [(c, q) for q in todo for c in range(TOLD)]):
@@ -274,11 +274,11 @@ def control():
     print(f"{'average':24} {'':5} {mean([a[0] for a in lines]):10.0%} {mean([a[1] for a in lines]):11.0%} {mean([a[2] for a in lines]):13.0%}")
 
 
-def four(own_path, instead_path, qs):
-    """After a mistake: "Try again" and a new chat (from own/), asking for the working here and in a new chat (from instead/)."""
+def four(own_path, instead_path, qs, chats=range(TOLD)):
+    """After a mistake: "Try again" and a new chat (from own/), asking for the working here and in a new chat (from instead/). In chat 0 it's really "Try again"."""
     with open(instead_path, encoding="utf-8") as f:
-        rows = [r for r in map(json.loads, f) if "same" in r]
-    return after(mistakes(load(own_path, qs)), 1) + tuple(mean([right(qs[r["question"]], r[k]) for r in rows]) for k in ("same", "new")), len(rows)
+        rows = [r for r in map(json.loads, f) if "same" in r and r["chat"] in chats]
+    return after(mistakes(load(own_path, qs), chats), 1) + tuple(mean([right(qs[r["question"]], r[k]) for r in rows]) for k in ("same", "new")), len(rows)
 
 
 def by_kind(own_dir, instead_dir, qs):
@@ -313,14 +313,16 @@ def by_wording(own_dir, qs):
 
 
 def compare():
-    qs, lines = {q["id"]: q for q in questions(12)}, []
+    qs, lines, first = {q["id"]: q for q in questions(12)}, [], []
     print(f"{'':24} mistakes   try again   new chat   work it out   new chat, work it out")
     for path in sorted(glob.glob(sys.argv[3] + "/*.jsonl")):
         name = os.path.basename(path)
         line, n = four(os.path.join(sys.argv[2], name), path, qs)
         lines.append(line)
+        first.append(four(os.path.join(sys.argv[2], name), path, qs, [0]))
         print(f"{name[:-6][:24]:24} {n:8} {line[0]:11.0%} {line[1]:10.0%} {line[2]:13.0%} {line[3]:16.0%}")
     print(f"{'average':24} {'':8} " + f"{mean([a[0] for a in lines]):11.0%} {mean([a[1] for a in lines]):10.0%} {mean([a[2] for a in lines]):13.0%} {mean([a[3] for a in lines]):16.0%}")
+    print(f"{'only the first wording':24} {sum(n for _, n in first):8} " + " ".join(f"{mean([a[i] for a, _ in first]):{w}.0%}" for i, w in enumerate((11, 10, 13, 16))))
     for k, (a, b, n) in sorted(by_kind(sys.argv[2], sys.argv[3], qs).items(), key=lambda x: -x[1][1]):
         print(f"{k:24} {n:8} {a:11.0%} {'':10} {b:13.0%}")
     print()
@@ -337,9 +339,9 @@ def load(path, qs):
     return {q: {c: [right(qs[q], t) for t in said] for c, said in chats.items()} for q, chats in by.items() if len(chats) == CHATS}
 
 
-def mistakes(ok):
+def mistakes(ok, chats=range(TOLD)):
     """Every chat that began with a mistake and was told so: question, its replies, and the first answers of five new chats."""
-    return [(q, c[i], [c[n][0] for n in range(TOLD, CHATS)]) for q, c in ok.items() for i in range(TOLD) if not c[i][0]]
+    return [(q, c[i], [c[n][0] for n in range(TOLD, CHATS)]) for q, c in ok.items() for i in chats if not c[i][0]]
 
 
 def after(told, k):
