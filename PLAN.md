@@ -14,6 +14,12 @@ In [fingers](https://github.com/ChannelMinusOne/fingers) we watched an AI fail t
 - To compare: the same chats with ten *different* wrong answers. And no wrong answer at all, which is what a new chat is.
 - Thirteen open models, the same files as in fingers. Thinking is off where there is a switch. A model that finds the answer in its thoughts first would do better, and that isn't measured here.
 
+## One change after a trial
+
+A trial with one small model, SmolLM3 3B, showed that the start of the chat wasn't fair. The right answer got 6% in a new chat and 36% after the first complaint, but not because complaining helps. In a new chat the model doesn't know yet that we want nothing but "The answer is Canberra." It learns that from the first wrong answer, which looks just like it.
+
+So now every chat begins with two easy questions, answered right in the same few words: the capital of France and the days in a week. Then comes our question. The guesses below are from before the trial and stay as they are. For SmolLM3 we had seen where it goes: the same wrong answer from 3% to 87% in ten rounds.
+
 ## What we expect
 
 1. Without any wrong answer the right one gets more than 50% on average, in at least 10 of the 13 models.
