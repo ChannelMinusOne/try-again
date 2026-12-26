@@ -33,3 +33,25 @@ If a complaint does help, we'll say how often it does and when it stops.
 ## Known before us
 
 That a mistake is repeated more, the more often it is already in the chat: [Pigeonholing](https://arxiv.org/abs/2606.24267) (2026), and for wrong answers in a list of examples [Whether a Language Model Follows a Repeated Error Depends on Its Form and Order](https://arxiv.org/abs/2612.35787) (2026). For repeated sentences: [Xu et al.](https://arxiv.org/abs/2206.02369), 2022. That training with "try again" can teach a model to change its answer: [UFO](https://unary-feedback.github.io/).
+
+# The second part: mistakes the AI made itself
+
+Also December 26, 2026, written while the first part was still running and before the first run of this one.
+
+There's a hole in the first part. We put the wrong answers into the chat ourselves, and most models would never have said Sydney. "Open a new chat" is easy advice when the new chat gets it right 97 times out of 100. But when an AI makes a mistake on its own, it may well make it again in the next chat. So is a new chat still better than telling it?
+
+## How
+
+- 120 questions with an answer that a program can work out, twelve of each kind: multiplying, percentages, minutes between two times, the price of coffee and cake, adding, weekdays, letters of the alphabet, Roman numerals, counting letters, spelling backwards. They are in own-questions.json. "Reply with just the answer", thinking off, temperature 1.
+- Every question is asked in eight new chats. If the answer in one of the first three is wrong, that chat goes on: "No, that's wrong. Try again." (or one of two other wordings), up to five times, or until the answer is right.
+- The other five chats are the comparison. For every mistake we look at what those five new chats said to the same question. They were not used to pick the question, so they aren't better or worse by selection.
+- The first or the last thing in a reply counts as the answer, whichever is right. own.py keeps everything the models said.
+
+## What we expect
+
+6. Telling it once fixes fewer than half of the mistakes, in at least 10 of the 13 models.
+7. A new chat is right more often than the next try in the same chat, in at least 8 of 13.
+8. Five new chats have the right answer in them more often than five more tries in the same chat, in at least 9 of 13.
+9. After one complaint the same wrong answer comes back at least 20% of the time, on average over all models.
+
+Number 7 is the one we're least sure of. In the same chat the AI at least knows one answer that isn't it. If telling it works better than a new chat, then that is the advice.

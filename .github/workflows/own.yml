@@ -1,0 +1,53 @@
+# Mistakes the AI made itself: tell it, or open a new chat? See PLAN.md, the second part.
+name: own
+on:
+  workflow_dispatch:
+    inputs:
+      only: { description: "file names from models.json, with commas. Empty: all", default: "" }
+      minutes: { description: "when to stop asking", default: "240" }
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      models: ${{ steps.m.outputs.models }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: m
+        env: { ONLY: "${{ inputs.only }}" }
+        run: jq -c --arg only "$ONLY" '[.[] | select($only == "" or ((.file) as $f | $only | split(",") | index($f)))] | "models=\(.)"' -r models.json >> "$GITHUB_OUTPUT"
+  own:
+    needs: list
+    strategy:
+      fail-fast: false
+      max-parallel: 13
+      matrix:
+        m: ${{ fromJson(needs.list.outputs.models) }}
+    name: ${{ matrix.m.name }}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          URL: ${{ matrix.m.url }}
+          SUM: ${{ matrix.m.sum }}
+          LLAMA: 1c5379eb3ff660da4472248c08b17ea96bba4b433c4350ce69fe2aa017d7891b
+        run: |
+          curl -sSfL --retry 5 -o llama.tar.gz "https://github.com/ggml-org/llama.cpp/releases/download/b13718/llama-b13718-bin-ubuntu-arm64.tar.gz"
+          echo "$LLAMA  llama.tar.gz" | sha256sum -c
+          mkdir llama && tar xzf llama.tar.gz -C llama --strip-components=1
+          curl -sSfL --retry 5 -o model.gguf "$URL"
+          echo "$SUM  model.gguf" | sha256sum -c
+      # Big models: no second copy of the weights in memory, or the machine runs out of it.
+      - env: { LLAMA_ARG_CACHE_RAM: "0", LLAMA_ARG_REPACK: "${{ matrix.m.gb < 9 }}", FILE: "${{ matrix.m.file }}", SET: "${{ matrix.m.set }}", FINAL: "${{ matrix.m.final }}", MINUTES: "${{ inputs.minutes }}" }
+        run: |
+          S=$(find llama -name llama-server | head -1)
+          LD_LIBRARY_PATH=$(dirname "$S") "$S" -m model.gguf --jinja -np 4 -c 8192 -t 4 --port 8080 > server.log 2>&1 &
+          for i in $(seq 120); do curl -sf http://127.0.0.1:8080/health > /dev/null && break; sleep 2; done
+          mkdir -p out
+          python3 own.py ask http://127.0.0.1:8080 "out/$FILE.jsonl" --set "$SET" --final "$FINAL" --minutes "$MINUTES" || (tail -40 server.log; exit 1)
+          python3 own.py count "out/$FILE.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "own-${{ matrix.m.file }}", path: out/ }
