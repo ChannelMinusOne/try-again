@@ -218,13 +218,23 @@ SAY = "That's wrong. Work it out step by step."
 STEPS = " Work it out step by step."
 
 
+# Other ways to ask for just the answer. The first two are Ryan Greenblatt's, who found that they help some big models:
+# https://www.redwoodresearch.org/blog/recent-llms-can-use-filler-tokens
+WAYS = dict(
+    repeat=lambda ask: "\n\n".join([f"Problem: {ask}"] + [f"Problem (repeat {i}): {ask}" for i in range(2, 6)]) + "\n\nReply with just the answer.",
+    filler=lambda ask: f"{ask} Reply with just the answer. After the question there are filler tokens (counting from 1 to 300) to give you extra space to process it before answering.\n\nFiller: " + " ".join(map(str, range(1, 301))),
+    head=lambda ask: ask + " Work it out in your head first, then reply with just the answer.",
+    last=lambda ask: ask + " Work it out first. The last line should be just the answer.",
+)
+
+
 def instead(plain=False, doubt=False, first_only=False):
     """The same questions and the same first answers. For every mistake: ask for the working, in the same chat and in a new one.
     plain: the question alone, without "Reply with just the answer", and after a mistake "Try again" or the working.
     doubt: the same two things, but after an answer that was right.
     first_only: nothing but the first answers, and room for 600 tokens with "Reply with just the answer" too."""
     url, out = sys.argv[2:4]
-    heat = float(option("--temperature", "1"))
+    heat, way = float(option("--temperature", "1")), WAYS.get(option("--way"))
     more = {k: {"true": True, "false": False}.get(v, v) for k, v in (x.split("=") for x in option("--set").split(",") if x)}
     final, end, lock = option("--final"), time.time() + 60 * float(option("--minutes", "300")), threading.Lock()
     slots = list(range(AT_ONCE))
@@ -242,7 +252,7 @@ def instead(plain=False, doubt=False, first_only=False):
         with lock:
             slot = slots.pop()
         try:
-            chat = [dict(role="user", content=q["ask"] + ("" if plain else " Reply with just the answer."))]
+            chat = [dict(role="user", content=way(q["ask"]) if way else q["ask"] + ("" if plain else " Reply with just the answer."))]
             first, end_of_room = reply(slot, chat, f"{q['id']} {chat_no} 0", 600 if plain or first_only else SHORT)
             row = dict(question=q["id"], chat=chat_no, first=first)
             if first_only:
@@ -327,6 +337,25 @@ def bills():
     all_ = [sum(x[i] for x in lines) for i in range(6)]
     print(f"{'all answers':24} " + "".join(f"{all_[i]:15} {all_[i + 1]:4} {all_[i + 1] / max(all_[i], 1):4.0%}" for i in (0, 2, 4)))
     print(f"wrong, by model and then the average: {mean([(x[1] + x[3]) / (x[0] + x[2]) for x in lines]):.1%} with the five words, {mean([x[5] / x[4] for x in lines]):.1%} without")
+
+
+def ways():
+    """own.py ways ways: all answers of all models, by the way we asked. For "last" only the last line counts."""
+    qs = {q["id"]: q for q in questions(12)}
+    for way in WAYS:
+        print(f"{way:24} just the answer, wrong   explained anyway, wrong")
+        total = [0, 0, 0, 0]
+        for path in sorted(glob.glob(os.path.join(sys.argv[2], way, "*.jsonl"))):
+            n = [0, 0, 0, 0]
+            with open(path, encoding="utf-8") as f:
+                for r in map(json.loads, f):
+                    text = r["first"].strip().split("\n")[-1] if way == "last" else r["first"]
+                    i = 0 if obeyed(text) else 2
+                    n[i] += 1
+                    n[i + 1] += not (ends if way == "last" else right)(qs[r["question"]], text)
+            total = [a + b for a, b in zip(total, n)]
+            print(f"{os.path.basename(path)[:-6][:24]:24} {n[0]:15} {n[1]:9}{n[2]:15} {n[3]:9}")
+        print(f"{'all answers':24} {total[0]:15} {total[1]:4} {total[1] / max(total[0], 1):4.0%}{total[2]:15} {total[3]:4} {total[3] / max(total[2], 1):4.0%}\n")
 
 
 def unbanned(path, qs):
@@ -467,4 +496,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "questions":
         print("[\n " + ",\n ".join(json.dumps(q) for q in questions()) + "\n]")
     else:
-        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control, doubt=doubt, given_up=given_up, short=short, free=free, bills=bills)[sys.argv[1]]()
+        dict(ask=ask, count=count, instead=instead, compare=compare, plain=plain, control=control, doubt=doubt, given_up=given_up, short=short, free=free, bills=bills, ways=ways)[sys.argv[1]]()

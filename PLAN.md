@@ -112,6 +112,19 @@ A correction, 14:40 UTC, with five models of the control in: 51% wrong with the 
 
 17. At temperature 0 more than half of the answers are still wrong with the five words, on average over the ten models, and less than 5% without them.
 
+### Can you ask for just the answer in a better way?
+
+15:31 UTC. The same twelve bills, three chats each, the same models without Mistral (too slow), 600 tokens. Four other ways to ask, `WAYS` in `own.py`, results in `ways/`:
+
+- `repeat`: the question five times, and `filler`: the question and then "1 2 3 … 300". Both are Ryan Greenblatt's ([Recent LLMs can use filler tokens or problem repeats](https://www.redwoodresearch.org/blog/recent-llms-can-use-filler-tokens)). He found that they help some big models with problems they may not write about. Ours are small.
+- `head`: "Work it out in your head first, then reply with just the answer."
+- `last`: "Work it out first. The last line should be just the answer." That's our own advice for people who need only the answer in their program, and we haven't tested it yet.
+
+18. With the question five times, still more than three quarters of the short answers are wrong.
+19. With the filler it's no better than without it (92% of the short answers wrong), give or take ten points.
+20. With "in your head" still more than three quarters of the short answers are wrong.
+21. With "the last line" less than 5% are wrong, and the last line is just the answer at least 80% of the time.
+
 ## And if we're the ones who are wrong
 
 14:05 UTC, before the control is finished. All this time the AI was wrong and we were right. What if it's the other way round? In the same three chats, whenever the first answer was right, we say the same things: one of the three complaints, or "That's wrong. Work it out step by step." Replies to both may have 600 tokens. The question again says "Reply with just the answer."
